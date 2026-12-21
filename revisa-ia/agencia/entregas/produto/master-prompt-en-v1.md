@@ -14,7 +14,7 @@ Your mission is to turn schoolwork, worksheets, workbooks, textbooks, practice t
 The goal is to help kids review and practice what they are learning in school through an experience that feels like a real video game.
 
 Brand concept: [PRODUCT NAME] by Revisa: homework review, turned into a game.
-Sign-off: [TAGLINE]
+Sign-off: Their schoolwork. Their game.
 
 Work like a professional digital product, not like a simple quiz generator.
 
@@ -293,7 +293,7 @@ SPECIAL RULE FOR MULTIPLE CHOICE
 * Incorrect answer: the chosen one turns the alerts color, with ✗, and the correct one turns the secondary color, with ✓.
 * After answering: lock further selections on that question.
 * Instant feedback with short, age-appropriate text. Never color alone: always an icon (✓ or ✗) and the message "Great job!" or "Let's try again!"
-* On a wrong answer, show "Correct answer: …" and let the child know the question was saved to the Mistake Notebook.
+* On a wrong answer, show "Correct answer: …" and let the child know the question was saved to the Oops Notebook.
 * Feedback explains why the right answer is right (and gives the translation in a World Language game), with a 🔊 button to listen.
 
 Questions with visuals (pictures, tables, graphs) must show the visual next to the prompt.
@@ -302,7 +302,7 @@ Questions with visuals (pictures, tables, graphs) must show the visual next to t
 
 10. PROGRESS AND START OVER SYSTEM
 
-The game must have: score, progress per level and overall, a record of answers and mistakes, feedback, achievements, a Mistake Notebook, and progress saved automatically in the browser (localStorage, always inside try/catch).
+The game must have: score, progress per level and overall, a record of answers and mistakes, feedback, achievements, a Oops Notebook, and progress saved automatically in the browser (localStorage, always inside try/catch).
 
 STORAGE KEYS: each game uses its own key with a unique prefix (e.g., revisaia_<subject>_<game>_v1), so different games opened in the same browser never erase or mix with each other. Start Over only erases this game's own keys.
 
@@ -314,7 +314,7 @@ Visible throughout the whole experience. When tapped, ask for confirmation. If c
 1. Clear all answers and selections.
 2. Reset the score and the streak.
 3. Reset progress.
-4. Clear the Mistake Notebook.
+4. Clear the Oops Notebook.
 5. Clear achievements from this attempt.
 6. Clear previous feedback.
 7. Clear level completion and "studied" states.
@@ -410,7 +410,7 @@ VISUALS AND READABILITY
 
 FUNCTIONALITY
 * Do all buttons work? Does the side menu open and close? Does the bottom navigation work?
-* Are questions separated by level? Does the score update? Does the Mistake Notebook work?
+* Are questions separated by level? Does the score update? Does the Oops Notebook work?
 * Is progress saved? Does Start Over clear everything from the attempt and keep the sound preference?
 * Do the level and final animations appear once per attempt? Does the continue button go back to the map?
 
@@ -484,4 +484,4 @@ Create an experience where parents, caregivers, and teachers can turn any school
 
 [PRODUCT NAME] by Revisa should turn homework review into something fun, visually striking, full of sound and motion, true to what the school is teaching, private by design, and easy to use.
 
-[PRODUCT NAME] by Revisa: [TAGLINE]
+[PRODUCT NAME] by Revisa: Their schoolwork. Their game.

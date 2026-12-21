@@ -27,7 +27,7 @@ Arquivos: `revisa-ia/cozinha-magica-da-manu-v1.html` e a landing em `revisa-ia/l
 
 ## 3. Público
 
-**Primário:** pais e mães americanos de crianças de 6 a 10 anos (K–5) que acompanham a lição de casa e querem transformar revisão em brincadeira.
+**Primário:** pais e mães americanos de crianças do Kindergarten ao 5th grade que acompanham a lição de casa e querem transformar revisão em brincadeira. No marketing: **"K–5 (ages 5–11)"** na primeira menção e, depois, só as séries.
 **Secundário (a validar):** famílias de homeschool; tutores particulares; professores do ensino fundamental.
 
 **Dores para investigar e confirmar com pesquisa, não presumir:**
@@ -65,6 +65,16 @@ As fases do `playbook-lancamento-eua.md` continuam valendo, com a Fase 4 (carrin
 
 A história verdadeira de um pai que transformou a folha de revisão em jogo.
 O produto é apresentado como ferramenta de pai para pai, não como plataforma de tecnologia.
+
+## 6.1 Decisões de produto em inglês (21/12/2026)
+
+| Item | Decisão |
+|---|---|
+| Tagline | ✅ **"Their schoolwork. Their game."** |
+| Caderno de Erros | ✅ **"Oops Notebook"** |
+| Leitura em voz alta (🔊) | ✅ Obrigatória para Kindergarten, 1st grade e leitores iniciantes |
+| Faixa etária no marketing | ✅ "K–5 (ages 5–11)" |
+| Jogo de exemplo / lead magnet | ✅ **3rd grade Math:** tabuada (multiplication facts) e valor posicional (place value) |
 
 ## 7. Identidade visual (manter)
 

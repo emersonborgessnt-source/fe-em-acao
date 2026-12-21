@@ -12,14 +12,15 @@
 2. **Domínio:** comprar junto com o nome
 3. **Checkout:** escolher a plataforma Merchant of Record após conferir taxas
 4. **E-mail:** escolher entre MailerLite e Kit após conferir limites
-5. **Prompt em inglês:** tagline, nome do Caderno de Erros, leitura em voz alta para K–1, faixa etária no marketing (ver `entregas/produto/notas-adaptacao-en-v1.md`)
+5. **Teste no iPhone** de como o pai abre o arquivo .html baixado
+6. **Revisores nativos:** encontrar 2 ou 3 famílias americanas para revisar o jogo e testar o produto
 
 ## Próximas entregas
 
 | Entrega | Agente | Situação |
 |---|---|---|
 | Prompt mestre em inglês (v1) | copywriter-eua | Entregue: `entregas/produto/master-prompt-en-v1.md` (notas em `notas-adaptacao-en-v1.md`). Falta: decisões do diretor, revisão nativa e teste numa IA |
-| Jogo de exemplo em inglês (lead magnet) | tecnico-lancamento | Aguarda o prompt em inglês |
+| Jogo de exemplo em inglês (lead magnet): 3rd grade Math | tecnico-lancamento | Em andamento |
 | Página do jogo grátis (copy) | copywriter-eua | Aguarda o prompt em inglês |
 | Pesquisa de público nos EUA | estrategista-lancamento | A fazer |
 | Pacote de prompts por matéria (order bump) | copywriter-eua | A fazer |
@@ -29,6 +30,7 @@
 
 ## Histórico
 
+- **21/12/2026:** diretor aprovou tagline "Their schoolwork. Their game.", "Oops Notebook", leitura em voz alta para K–1, "K–5 (ages 5–11)" e 3rd grade Math para o jogo de exemplo. Aplicado no prompt e no briefing.
 - **21/12/2026:** prompt mestre em inglês v1 entregue pelo copywriter (16 seções + regra de privacidade 13.1).
 - **21/12/2026:** decisões de oferta registradas no briefing (funil perpétuo, US$ 17, bump US$ 9, garantia de 30 dias, verba de aprendizado de US$ 20 a 30 por dia, diretor como rosto). Prompt mestre original salvo em `entregas/produto/prompt-mestre-pt-v2.1-original.md`. Copywriter iniciou o prompt mestre em inglês.
 - Agência criada: 6 agentes, briefing, playbook, compliance e ferramenta de render.
