@@ -15,7 +15,8 @@
 5. **Qual IA o comprador usa:** opções em `entregas/estrategia/opcoes-ia-comprador.md`. Recomendação: "funciona com a IA que você já usa" + teste prático nas três IAs antes de fechar a copy
 6. **O que o comprador recebe por US$ 17:** pagamento único? jogos ilimitados?
 7. **Sua história** em 3 partes, nome de assinatura e foto real
-8. **Revisores nativos:** encontrar 2 ou 3 famílias americanas para revisar o jogo e testar o produto
+8. **Tráfego:** aprovar a verba de US$ 350 a 385 e a idade mínima de 25 anos; criar página do Facebook, Instagram, conta de anúncios em USD com fuso dos EUA e pixel; assinar o MailerLite pago antes de ligar
+9. **Revisores nativos:** encontrar 2 ou 3 famílias americanas para revisar o jogo e testar o produto
 
 ## Próximas entregas
 
@@ -25,7 +26,7 @@
 | Jogo de exemplo em inglês (lead magnet): 3rd grade Math | tecnico-lancamento | Em andamento |
 | Página do jogo grátis, página de obrigado e e-mail de entrega (copy) | copywriter-eua | Entregue em `entregas/copy/`. Falta: história, endereço, links e decisões da oferta |
 | Página do jogo grátis (código) | tecnico-lancamento | Aguarda o copy e o jogo de exemplo |
-| Plano de tráfego da fase de aprendizado, pedido de criativos e planilha | trafego-pago | Em andamento |
+| Plano de tráfego da fase de aprendizado, pedido de criativos e planilha | trafego-pago | Entregue em `entregas/trafego/`. Meta, verba US$ 350 a 385, CPA máx. US$ 15,94 |
 | Pesquisa de público nos EUA | estrategista-lancamento | Em andamento |
 | FAQ, macros, objeções e encaminhamentos | suporte-vendas | Em andamento |
 | Calendário orgânico de 30 dias (04/01 a 03/02/2027) e roteiros da semana 1 | criativos | Em andamento |
@@ -36,6 +37,7 @@
 
 ## Histórico
 
+- **21/12/2026:** plano de tráfego entregue. Alerta: CPL máximo para empatar entre US$ 0,29 e 1,76 a US$ 17.
 - **21/12/2026:** opções de IA do comprador montadas (ChatGPT, Gemini, Claude; caminhos A, B e C).
 - **21/12/2026:** copy da página do jogo grátis, da página de obrigado e do e-mail de entrega entregue. Título recomendado: "This 3rd grade Math worksheet became a game. Play it free."
 - **21/12/2026:** diretor fechou o nome **Worksheet Arcade** e o domínio worksheetarcade.com, condicionados às checagens. Nome aplicado no prompt mestre em inglês.
