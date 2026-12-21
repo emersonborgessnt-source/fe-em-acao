@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free 3rd Grade Math Game · Worksheet Arcade by Revisa</title>
+<meta name="description" content="A 3rd grade Math review sheet, turned into a real game with levels, sounds, and a Study mode. Opens on a phone or computer. Free sample for parents.">
+<!-- DRAFT: remove the noindex line below on launch day. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#080B16">
+<link rel="icon" href="data:,">
+
+<!-- [PIXEL META] PageView: the Meta Pixel base code goes here, on this page only (adult-facing sales page).
+     Never inside the game file, and never on a page that embeds or hosts the game (COPPA). Nothing is loaded in this draft. -->
+
+<style>
+/* ===== Worksheet Arcade · free game page (draft)
+   Brand: #080B16 bg · #111B36 surface · #526EFF blue · #986BFF purple
+          #FFAD55 orange (actions and numbers only) · #FFFFFF
+   Font: Plus Jakarta Sans if self-hosted (see README), else system stack.
+   No external requests: no web fonts, no scripts, no pixel in this draft. */
+
+/* Self-hosting slot (uncomment after adding the .woff2 files to assets/fonts/):
+@font-face{font-family:"Plus Jakarta Sans";src:url("assets/fonts/PlusJakartaSans-Variable.woff2") format("woff2");font-weight:400 800;font-display:swap}
+*/
+
+:root{
+  --bg:#080B16; --surface:#111B36; --surface-2:#18244A; --line:#26335E;
+  --blue:#526EFF; --blue-text:#9AABFF; --purple:#986BFF;
+  --orange:#FFAD55; --orange-hover:#FFC27F;
+  --text:#FFFFFF; --text-2:#C3CAE0; --text-3:#A3ADCB;
+  --error:#FF9B9B;
+  --ph-bg:#FFE14D; --ph-ink:#1B1600;
+  --radius:18px;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue-text);text-underline-offset:3px}
+a:hover{color:#C2CCFF}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,7.6vw,3.4rem);font-weight:800}
+h2{font-size:clamp(1.6rem,5.6vw,2.4rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:800}
+p{margin:0 0 1em}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.narrow{max-width:720px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* skip link */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--orange);color:var(--bg);font-weight:800;padding:10px 14px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+
+/* ===== placeholders: obviously NOT final text ===== */
+.ph{display:inline;background:var(--ph-bg);color:var(--ph-ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;font-weight:700;line-height:1.5;padding:.1em .4em;border-radius:4px;outline:2px dashed var(--ph-ink);outline-offset:-2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a.ph,.consent a.ph{color:var(--ph-ink);text-decoration:underline}
+a.ph:hover{color:var(--ph-ink)}
+.ph-block{display:block;background:var(--ph-bg);color:var(--ph-ink);border:3px dashed var(--ph-ink);border-radius:12px;padding:14px 16px;margin:0 0 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;font-weight:700;line-height:1.5}
+.draft-bar{background:var(--ph-bg);color:var(--ph-ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;font-weight:700;text-align:center;padding:8px 16px;border-bottom:3px dashed var(--ph-ink)}
+
+/* ===== top bar ===== */
+.topbar{border-bottom:1px solid var(--line);background:rgba(8,11,22,.92)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{font-weight:800;font-size:1.05rem;color:var(--text);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--text-2);font-weight:600}
+.topbar .mini-cta{font-size:.9rem;font-weight:700;color:var(--orange);white-space:nowrap}
+@media (max-width:479px){.topbar .mini-cta{display:none}}
+
+/* ===== hero ===== */
+.hero{position:relative;overflow:hidden;padding:36px 0 48px}
+.hero::before{content:"";position:absolute;inset:-20% -30% auto auto;width:780px;height:780px;max-width:160vw;background:radial-gradient(closest-side,rgba(82,110,255,.30),rgba(152,107,255,.14) 55%,transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:32px}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text);background:rgba(82,110,255,.18);border:1px solid rgba(152,107,255,.55);padding:6px 12px;border-radius:999px;margin:0 0 16px}
+.hero h1 .accent{color:var(--orange)}
+.sub{font-size:1.08rem;color:var(--text-2);max-width:36em}
+.hero-media{display:flex;justify-content:center}
+@media (min-width:900px){
+  .hero{padding:64px 0 80px}
+  .hero .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:start;gap:56px}
+  .hero-media{position:sticky;top:24px}
+}
+
+/* ===== form ===== */
+#signup{scroll-margin-top:16px}
+.form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:8px;box-shadow:0 20px 60px -30px rgba(82,110,255,.55)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px}
+.field input{width:100%;min-height:50px;font:inherit;font-size:1rem;color:var(--text);background:var(--bg);border:2px solid #4A5788;border-radius:12px;padding:10px 14px}
+.field input::placeholder{color:#8590B3}
+.field input:focus{border-color:var(--blue-text);outline:3px solid var(--orange);outline-offset:2px}
+.field input[aria-invalid="true"]{border-color:var(--error)}
+.err{display:block;color:var(--error);font-size:.9rem;font-weight:600;margin-top:6px}
+.err:empty{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:14px 22px;font:inherit;font-size:1.08rem;font-weight:800;color:var(--bg);background:var(--orange);border:0;border-radius:14px;cursor:pointer;text-decoration:none;text-align:center;box-shadow:0 6px 0 #B8752E}
+.btn:hover{background:var(--orange-hover);color:var(--bg)}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #B8752E}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+.btn-inline{width:auto}
+.consent{font-size:.84rem;line-height:1.55;color:var(--text-2);margin:14px 0 0}
+.consent a{color:var(--blue-text)}
+.status{margin-top:14px}
+.status:empty{display:none}
+.honesty{font-size:.95rem;color:var(--text-2);border-left:3px solid var(--purple);padding:2px 0 2px 14px;margin:20px 0 0}
+
+/* ===== phone frames ===== */
+.phone{width:min(250px,64vw);background:#1B2444;border:1px solid #34406B;border-radius:34px;padding:9px;box-shadow:0 30px 70px -28px rgba(152,107,255,.6),0 0 0 6px rgba(82,110,255,.08)}
+.phone img{border-radius:26px;width:100%;aspect-ratio:600/1298;object-fit:cover;background:#24185A}
+.phone.lg{width:min(280px,70vw)}
+.phone.sm{width:100%;max-width:220px}
+.shot-ph{width:100%;max-width:260px;min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;justify-items:center;max-width:470px;margin:0 auto}
+.pair .phone{width:100%;max-width:220px;border-radius:26px;padding:7px}
+.pair .phone img{border-radius:20px}
+figure{margin:0}
+
+/* ===== sections ===== */
+section{padding:56px 0}
+.sec-alt{background:var(--surface)}
+.lead{font-size:1.08rem;color:var(--text-2)}
+.topics{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.topics li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 44px;position:relative;font-weight:600}
+.topics li::before{content:"";position:absolute;left:16px;top:20px;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple))}
+@media (min-width:700px){.topics{grid-template-columns:1fr 1fr}}
+.features{display:grid;gap:22px;margin-top:32px}
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center}
+.feature p:last-child{margin-bottom:0}
+.feature .ico{display:inline-block;margin-right:6px}
+.feature-media{display:flex;justify-content:center}
+.feature.no-media{padding-bottom:20px}
+@media (min-width:860px){
+  .feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:36px 40px;gap:40px}
+  .feature:nth-child(even) .feature-copy{order:2}
+  .feature.no-media{grid-template-columns:1fr}
+}
+.why p{font-size:1.06rem}
+.story-photo{max-width:420px;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center}
+.signoff{font-weight:700;margin-top:4px}
+.steps{list-style:none;padding:0;margin:28px 0;display:grid;gap:14px;counter-reset:s}
+.steps li{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px 76px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;color:var(--bg);background:var(--orange)}
+.steps h3{margin-bottom:.3em}
+.steps p{margin:0;color:var(--text-2)}
+@media (min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}.steps li{padding:76px 22px 22px}.steps li::before{left:22px;top:22px}}
+.ai-box{background:var(--bg);border:1px solid rgba(152,107,255,.55);border-radius:var(--radius);padding:22px 20px;margin-top:32px}
+.ai-box p:last-child{margin-bottom:0}
+.ai-box strong.big{display:block;font-size:1.15rem;margin-bottom:4px}
+
+/* FAQ */
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 52px 18px 18px;font-weight:700;font-size:1.05rem;position:relative;min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:700;color:var(--orange)}
+.faq details[open] summary::after{content:"\2212"}
+.faq .ans{padding:0 18px 18px;color:var(--text-2)}
+.faq .ans p:last-child{margin-bottom:0}
+
+/* final CTA */
+.final{position:relative;overflow:hidden;text-align:left}
+.final::before{content:"";position:absolute;left:50%;top:-40%;transform:translateX(-50%);width:900px;height:700px;max-width:180vw;background:radial-gradient(closest-side,rgba(152,107,255,.22),rgba(82,110,255,.12) 55%,transparent);pointer-events:none}
+.final .wrap{position:relative}
+.final .form-card{max-width:520px}
+@media (min-width:860px){.final h2{text-align:center}.final .form-card{margin:24px auto 0}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:36px 0 48px;font-size:.92rem;color:var(--text-2)}
+footer p{margin:0 0 12px}
+.foot-brand{font-weight:800;color:var(--text)}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px;padding:0;list-style:none}
+.foot-links a{display:inline-block;padding:4px 0}
+.small{font-size:.86rem;color:var(--text-3)}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#signup">Skip to the sign-up form</a>
+
+<!-- DRAFT BAR: delete this whole div before publishing. -->
+<div class="draft-bar" role="note">DRAFT · Not for publishing. Yellow boxes are placeholders. The form sends nothing.</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top">Worksheet Arcade <span>· by Revisa</span></a>
+    <a class="mini-cta" href="#signup">Get the free game</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">Free sample game · 3rd grade Math</p>
+      <h1 id="h-hero">This 3rd grade Math worksheet became a game. <span class="accent">Play it free.</span></h1>
+      <p class="sub">We took a sample review sheet on multiplication and place value and turned it into a real game, with levels, sounds, and a Study mode. It opens on a phone or computer. Nothing to install. No ads. No in-game store.</p>
+
+      <!-- [MAILERLITE EMBED] Replace this <form> with the MailerLite embedded form (keep the labels, ids and consent text).
+           Until then: action is empty, nothing is sent anywhere; JS only validates and shows a demo message. -->
+      <!-- [PIXEL META] Lead: fire on successful MailerLite submit (see the JS at the end). -->
+      <div class="form-card" id="signup">
+        <form class="lead-form" action="" method="post" novalidate data-form="hero" aria-label="Get the free game">
+          <div class="field">
+            <label for="hero-name">First name</label>
+            <input id="hero-name" name="first_name" type="text" autocomplete="given-name" maxlength="50" required aria-describedby="hero-name-err">
+            <span class="err" id="hero-name-err" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="hero-email">Email</label>
+            <input id="hero-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="hero-email-err" placeholder="you@example.com">
+            <span class="err" id="hero-email-err" aria-live="polite"></span>
+          </div>
+          <button class="btn" type="submit">Send me the free game</button>
+          <p class="consent">For parents and caregivers 18+. By signing up, you'll get the free game by email, plus emails from Worksheet Arcade by Revisa with tips for review time and offers for our game builder. Unsubscribe anytime with one click. See our <a class="ph" href="/privacy">[PRIVACY POLICY LINK]</a> and <a class="ph" href="/terms">[TERMS LINK]</a>.</p>
+          <!-- [PIXEL/META DISCLOSURE: pending the lawyer] If the lawyer asks for it, a short line about the Meta pixel on this page goes here, e.g. under the consent text. Do not write it without legal review. -->
+          <div class="status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <p class="honesty">Heads-up: this is a sample game, made from our sample worksheet. It isn't made for your child yet. It shows you what Worksheet Arcade creates. A game from your child's own worksheet is the next step, if you want it.</p>
+    </div>
+
+    <figure class="hero-media">
+      <div class="phone lg">
+        <img src="assets/game-cover.webp" width="600" height="1298" alt="Cover screen of the game &quot;Moonbase Math Mission,&quot; with the mascot Nova and a Start button." fetchpriority="high">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ SECTION 2 · What your kid finds inside ============ -->
+<section class="sec-alt" aria-labelledby="h-inside">
+  <div class="wrap">
+    <div class="narrow">
+      <h2 id="h-inside">A review sheet, rebuilt as a game</h2>
+      <p class="lead">Moonbase Math Mission covers four topics from a typical 3rd grade unit:</p>
+      <ul class="topics">
+        <li>What multiplication means (equal groups, arrays, factors)</li>
+        <li>Multiplying by 2, 5, and 10</li>
+        <li>Multiplying by 3 and 4</li>
+        <li>Place value to the thousands</li>
+      </ul>
+      <p class="lead">That's <span class="ph">[LEVELS]</span> levels and <span class="ph">[QUESTIONS]</span> questions. Here's what your kid will see:</p>
+    </div>
+
+    <div class="features">
+      <article class="feature">
+        <div class="feature-copy">
+          <h3><span class="ico" aria-hidden="true">📖</span>Study mode first.</h3>
+          <p>Before each level, short cards explain the words and tricks. "Double, then double again" for ×4. "A zero holds a place." Your kid can study, then play.</p>
+        </div>
+        <figure class="feature-media">
+          <div class="phone sm"><img src="assets/game-study-card.webp" width="600" height="1298" loading="lazy" alt="Study card explaining place value: the number 4,352 in a place value chart, with the hundreds row highlighted."></div>
+        </figure>
+      </article>
+
+      <article class="feature">
+        <div class="feature-copy">
+          <h3><span class="ico" aria-hidden="true">🎮</span>Levels, not a worksheet.</h3>
+          <p>Each topic is its own level on a map. Questions change shape: tap the answer, match, put in order, pick all that apply.</p>
+        </div>
+        <div class="feature-media">
+          <div class="pair">
+            <figure class="phone"><img src="assets/game-map.webp" width="600" height="1298" loading="lazy" alt="Level map: Level 1 complete with three stars, Level 2 up next."></figure>
+            <figure class="phone">
+              <!-- QUESTION SCREENSHOT: the director picks 04 or 04b. To switch, comment out line A and uncomment line B. -->
+              <img src="assets/game-question.webp" width="600" height="1298" loading="lazy" alt="A question with seven dimes: how much money do you have? Four answer buttons, with 70 cents marked correct."><!-- A: print 04 -->
+              <!-- <img src="assets/game-question-compact.webp" width="600" height="1298" loading="lazy" alt="The question &quot;What is 3 × 6?&quot; with four answer buttons, 18 marked correct, and a short explanation."> B: print 04b -->
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-copy">
+          <h3><span class="ico" aria-hidden="true">🔊</span>Sounds and celebrations.</h3>
+          <p>A happy sound for a right answer. A gentle one for a miss. Fireworks and stars when a level is done. You can mute it all with one tap.</p>
+        </div>
+        <figure class="feature-media">
+          <div class="phone sm"><img src="assets/game-celebration.webp" width="600" height="1298" loading="lazy" alt="&quot;Great job! Level complete!&quot; screen with three stars and confetti."></div>
+        </figure>
+      </article>
+
+      <article class="feature">
+        <div class="feature-copy">
+          <h3><span class="ico" aria-hidden="true">📒</span>The Oops Notebook.</h3>
+          <p>Every missed question goes here, with the right answer and why. Your kid can try it again later. No red marks. Just another shot.</p>
+        </div>
+        <figure class="feature-media">
+          <!-- [SCREENSHOT: Oops Notebook] No print exists yet. Replace this block with:
+               <div class="phone sm"><img src="assets/game-oops-notebook.webp" width="600" height="1298" loading="lazy" alt="The Oops Notebook showing a missed question and a &quot;Try again&quot; button."></div> -->
+          <p class="ph-block shot-ph">[SCREENSHOT: Oops Notebook] · print not made yet. Alt text ready in the comment above.</p>
+        </figure>
+      </article>
+
+      <article class="feature no-media">
+        <div class="feature-copy">
+          <h3><span class="ico" aria-hidden="true">↺</span>Start over anytime.</h3>
+          <p>Progress saves on your device. One button clears it all for a fresh round.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 3 · Why their own worksheet ============ -->
+<section aria-labelledby="h-why">
+  <div class="wrap narrow why">
+    <h2 id="h-why">The way their teacher teaches it.</h2>
+    <p>Math homework today doesn't always look like the way we learned it. Equal groups. Arrays. Number lines. "Double, then double again."</p>
+    <p>So you try to help your way, and review night turns into a debate. Sometimes a full homework battle.</p>
+    <p>A game built from the page that came home follows that page. Same steps. Same words. Same examples. You don't have to explain it your way. The Study cards show it their way.</p>
+    <p>This free game uses our sample sheet. Yours would use theirs: the study guide that came home Tuesday, the spelling list for Friday, the review sheet in the backpack.</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 4 · Why a dad made this ============ -->
+<section class="sec-alt" aria-labelledby="h-story">
+  <div class="wrap narrow">
+    <h2 id="h-story">It started at the kitchen table.</h2>
+    <p class="ph-block">[STORY: the real scene. Example of what we need: your child's age and grade at the time, the subject, what review night looked like at home. Only real facts.]</p>
+    <p class="ph-block">[STORY: the moment you decided to try something different, and what you did the first time.]</p>
+    <p class="ph-block">[STORY: what happened when your child played the first game. Describe only what you saw. No claims about grades.]</p>
+    <p>So I turned what I did into a tool any parent can use. You start with the worksheet that came home. You get back a game built on it.</p>
+    <p>That's Worksheet Arcade. Their schoolwork. Their game.</p>
+    <p class="signoff">— <span class="ph">[DIRECTOR FIRST NAME]</span>, dad and founder of Revisa</p>
+    <!-- [PHOTO] Replace with <img src="assets/director.webp" width="..." height="..." alt="..."> -->
+    <div class="ph-block story-photo">[PHOTO: director, real photo. Child only with parent consent; otherwise hands and screen only.]</div>
+  </div>
+</section>
+
+<!-- ============ SECTION 5 · How it works ============ -->
+<section aria-labelledby="h-how">
+  <div class="wrap">
+    <h2 id="h-how">Three steps. About two minutes.</h2>
+    <ol class="steps">
+      <li><h3>Tell us where to send it.</h3><p>Just your first name and email. We don't ask anything about your child.</p></li>
+      <li><h3>Download the game.</h3><p>The download button shows up right away, and we email it to you too.</p></li>
+      <li><h3>Open it and hand it over.</h3><p>It opens in the web browser on a phone, tablet, or computer. Once it's downloaded, it works without internet.</p></li>
+    </ol>
+    <a class="btn btn-inline" href="#signup" data-jump="hero-name">Send me the free game</a>
+
+    <div class="ai-box narrow">
+      <h3>And when you want one from their worksheet</h3>
+      <p>Snap a photo of the study guide or review sheet. Paste our step-by-step builder into an AI assistant you already use: ChatGPT, Gemini, or Claude. It builds the game from that page. You download one file and hand it over.</p>
+      <p><strong class="big">You use the AI. Your kid just plays.</strong> They never chat with it. The game they get has no login and doesn't connect to the internet.</p>
+      <p>Pay once. No app to install. No in-game store. You'll see exactly what you need before you buy. <span class="ph">[AI REQUIREMENT: confirmar após teste do diretor]</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 6 · Quick questions ============ -->
+<section class="sec-alt faq" aria-labelledby="h-faq">
+  <div class="wrap narrow">
+    <h2 id="h-faq">Quick questions</h2>
+    <details>
+      <summary>Does it work on a phone?</summary>
+      <div class="ans"><p>Yes. It's built for phones first, and it also works on tablets and computers. It opens in your web browser. <span class="ph">[CONFIRM AFTER REAL-DEVICE TEST: iPhone and Android]</span></p></div>
+    </details>
+    <details>
+      <summary>Do I need to install anything?</summary>
+      <div class="ans"><p>No. No app, no account, no download from an app store. It's one file that opens in your browser. No ads and no in-game store, either.</p></div>
+    </details>
+    <details>
+      <summary>Is it safe for my child?</summary>
+      <div class="ans"><p>The game has no ads, no chat, no sign-up, and no links that leave the game. It doesn't connect to the internet or send any information anywhere. Progress is saved only in the browser on your device. The only sign-up is this page, and it's for you, the adult.</p></div>
+    </details>
+    <details>
+      <summary>Is this game made for my child?</summary>
+      <div class="ans"><p>Not this one. It's a sample built from our sample 3rd grade Math worksheet, so you can see and play what Worksheet Arcade makes. With Worksheet Arcade, you can make one from your child's own worksheet, for any grade from K–5 (ages 5–11).</p></div>
+    </details>
+    <details>
+      <summary>My kid isn't in 3rd grade. Is it still worth it?</summary>
+      <div class="ans"><p>It's a quick way to see how it works. If the Math is too easy or too hard, that's exactly why the real thing uses your child's own schoolwork.</p></div>
+    </details>
+    <details>
+      <summary>Will I get spam?</summary>
+      <div class="ans"><p>No. You'll get the game, a few emails on how to get the most out of it, and offers for Worksheet Arcade. <span class="ph">[EMAIL FREQUENCY: e.g., "No more than X emails a week"]</span>. Every email has a one-click unsubscribe.</p></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final" aria-labelledby="h-final">
+  <div class="wrap">
+    <h2 id="h-final">See what a worksheet can become.</h2>
+    <!-- [MAILERLITE EMBED] Second copy of the same MailerLite form (same list/group). -->
+    <!-- [PIXEL META] Lead: same event as the hero form. -->
+    <div class="form-card">
+      <form class="lead-form" action="" method="post" novalidate data-form="final" aria-label="Get the free game (bottom of page)">
+        <div class="field">
+          <label for="final-name">First name</label>
+          <input id="final-name" name="first_name" type="text" autocomplete="given-name" maxlength="50" required aria-describedby="final-name-err">
+          <span class="err" id="final-name-err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="final-email">Email</label>
+          <input id="final-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="final-email-err" placeholder="you@example.com">
+          <span class="err" id="final-email-err" aria-live="polite"></span>
+        </div>
+        <button class="btn" type="submit">Send me the free game</button>
+        <p class="consent">For parents and caregivers 18+. By signing up, you'll get the free game by email, plus emails from Worksheet Arcade by Revisa with tips for review time and offers for our game builder. Unsubscribe anytime with one click. See our <a class="ph" href="/privacy">[PRIVACY POLICY LINK]</a> and <a class="ph" href="/terms">[TERMS LINK]</a>.</p>
+          <!-- [PIXEL/META DISCLOSURE: pending the lawyer] If the lawyer asks for it, a short line about the Meta pixel on this page goes here, e.g. under the consent text. Do not write it without legal review. -->
+        <div class="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <p class="foot-brand">Worksheet Arcade by Revisa · Their schoolwork. Their game.</p>
+    <ul class="foot-links">
+      <li><a class="ph" href="/terms">[Terms of Use]</a></li>
+      <li><a class="ph" href="/privacy">[Privacy Policy]</a></li>
+      <li><a class="ph" href="/refund">[Refund Policy]</a></li>
+      <li>Contact: <span class="ph">[SUPPORT EMAIL]</span></li>
+    </ul>
+    <p>The free game doesn't collect or send any information about your child. It doesn't connect to the internet, and progress stays in the browser on your device.</p>
+    <p>Worksheet Arcade is a review and practice tool. It doesn't replace your child's teacher or school.</p>
+    <p class="small">© <span class="ph">[YEAR]</span> <span class="ph">[COMPANY LEGAL NAME]</span>. <span class="ph">[POSTAL ADDRESS]</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+
+  function setError(input, msg) {
+    var err = document.getElementById(input.getAttribute('aria-describedby'));
+    err.textContent = msg;
+    if (msg) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+    return !msg;
+  }
+
+  function checkName(input) {
+    var v = input.value.trim();
+    return setError(input, v ? '' : 'Please enter your first name.');
+  }
+
+  function checkEmail(input) {
+    var v = input.value.trim();
+    if (!v) return setError(input, 'Please enter your email.');
+    return setError(input, EMAIL_RE.test(v) ? '' : 'Please enter a valid email, like name@example.com.');
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.lead-form'), function (form) {
+    var name = form.querySelector('input[name="first_name"]');
+    var email = form.querySelector('input[name="email"]');
+    var status = form.querySelector('.status');
+
+    // Re-check a flagged field while the parent types, so the error clears as soon as it's fixed.
+    // (Not on blur: clearing the error on blur shifts the button and can swallow the click.)
+    [name, email].forEach(function (input) {
+      input.addEventListener('input', function () {
+        if (input.getAttribute('aria-invalid') === 'true') {
+          (input === name ? checkName : checkEmail)(input);
+        }
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      // DRAFT: nothing is sent anywhere. Remove this handler when the MailerLite embed goes in
+      // (MailerLite brings its own validation and submit).
+      e.preventDefault();
+      status.innerHTML = '';
+      var okName = checkName(name);
+      var okEmail = checkEmail(email);
+      if (!okName || !okEmail) {
+        (okName ? email : name).focus();
+        return;
+      }
+      // [PIXEL META] Lead: fbq('track', 'Lead') goes here, only after MailerLite confirms the sign-up.
+      // Never send user data with the event (no name/email in custom params).
+      // Then redirect to the thank-you page (pagina-obrigado), which shows the download button.
+      // PRIVACY RULE: never put the first name or email in the thank-you URL (no ?name= / ?email=).
+      // The Meta pixel on the thank-you page would send the full URL to Meta. If the thank-you page
+      // needs the name, it must come from a non-URL source (e.g. sessionStorage set here) or be dropped.
+      // GAME RULE: the game file is never embedded (iframe) or hosted on a page that has a pixel.
+      // The download link must point to a file/page with no pixel and no analytics (COPPA).
+      var p = document.createElement('p');
+      p.className = 'ph-block';
+      p.style.margin = '0';
+      p.textContent = '[DEMO] Looks good, ' + name.value.trim() + '. Nothing was sent: the email form isn\u2019t connected yet. Live, this goes to the thank-you page with the download button.';
+      status.appendChild(p);
+    });
+  });
+
+  // "Send me the free game" button in How it works: jump to the hero form and focus the first field.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-jump]'), function (a) {
+    a.addEventListener('click', function () {
+      var target = document.getElementById(a.getAttribute('data-jump'));
+      if (target) setTimeout(function () { target.focus({ preventScroll: true }); }, 0);
+    });
+  });
+})();
+</script>
+</body>
+</html>
