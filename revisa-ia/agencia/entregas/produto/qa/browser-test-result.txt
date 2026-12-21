@@ -1,0 +1,94 @@
+PASS | load time (file://, 390px) | DOMContentLoaded 27 ms, load 30 ms
+PASS | file size | 99.2 KB
+PASS | cover screen shows first
+PASS | cover shows brand + tagline
+PASS | cover uses generic player name
+PASS | background music OFF by default
+PASS | top bar and bottom nav sit above content
+PASS | START opens the map
+PASS | map: Study words + Play level on each level
+PASS | Study Mode marks level as studied after last card
+PASS | Done! Play the level opens level 1 (no study popup when studied)
+PASS | Review words opens the study cards
+PASS | Review words returns to the same question | m1
+PASS | level celebration texts
+PASS | celebration shows performance | GREAT JOB! LEVEL COMPLETE! WAY TO GO, MATH EXPLORER! 📦 Level 1: What Multiplying Means 7 of 10 correct · +70 points ★★★
+PASS | stars: 7/10 = 2 stars | 2
+PASS | KEEP EXPLORING returns to the map
+PASS | score after level 1 | score 70
+PASS | Oops Notebook receives the 3 mistakes | m2,m6,m7
+PASS | Oops Notebook lists 3 cards
+PASS | bottom nav badge shows 3
+PASS | retry from Oops Notebook marks it fixed and keeps score
+PASS | Oops Fixer badge unlocked
+PASS | progress saved after reload
+PASS | cover shows CONTINUE after reload
+PASS | localStorage uses only the game keys | revisaia_math_3rdgrade_sample_v1
+PASS | saved data holds only progress
+PASS | study-first popup appears
+PASS | streak counted and badges | best 13
+PASS | 10/10 = 3 stars
+PASS | side menu opens
+PASS | menu closes after choosing a shortcut
+PASS | final celebration after the last level
+PASS | final celebration texts
+PASS | SEE RESULTS opens final screen
+PASS | completed level opens Practice mode
+PASS | practice keeps points the same
+PASS | badges screen shows unlocked badges
+PASS | music switch OFF by default
+PASS | music switch turns on
+PASS | music switch turns off
+PASS | sound switch turns sound off and saves preference
+PASS | menu closes on backdrop tap
+PASS | Cancel keeps progress
+PASS | Start Over: 1 answers cleared
+PASS | Start Over: 2 score and streak reset
+PASS | Start Over: 3 progress reset
+PASS | Start Over: 4 Oops Notebook cleared
+PASS | Start Over: 5 achievements cleared
+PASS | Start Over: 6 previous feedback cleared
+PASS | Start Over: 7 completion and studied cleared
+PASS | Start Over: 8 saved data cleared
+PASS | Start Over: 9 menus, popups and celebrations closed
+PASS | Start Over: 10 back to the cover
+PASS | Start Over: sound preference kept
+PASS | bottom nav map
+PASS | bottom nav hub
+PASS | bottom nav oops
+PASS | bottom nav badges
+PASS | zero network requests (390 run) | 2 request(s): file://<game>, file://<game>
+PASS | no console errors (390 run) | []
+PASS | 1440: final celebration
+PASS | 1440: all 40 questions answered through the UI | score 360
+PASS | "Play again" asks for confirmation
+PASS | "Play again" uses the Start Over routine
+PASS | zero network requests (1440 run) | 1 request(s)
+PASS | no console errors (1440 run) | []
+PASS | reduced motion: floating background off
+PASS | no audio: sound button shows muted
+PASS | no audio: friendly notice on sound tap
+PASS | reduced motion: celebration card visible right away | opacity 1
+PASS | reduced motion: rocket animation skipped
+PASS | reduced motion + no audio: level flow works
+PASS | no audio: menu explains sounds are off
+PASS | no voice: 🔊 buttons hidden
+PASS | zero network requests (reduced/no-audio run)
+PASS | no console errors (reduced/no-audio run) | []
+PASS | sound "tick" renders with audio and no clipping | peak 0.029, rms 0.0009
+PASS | sound "select" renders with audio and no clipping | peak 0.037, rms 0.0013
+PASS | sound "correct" renders with audio and no clipping | peak 0.114, rms 0.0092
+PASS | sound "wrong" renders with audio and no clipping | peak 0.101, rms 0.0062
+PASS | sound "streak" renders with audio and no clipping | peak 0.063, rms 0.0076
+PASS | sound "swish" renders with audio and no clipping | peak 0.021, rms 0.0008
+PASS | sound "level" renders with audio and no clipping | peak 0.122, rms 0.0051
+PASS | sound "achieve" renders with audio and no clipping | peak 0.082, rms 0.0097
+PASS | sound "whistle" renders with audio and no clipping | peak 0.044, rms 0.0065
+PASS | sound "boom" renders with audio and no clipping | peak 0.103, rms 0.0087
+PASS | sound "ting" renders with audio and no clipping | peak 0.037, rms 0.0042
+PASS | sound "fanfare" renders with audio and no clipping | peak 0.133, rms 0.0195
+PASS | sound "levelCelebration" renders with audio and no clipping | peak 0.189, rms 0.0180
+PASS | sound "finalCelebration" renders with audio and no clipping | peak 0.222, rms 0.0239
+PASS | no console errors (sound run)
+
+92 passed, 0 failed · 104 s

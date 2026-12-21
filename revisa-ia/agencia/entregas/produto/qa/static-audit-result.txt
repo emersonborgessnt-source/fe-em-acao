@@ -1,0 +1,90 @@
+PASS | search "http" | 0 occurrence(s)
+PASS | search "fetch" | 0 occurrence(s)
+PASS | search "XMLHttpRequest" | 0 occurrence(s)
+PASS | search "@import" | 0 occurrence(s)
+PASS | search "<link" | 0 occurrence(s)
+PASS | search "WebSocket" | 0 occurrence(s)
+PASS | search "sendBeacon" | 0 occurrence(s)
+PASS | search "<iframe" | 0 occurrence(s)
+PASS | search "url(" | 0 occurrence(s)
+PASS | search HTML src attribute | 0 occurrence(s)
+PASS | search document.cookie | 0 occurrence(s)
+PASS | search <img | 0 occurrence(s)
+PASS | search <audio/<video | 0 occurrence(s)
+PASS | search @font-face | 0 occurrence(s)
+PASS | one inline script | 1
+PASS | script syntax
+PASS | levels | 4
+PASS | level 1 has 10 questions | 10
+PASS | level 1 question variety | {"mc":5,"fill":1,"tf":1,"match":1,"multi":1,"classify":1}
+PASS | level 1 study cards | 6
+PASS | question m1 (mc) structure + key self-check | answer index / unique options
+PASS | question m2 (mc) structure + key self-check | answer index / unique options
+PASS | question m3 (fill) structure + key self-check | answer index / unique options / one blank
+PASS | question m4 (mc) structure + key self-check | answer index / unique options
+PASS | question m5 (tf) structure + key self-check
+PASS | question m6 (match) structure + key self-check
+PASS | question m7 (multi) structure + key self-check
+PASS | question m8 (mc) structure + key self-check | answer index / unique options
+PASS | question m9 (mc) structure + key self-check | answer index / unique options
+PASS | question m10 (classify) structure + key self-check
+PASS | level 2 has 10 questions | 10
+PASS | level 2 question variety | {"mc":4,"fill":1,"tf":1,"multi":1,"match":1,"order":1,"classify":1}
+PASS | level 2 study cards | 6
+PASS | question f1 (mc) structure + key self-check | answer index / unique options
+PASS | question f2 (fill) structure + key self-check | answer index / unique options / one blank
+PASS | question f3 (mc) structure + key self-check | answer index / unique options
+PASS | question f4 (tf) structure + key self-check
+PASS | question f5 (multi) structure + key self-check
+PASS | question f6 (match) structure + key self-check
+PASS | question f7 (mc) structure + key self-check | answer index / unique options
+PASS | question f8 (order) structure + key self-check
+PASS | question f9 (mc) structure + key self-check | answer index / unique options
+PASS | question f10 (classify) structure + key self-check
+PASS | level 3 has 10 questions | 10
+PASS | level 3 question variety | {"mc":3,"fill":3,"tf":1,"match":1,"multi":1,"order":1}
+PASS | level 3 study cards | 4
+PASS | question t1 (mc) structure + key self-check | answer index / unique options
+PASS | question t2 (fill) structure + key self-check | answer index / unique options / one blank
+PASS | question t3 (fill) structure + key self-check | answer index / unique options / one blank
+PASS | question t4 (tf) structure + key self-check
+PASS | question t5 (fill) structure + key self-check | answer index / unique options / one blank
+PASS | question t6 (match) structure + key self-check
+PASS | question t7 (multi) structure + key self-check
+PASS | question t8 (mc) structure + key self-check | answer index / unique options
+PASS | question t9 (mc) structure + key self-check | answer index / unique options
+PASS | question t10 (order) structure + key self-check
+PASS | level 4 has 10 questions | 10
+PASS | level 4 question variety | {"mc":4,"fill":2,"tf":1,"match":1,"order":1,"multi":1}
+PASS | level 4 study cards | 7
+PASS | question p1 (mc) structure + key self-check | answer index / unique options
+PASS | question p2 (fill) structure + key self-check | answer index / unique options / one blank
+PASS | question p3 (mc) structure + key self-check | answer index / unique options
+PASS | question p4 (tf) structure + key self-check
+PASS | question p5 (fill) structure + key self-check | answer index / unique options / one blank
+PASS | question p6 (match) structure + key self-check
+PASS | question p7 (order) structure + key self-check
+PASS | question p8 (multi) structure + key self-check
+PASS | question p9 (mc) structure + key self-check | answer index / unique options
+PASS | question p10 (mc) structure + key self-check | answer index / unique options
+PASS | each level has its own badge shape and icon
+PASS | arithmetic in facts/orders/matches | 26 checked
+PASS | contrast question prompt: white on main-dark card | 17.35:1 (min 7)
+PASS | contrast answer choice: white on main | 15.52:1 (min 7)
+PASS | contrast correct choice: ink on secondary | 14.35:1 (min 7)
+PASS | contrast wrong choice: ink on alert | 9.39:1 (min 7)
+PASS | contrast feedback ok: ink on secondary | 14.35:1 (min 7)
+PASS | contrast feedback bad: ink on alert-light | 11.86:1 (min 7)
+PASS | contrast titles: secondary on main-dark | 12.90:1 (min 4.5)
+PASS | contrast ghost button: secondary on main | 11.53:1 (min 4.5)
+PASS | contrast primary button: ink on secondary | 14.35:1 (min 4.5)
+PASS | contrast figures/study boxes: ink on white | 19.31:1 (min 7)
+PASS | contrast hint: secondary-light on main-dark | 14.90:1 (min 4.5)
+PASS | contrast highlight row: ink on secondary-light | 16.57:1 (min 7)
+PASS | contrast badge count: ink on alert | 9.39:1 (min 4.5)
+PASS | contrast star icon: alert on main-dark (icon) | 8.44:1 (min 3)
+PASS | contrast disabled button: white on main-light | 11.34:1 (min 4.5)
+PASS | BRAND constant
+PASS | no content copied from the Portuguese sample
+
+88 passed, 0 failed

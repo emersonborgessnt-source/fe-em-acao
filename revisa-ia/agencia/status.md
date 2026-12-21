@@ -25,9 +25,9 @@
 | Entrega | Agente | Situação |
 |---|---|---|
 | Prompt mestre em inglês (v1) | copywriter-eua | Entregue: `entregas/produto/master-prompt-en-v1.md` (notas em `notas-adaptacao-en-v1.md`). Falta: decisões do diretor, revisão nativa e teste numa IA |
-| Jogo de exemplo em inglês (lead magnet): 3rd grade Math | tecnico-lancamento | Em andamento |
+| Jogo de exemplo em inglês (lead magnet): "Moonbase Math Mission", 4 fases, 40 questões | tecnico-lancamento | Entregue e testado (88/88 auditoria, 92/92 navegador). Falta: celular real, som e voz ouvidos, revisão nativa. Link privado: https://claude.ai/artifact/Avo85mREF6RySkLAA5rihK |
 | Página do jogo grátis, página de obrigado e e-mail de entrega (copy) | copywriter-eua | Entregue em `entregas/copy/`. Falta: história, endereço, links e decisões da oferta |
-| Página do jogo grátis (código) | tecnico-lancamento | Aguarda o copy e o jogo de exemplo |
+| Página do jogo grátis (código) | tecnico-lancamento | Aguarda a revisão do copy (em andamento) |
 | Plano de tráfego da fase de aprendizado, pedido de criativos e planilha | trafego-pago | Entregue em `entregas/trafego/`. Meta, verba US$ 350 a 385, CPA máx. US$ 15,94 |
 | Pesquisa de público nos EUA | estrategista-lancamento | Entregue em `entregas/estrategia/pesquisa-publico-eua.md`. Números vieram de resultados de busca: conferir no link antes de usar |
 | FAQ, macros, objeções e encaminhamentos | suporte-vendas | Entregue em `entregas/suporte/`. Macro do iPhone aguarda teste |
@@ -40,6 +40,7 @@
 
 ## Histórico
 
+- **21/12/2026:** jogo de exemplo em inglês entregue e testado; prints para anúncios em `entregas/produto/prints/`. 12 ajustes sugeridos para o prompt mestre (ver relatório de QA).
 - **21/12/2026:** diretor aprovou: IA fora de títulos e ganchos ("You use the AI. Your kid just plays."), pilares "the way their teacher teaches it" e "pay once, no app, no in-game store", regra de geração em partes. Briefing atualizado (seções 3 e 6.1).
 - **21/12/2026:** calendário orgânico de 04/01 a 03/02/2027 e roteiros da semana 1 entregues (5 posts por semana, cerca de 80% valor e 20% venda).
 - **21/12/2026:** FAQ (16 perguntas), 17 macros, 9 objeções e encaminhamentos entregues.
