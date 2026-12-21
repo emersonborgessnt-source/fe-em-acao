@@ -40,6 +40,7 @@
 
 ## Histórico
 
+- **21/12/2026:** rascunhos entregues: página do jogo grátis (código + QA), Privacy Policy, Terms of Use, sequência pós-captura (6 e-mails), roteiros de 8 anúncios, página de vendas, proposta de upsell, guia e textos do checkout Hotmart, página de obrigado da compra. 12 ajustes do técnico aplicados no prompt mestre. Tudo aguarda decisões do diretor, teste nas 3 IAs, teste em iPhone/Android e revisão de advogado (legal).
 - **21/12/2026:** copywriter aplicou as três mudanças aprovadas: regra de entrega em partes (prompt mestre 15.1) e revisão das 3 peças de copy (IA fora dos títulos, novos pilares, requisito de IA antes da compra). Regra de partes ainda não testada numa IA real.
 - **21/12/2026:** jogo de exemplo em inglês entregue e testado; prints para anúncios em `entregas/produto/prints/`. 12 ajustes sugeridos para o prompt mestre (ver relatório de QA).
 - **21/12/2026:** diretor aprovou: IA fora de títulos e ganchos ("You use the AI. Your kid just plays."), pilares "the way their teacher teaches it" e "pay once, no app, no in-game store", regra de geração em partes. Briefing atualizado (seções 3 e 6.1).
