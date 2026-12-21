@@ -8,8 +8,8 @@
 
 ## Decisões pendentes do diretor
 
-1. **Nome do produto nos EUA:** recomendação **Worksheet Arcade** (worksheetarcade.com livre em 21/12/2026). Antes de comprar: busca oficial no USPTO e @ no Instagram e no TikTok. Ver `entregas/estrategia/verificacao-nomes.md`
-2. **Domínio:** comprar junto com o nome
+1. **Checagens do nome Worksheet Arcade:** busca oficial no USPTO (classes 9 e 41) e @worksheetarcade no Instagram e no TikTok
+2. **Comprar worksheetarcade.com** logo após as checagens
 3. **Endereço postal** para o rodapé dos e-mails (exigência da lei CAN-SPAM)
 4. **Teste no iPhone** de como o pai abre o arquivo .html baixado
 5. **Revisores nativos:** encontrar 2 ou 3 famílias americanas para revisar o jogo e testar o produto
@@ -29,6 +29,7 @@
 
 ## Histórico
 
+- **21/12/2026:** diretor fechou o nome **Worksheet Arcade** e o domínio worksheetarcade.com, condicionados às checagens. Nome aplicado no prompt mestre em inglês.
 - **21/12/2026:** nomes verificados. Os quatro .com originais estão registrados e Study Quest já existe na App Store. Recomendado Worksheet Arcade.
 - **21/12/2026:** diretor fechou Hotmart (checkout) e MailerLite (e-mail).
 - **21/12/2026:** comparativo de checkout (Hotmart, Lemon Squeezy, Paddle, Gumroad) e e-mail (MailerLite, Kit) entregue com fontes.

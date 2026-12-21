@@ -50,7 +50,7 @@ As fases do `playbook-lancamento-eua.md` continuam valendo, com a Fase 4 (carrin
 
 | Item | Valor |
 |---|---|
-| Nome do produto nos EUA | [A DEFINIR] Marca nova em inglês, com "by Revisa" de apoio. Candidatos: **Homework Arcade**, **Study Quest**, **Review Quest**, **LessonPlay**. Antes de escolher, confirmar: domínio .com, marca no USPTO, @ no Instagram e no TikTok. Não usar "Revisa" sozinho: em inglês americano, *revise* significa editar texto, não estudar. |
+| Nome do produto nos EUA | ✅ **Worksheet Arcade**, assinado "by Revisa" (decidido em 21/12/2026). Assinatura completa: "Worksheet Arcade · Their schoolwork. Their game." **Condicionado a:** busca oficial no USPTO (classes 9 e 41) e @worksheetarcade livre no Instagram e no TikTok. Ver `entregas/estrategia/verificacao-nomes.md` |
 | Preço principal | 🧪 **US$ 17**. Subir para US$ 27 se a conversão aguentar |
 | Order bump | 🧪 **Pacote de prompts por matéria** (Math, Spelling, Reading, Science) por **US$ 9**. Nunca pré-marcado |
 | Garantia | ✅ **30 dias, dinheiro de volta, sem perguntas** |
@@ -58,7 +58,7 @@ As fases do `playbook-lancamento-eua.md` continuam valendo, com a Fase 4 (carrin
 | Calendário | 🧪 **Fevereiro de 2027:** funil no ar com verba de aprendizado. **Março e abril de 2027:** empurrão maior, época das provas estaduais nos EUA |
 | Orçamento de mídia | 🧪 **US$ 20 a 30 por dia por 2 semanas** (cerca de US$ 300 a 400) como verba de aprendizado. Escala só depois de ver o custo por venda |
 | Ferramenta de e-mail | ✅ **MailerLite** (decidido em 21/12/2026). Começar no plano gratuito (250 assinantes, 3 automações) e subir para o pago **antes** de passar de 250, porque o gratuito pausa envios ao passar do limite. Endereço postal para o rodapé (CAN-SPAM): [A DEFINIR] |
-| Domínio | [A DEFINIR] .com com o nome escolhido |
+| Domínio | ✅ **worksheetarcade.com** (livre em 21/12/2026). Comprar logo após as checagens do nome |
 | Rosto | ✅ **O diretor aparece e grava em inglês, com legenda.** Apoio: vídeos de tela do jogo com narração. A criança só aparece com consentimento do responsável; caso contrário, só mãos e tela |
 
 ## 6. Ângulo central da mensagem
