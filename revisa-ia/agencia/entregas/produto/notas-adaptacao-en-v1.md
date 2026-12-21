@@ -78,6 +78,33 @@ Conteúdos americanos que entraram como referência (seção 4): short and long 
 2. Juntar partes é difícil no celular. O passo a passo diz "easiest on a computer". Se o teste mostrar que muitos pais só têm celular, precisamos de um tutorial em vídeo ou de outro caminho (por exemplo, o caminho C do documento de opções de IA).
 3. Confirmar se o FAQ e as macros de suporte devem ganhar uma resposta para "o jogo veio em partes, e agora?" (não editei `entregas/suporte/`).
 
+### 21/12/2026 · 12 ajustes do técnico após o jogo de exemplo
+
+**Por quê:** ao gerar o jogo de exemplo (3rd grade Math), o técnico listou 12 pontos em que o prompt estava vago ou causou problema. Fonte: `entregas/produto/qa/relatorio-sample-game-en.md`, seção 6. A seção 15.1 e a regra 13.1 não foram alteradas (só ganharam acréscimos).
+
+| Item | Onde | Mudança |
+|---|---|---|
+| 1 | 5. Modo Estudar, 12. Estrutura | Rótulo por matéria: "📖 Study words" / "📖 Review words" em Reading, Phonics, Spelling, vocabulário e World Language; "📖 Study" / "📖 Review" em Math, Science, Social Studies e o resto. Um par só por jogo. A conquista passou de "estudar todas as palavras" para "estudar todos os cartões". |
+| 2 | 3. Passo 1, 7.3 Som, 11. Conclusão | Sem nome da criança: a IA escolhe um apelido curto ligado ao tema ("Space Explorer", "Star Chef", "Math Explorer") e usa em todo lugar do nome, inclusive na frase falada. Proibido "Player", "Kid" ou nome inventado. |
+| 3 | 6.5 (nova) | **Proposta, marcada `[DIRETOR DECIDE]`:** marca num único lugar no topo do script (`const BRAND`), visível só na capa (linha pequena com a tagline) e no rodapé do menu, e opcional no `<title>`. Discreta, nunca nas questões nem nas comemorações, só texto, nunca link. |
+| 4 | 6.2 Leitura, 14. Auditoria | Nenhuma palavra, número ou preço quebrado no meio a 390 px (inclui pronúncias com hífen). Duas colunas de alternativas só quando todas cabem inteiras; senão, uma coluna. Checagem nova na auditoria e nos testes. |
+| 5 | 4. Variedade, 14. Auditoria | Exemplos de variedade para fluência de fatos (estratégia, contagem, dinheiro, achar o erro, fato invertido, usar um fato conhecido, ordenar produtos, problema curto). Proibido entregar dez "a × b = ?". |
+| 6 | 6.1 Cores, 14. Auditoria | Dinheiro, relógio e medidas desenhados em CSS ou SVG com o valor escrito ("10¢"), sem depender da cor do emoji (🪙 é dourado; dime e nickel são prateados). |
+| 7 | 5. Modo Estudar, 13. Requisitos, 14. Auditoria | Botões 🔊 escondidos até achar uma voz no idioma certo; checagem ao abrir e no evento `voiceschanged`; se nenhuma voz chegar, ficam escondidos e o jogo segue. Nos testes, dizer que a voz não foi testada quando o navegador não tem voz. A regra de voz saiu da seção 5 e ficou só na 13. |
+| 8 | 12. Estrutura, 14. Auditoria | Na barra de cima, a 390 px, os cinco controles vêm primeiro; o título do jogo pode sumir no celular e voltar em telas maiores. |
+| 9 | 10. Progresso, 14. Auditoria | Jogar de novo uma fase concluída é treino: não muda pontos, estrelas nem resultado, e a comemoração não repete. Refazer do Oops Notebook marca "Fixed!", não muda pontos nem estrelas e pode contar para conquista. Uma linha avisa a criança ("Practice round: just for fun!"). |
+| 10 | 15. Entrega | Regra nova para jogo sem adulto na conversa (como o jogo de exemplo): sem botão nem caixa vermelha; a IA termina com o mesmo conteúdo em texto simples, pronto para a página onde o jogo é oferecido. **A página do lead magnet precisa levar esse texto** (o técnico já deixou um rascunho na seção 7 do relatório). |
+| 11 | 13.1 Privacidade, 14. Auditoria | Registrado como regra: o jogo usa só fontes do sistema (arredondadas quando existirem), nunca a fonte da marca nem arquivo de fonte, mesmo a pedido. Busca por "@font-face" acrescentada aos testes. |
+| 12 | 10. Chaves de armazenamento | **Proposta, marcada `[DIRETOR DECIDE]`:** manter o prefixo `revisaia_` (não aparece para o usuário e é o do jogo de exemplo). Alternativa: `wsarcade_`. |
+
+**Correções de coerência feitas junto:** a seção 12 ainda chamava o caderno de "MISTAKE NOTEBOOK"; virou "OOPS NOTEBOOK", conforme decisão do briefing (6.2). "a Oops Notebook" virou "an Oops Notebook".
+
+**O diretor precisa decidir:**
+1. Item 3: aprovar, ajustar ou cortar a regra da marca no jogo (seção 6.5).
+2. Item 12: prefixo `revisaia_` ou `wsarcade_`.
+3. Item 11: só ciência. O jogo não terá a Plus Jakarta Sans. Isso vale só dentro do jogo; páginas de venda continuam com a fonte da marca.
+4. Antes de publicar o prompt, apagar as duas linhas `[DIRETOR DECIDE: ...]` (estão em português e a IA do comprador não deve vê-las).
+
 ## 4. Checklist de compliance
 
 - [x] Fala com adultos, não com crianças (o assistente fala com o adulto; regra explícita nas seções 2 e 16) · [x] Nenhum depoimento, número ou resultado inventado · [x] Nenhuma promessa acadêmica (regra explícita na seção 16; assinatura original não traduzida) · [x] Preço e condições: não se aplica, sem preço no prompt · [x] E-mail: não se aplica · [x] Nenhuma coleta de dados dentro do jogo (seção 13.1 + auditoria de privacidade)

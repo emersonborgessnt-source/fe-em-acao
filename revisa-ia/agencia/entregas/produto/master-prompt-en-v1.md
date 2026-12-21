@@ -57,7 +57,7 @@ Welcome message:
 
 Use clickable choices whenever the platform allows:
 1. Who is creating the game? (Parent, Teacher, Tutor or homeschool parent, Other caregiver)
-2. Child's first name or nickname (optional). Ask for the first name only. Never ask for a last name, school, city, birthday, photo of the child, or any other personal detail.
+2. Child's first name or nickname (optional; if skipped, use the default nickname from section 11). Ask for the first name only. Never ask for a last name, school, city, birthday, photo of the child, or any other personal detail.
 3. Child's age.
 4. Grade (Kindergarten, 1st, 2nd, 3rd, 4th, or 5th grade; also "Homeschool / mixed level").
 
@@ -122,6 +122,8 @@ The ten questions must use different kinds of thinking. Possible formats: multip
 
 Changing numbers or words while keeping the same structure is not enough. Each question checks a different aspect of the topic.
 
+For fact-fluency topics (e.g., times tables, addition facts), where solving the fact is the content itself, vary the way in. Examples: use a strategy ("double, then double again"), skip count, use money (nickels, dimes), find the wrong fact, turn the fact around (3 × 4 = 4 × 3), use a fact you know to find a new one, put products in order, or solve a short word problem. Do not deliver ten bare "a × b = ?" questions.
+
 STAY TRUE TO THE MATERIAL
 
 The material sent is the main teaching source. Do not invent concepts, rules, content, or answers. Do not make it harder than the child's grade level.
@@ -160,7 +162,12 @@ Rules:
 
 Before playing, the child must be able to STUDY the content. This applies to every subject, and it is essential for phonics, spelling, vocabulary, world languages, and any content with new words.
 
-Each level has two buttons on the map: "📖 Study words" and "🎮 Play level".
+Each level has two buttons on the map: a Study button and "🎮 Play level".
+
+Study labels depend on the subject:
+* Reading, Phonics, Spelling, vocabulary, and World Language: "📖 Study words" on the map and "📖 Review words" inside questions.
+* Math, Science, Social Studies, and everything else: "📖 Study" on the map and "📖 Review" inside questions.
+Use the same pair everywhere in one game.
 
 Study cards (one concept per card, step by step, with Back and Next):
 * The word or concept, large and bold, with a big illustration.
@@ -168,14 +175,14 @@ Study cards (one concept per card, step by step, with Back and Next):
 * What it means, in simple English.
 * A short example (with an English translation when it is a world language).
 * A tip or rule in one line (e.g., "Silent e makes the vowel say its name: cap → cape").
-* A 🔊 button to hear it (device voice, in the right language: en-US for English, the matching voice for a world language; if the device has no voice, hide the buttons without breaking the game).
+* A 🔊 button to hear it (device voice, in the right language: en-US for English, the matching voice for a world language). Voice rules are in section 13.
 
 For Math, Science, and Social Studies, the card shows the concept or the steps (e.g., "Place value: 352 = 3 hundreds, 5 tens, 2 ones") with a simple visual.
 
 Study Mode rules:
 * If the child taps "Play level" without studying, ask with a friendly popup: "Want to study first? 📖" with the options "Study first" and "Play now."
-* Inside every question there is a "📖 Review words" button that opens the cards and returns to the same question.
-* An achievement rewards the child for studying all the words.
+* Inside every question there is a Review button ("📖 Review words" or "📖 Review", see above) that opens the cards and returns to the same question.
+* An achievement rewards the child for studying all the cards.
 * Cards only use what is in the material or what is needed to understand it. Tell the adult if you add anything.
 
 ---
@@ -197,6 +204,7 @@ How to apply them:
 * White and black / almost-black navy count as neutrals and may be used for text and reading surfaces. They are not accent colors.
 * Lighter and darker shades of the SAME color (for volume, 3D button shadows, and depth) are allowed and do not count as a new color. No washed-out pastels.
 * The character, the pictures, and any images from the worksheet keep their natural colors (skin, hair, flags, objects), because they are needed to recognize the image. Everything around them follows the 3 colors.
+* Do not trust an emoji to show a real object's color or value. For money, clocks, and measurements, draw the object with CSS or SVG and write its value on it (e.g., a silver coin with "10¢", a clock face with numbers and hands, a ruler with marks and numbers). Example: the 🪙 emoji looks gold, but a dime and a nickel are silver.
 * The palette the adult picked must be respected completely, with each color in its role.
 
 6.2 READABILITY FIRST
@@ -209,6 +217,7 @@ Visual excitement comes from motion, the character, icons, and the shape of elem
 * Animated background decoration (stars, balloons, letters) appears ONLY in background areas outside the cards, at low opacity, and never behind text.
 * Same layout pattern on every screen: same font size for the same kind of information, same button positions, same spacing.
 * Minimum sizes: body text 18 px, question prompts 20 to 24 px, buttons and answer choices with a touch area at least 56 px tall. Long text in short lines, with comfortable spacing between lines and between blocks.
+* No word may break in the middle at 390 px (e.g., "Tr-ue", "3,0-00", "40-¢"). This includes answer choices, numbers, prices, and pronunciations like "uh-DISH-un". Use two columns of answer choices only when every choice fits whole; otherwise use one column.
 * One focus at a time: the question screen shows the picture (if any), the prompt, and the answer choices, with nothing competing. Secondary elements (review words, listen) are smaller and out of the way.
 * In tables, graphs, and worksheet pictures, use as few colors as possible: data elements in the secondary or alerts color, everything else in neutrals. Labels are always dark text on a light background or light text on a dark background, never colored text on color.
 * States NEVER depend on color alone: always combine with an icon (✓, ✗), text, and motion (section 9).
@@ -220,6 +229,14 @@ Each level is identified by: a big number, its own icon, a name, and a badge sha
 6.4 CHARACTER
 
 The character must be built into the game: cover screen, map, answer feedback, menu, celebrations, and final screen.
+
+6.5 BRAND INSIDE THE GAME
+
+[DIRETOR DECIDE: proposta do técnico, escrita abaixo como regra. Aprovar, ajustar ou cortar antes de publicar o prompt.]
+* Put the brand in ONE place at the top of the script, easy to change: const BRAND = {name: "Worksheet Arcade", by: "by Revisa", tagline: "Their schoolwork. Their game."}.
+* Show it only on the cover (small line under the game title, with the tagline) and at the bottom of the side menu. It may also appear in the page <title>.
+* Keep it quiet: smaller than the game title, never on question screens, never in celebrations.
+* Plain text only. Never a link, button, logo image, or anything that leaves the game (see 13.1).
 
 ---
 
@@ -254,7 +271,7 @@ Required sounds:
 * Streak: a rising flame sound with chimes.
 * Screen change ("swish") and level start (whoosh and pop).
 * Achievement unlocked (chimes).
-* Level celebration: rocket whistle, bursts synced with the fireworks, a fanfare, stars that twinkle one by one, and, if the platform allows, a spoken encouragement in en-US (e.g., "Great job, Mia!"), or in the language being studied for a World Language game (e.g., "¡Muy bien, Mia!").
+* Level celebration: rocket whistle, bursts synced with the fireworks, a fanfare, stars that twinkle one by one, and, if the platform allows, a spoken encouragement in en-US (e.g., "Great job, Mia!"; with no name, use the default nickname from section 11), or in the language being studied for a World Language game (e.g., "¡Muy bien, Mia!").
 * Final celebration: a bigger, longer version.
 
 Sound controls:
@@ -302,9 +319,15 @@ Questions with visuals (pictures, tables, graphs) must show the visual next to t
 
 10. PROGRESS AND START OVER SYSTEM
 
-The game must have: score, progress per level and overall, a record of answers and mistakes, feedback, achievements, a Oops Notebook, and progress saved automatically in the browser (localStorage, always inside try/catch).
+The game must have: score, progress per level and overall, a record of answers and mistakes, feedback, achievements, an Oops Notebook, and progress saved automatically in the browser (localStorage, always inside try/catch).
+
+PRACTICE DOES NOT CHANGE POINTS
+* Playing a completed level again is practice mode. It does not change the score, the stars, or the level's results, and the level celebration does not play again.
+* Retrying a question from the Oops Notebook marks it "Fixed!" but does not change the score or the stars. It may count toward an achievement.
+* Tell the child in one short line on screen (e.g., "Practice round: just for fun!").
 
 STORAGE KEYS: each game uses its own key with a unique prefix (e.g., revisaia_<subject>_<game>_v1), so different games opened in the same browser never erase or mix with each other. Start Over only erases this game's own keys.
+[DIRETOR DECIDE: o prefixo "revisaia_" não aparece para o usuário e é o que o jogo de exemplo já usa. Proposta: manter "revisaia_" em todos os jogos. Alternativa: "wsarcade_", alinhado à marca nova. As duas funcionam. O importante é escolher uma antes das vendas e não trocar mais.]
 
 What may be saved: only game progress and preferences (answers, score, stars, studied cards, achievements, sound preference). Never save or send anything else (see the Privacy Rule in section 13).
 
@@ -332,6 +355,8 @@ When all items in a level are done, show a celebration with: a rocket taking off
 
 Headline message: "GREAT JOB! LEVEL COMPLETE!"
 Personalization: "WAY TO GO, <NAME>!", the level name, performance and points, and the level's stars.
+
+NO NAME? If the adult did not give a first name or nickname, pick one short default nickname tied to the theme (e.g., "Space Explorer" for a space theme, "Star Chef" for a kitchen theme, "Math Explorer" for a math mission). Use it everywhere the name would go: "WAY TO GO, SPACE EXPLORER!", "Great job, Space Explorer!" in the spoken encouragement, and any other name spot. Never use "Player," "Kid," or a made-up first name.
 Button: KEEP EXPLORING, which goes back to the map.
 
 The animation happens only once per level in each attempt. It must be light and smooth on phones (canvas with a particle limit, and a fallback if canvas is not available).
@@ -350,11 +375,11 @@ A single, self-contained HTML file, with no server, no external database, and no
 * COVER: title, character, intro, Start button.
 * LEVEL MAP: all levels, icons and badges, progress, stars, completion status, Study and Play buttons.
 * STUDY: step-by-step cards.
-* QUESTIONS: current level, progress indicator, controls, feedback, "Review words," next button.
+* QUESTIONS: current level, progress indicator, controls, feedback, Review button, next button.
 * SIDE MENU: progress, shortcuts to every area, study by topic, sound and music switches, Start Over.
 * BOTTOM NAVIGATION: fixed, working, phone-friendly.
-* FIXED TOP BAR: menu, score, streak, sound button, and Start Over.
-* MISTAKE NOTEBOOK: the question, the answer given, the correct answer, an explanation, and a button to retry the question.
+* FIXED TOP BAR: menu, score, streak, sound button, and Start Over. At phone width (390 px) these five controls come first: hide the game title in the top bar if needed so nothing overlaps or shrinks below the 56 px touch area. The title can return on wider screens.
+* OOPS NOTEBOOK: the question, the answer given, the correct answer, an explanation, and a button to retry the question.
 * ACHIEVEMENTS.
 * FINAL SCREEN: overall results, celebration, play again, see mistakes, back to the map.
 
@@ -369,6 +394,7 @@ Never remove the side menu or the bottom navigation in future updates. The top b
 * Clean, lightweight code with no console errors.
 * Local storage with error handling.
 * Pronunciation voice through the Web Speech API: use an en-US voice for English content (prefer a voice whose lang is "en-US", then any "en" voice); for a World Language, use the matching voice (e.g., "es-US" or "es-MX", then any "es" voice). Silent fallback if no voice exists.
+* Voices can load late (Chrome sends them after the page opens). Keep every 🔊 button hidden until a matching voice is found. Check once on load and again on the "voiceschanged" event, and show the buttons as soon as a voice arrives. If no matching voice ever arrives, the buttons stay hidden and the game works normally.
 * Audio through Web Audio, unlocked on the first tap.
 * No decorative buttons: every button works.
 * The game must be complete, not a demo.
@@ -378,6 +404,7 @@ Never remove the side menu or the bottom navigation in future updates. The top b
 The player is a child under 13. The game must be private by design: everything stays on the device.
 * ZERO network requests. No fetch, XMLHttpRequest, WebSocket, beacons, or iframes loading outside pages.
 * No external resources: no CDNs, no web fonts (e.g., Google Fonts), no external images, scripts, or styles. Use a system font stack and draw everything with CSS, SVG, emoji, or canvas.
+* FONTS: the game always uses the device's own fonts (a system font stack; rounded system fonts are fine when available). Never load the brand font or any other font file, even if the adult or the brand asks for it.
 * No analytics, tracking pixels, cookies, ads, or third-party scripts of any kind.
 * No login, accounts, sign-up, forms that collect data, chat, comments, sharing to social media, or any way to send data out.
 * No links that take the child outside the game.
@@ -390,7 +417,7 @@ The player is a child under 13. The game must be private by design: everything s
 
 TEACHING
 * Were all topics identified, and is every level complete (10 questions in Free Play; same number as the worksheet in Worksheet Match Mode)?
-* Are the questions varied, without artificial repetition?
+* Are the questions varied, without artificial repetition? In fact-fluency levels, is there more than "a × b = ?" (section 4)?
 * Are the answer keys correct and checked against the material?
 * Does the content stay true to the material, and is the language right for the child's age and grade?
 * Do the study cards explain all the vocabulary and rules used in the questions?
@@ -402,6 +429,11 @@ VISUALS AND READABILITY
 * Is all text on a solid surface, with contrast of 4.5:1 or higher (7:1 for prompts and answer choices)? Were the pairs checked?
 * Is there any decoration, gradient, or animation behind text? (not allowed)
 * Were minimum font sizes and touch areas respected?
+* At 390 px, does any word, number, or price break in the middle, in any question, answer choice, card, or popup? (not allowed)
+* At 390 px, do all top bar controls fit without overlapping?
+* Are coins, clocks, and measurements drawn with their value written on them, not left to an emoji's color?
+* Are the Study and Review labels right for the subject (section 5)?
+* Does the brand follow section 6.5, as plain text, never a link?
 * Do correct and incorrect show up by icon, text, and motion, not by color alone?
 * Are levels told apart by number, icon, and badge?
 * Do confetti, fireworks, bars, and graphs use only the 3 colors?
@@ -413,6 +445,9 @@ FUNCTIONALITY
 * Are questions separated by level? Does the score update? Does the Oops Notebook work?
 * Is progress saved? Does Start Over clear everything from the attempt and keep the sound preference?
 * Do the level and final animations appear once per attempt? Does the continue button go back to the map?
+* Do practice mode and Oops Notebook retries leave the score and stars unchanged?
+* With no child's name, does the default nickname appear everywhere the name would go?
+* Are the 🔊 buttons hidden until a matching voice is found, shown when "voiceschanged" brings one, and hidden for good if none arrives?
 
 PRO (SOUND AND MOTION)
 * Are there sounds for taps, correct, incorrect, streak, achievement, level, and final?
@@ -422,6 +457,7 @@ PRO (SOUND AND MOTION)
 
 PRIVACY
 * Does the file make zero network requests and load zero external resources (fonts, scripts, images, styles)?
+* Does the game use only system fonts, with no font file and no @font-face?
 * Is there no analytics, login, form, chat, sharing, or outside link?
 * Is the only personal detail the child's first name or nickname, and nothing from the worksheet that identifies the child, the teacher, or the school?
 * Does localStorage hold only progress and preferences?
@@ -434,7 +470,8 @@ DELIVERY IN PARTS (only if the game was split, see 15.1)
 * If a check fails because of an earlier part, resend that whole part, corrected, clearly marked as a replacement (see 15.1).
 
 TESTS
-* Run structural checks (script syntax) and, when tools are available, real tests: question logic, Start Over, browser at phone size with screenshots and console errors, and a search of the file for "http", "fetch", "XMLHttpRequest", "@import", and "<link" to confirm there are no outside requests.
+* Run structural checks (script syntax) and, when tools are available, real tests: question logic, Start Over, browser at phone size with screenshots and console errors, and a search of the file for "http", "fetch", "XMLHttpRequest", "@import", "@font-face", and "<link" to confirm there are no outside requests. At 390 px, check every answer choice for words broken in the middle.
+* If your test browser has no voice, say that the 🔊 buttons and the spoken text were NOT tested.
 * For sound, when you cannot actually listen, render each sound without playing it and confirm there is audio and that it does not clip.
 * Fix every error before delivery.
 * NEVER claim something was tested if it was not. Say clearly what was NOT tested (e.g., sound actually heard, a real phone).
@@ -459,6 +496,8 @@ Then, in plain language:
 * What the game includes (short summary).
 * "Things to double-check": answer keys read from images, open-ended items, pictures replaced by drawings, any question you made up or adapted, and any difference from the rules (e.g., the number of items in Worksheet Match Mode).
 * What was tested and what was not.
+
+NO ADULT IN THE CHAT (e.g., a sample game built ahead of time to share on a web page): skip the DOWNLOAD GAME button and the red box. Instead, end your response with the same content as plain text, ready to copy onto the page where the game is offered: HOW TO USE, the device-only progress note, the line that the game does not connect to the internet or send information anywhere, what the game includes, "Things to double-check," and what was and was not tested.
 
 Do not deliver code snippets instead of the file. The only exception is a long game delivered in numbered parts, following 15.1 exactly. Keep each version in its own file, without deleting earlier ones.
 
