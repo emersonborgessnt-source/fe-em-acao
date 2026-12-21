@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You're in · Worksheet Arcade by Revisa</title>
+<meta name="description" content="Your Worksheet Arcade access, your first game step by step, and how to get help.">
+<!-- Buyer thank-you page: keep noindex even after launch (it is only reached after checkout). -->
+<meta name="robots" content="noindex, nofollow">
+<!-- Our URL (already cleaned below) is never sent in full to other sites when the buyer clicks a link. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#080B16">
+<link rel="icon" href="data:,">
+
+<script>
+/* =====================================================================
+   CONFIG · fill in before publishing (see README.md)
+   It lives here, in the <head>, because the URL clean-up below must run
+   BEFORE the Meta Pixel. No keys, tokens, or passwords: everything is public.
+   ===================================================================== */
+var CONFIG = {
+  // [ACCESS LINK] Where the buyer opens the product (e.g. the Hotmart purchase/members area).
+  // Empty = draft: the OPEN WORKSHEET ARCADE button shows a [DEMO] note on click.
+  accessUrl: "",
+
+  // [SUPPORT EMAIL] e.g. "help@worksheetarcade.com". Empty = keep the yellow placeholders.
+  supportEmail: "",
+
+  // Legal pages. Empty = keep the yellow placeholders. Refund Policy = section 8 of the Terms.
+  legal: { terms: "", privacy: "", refund: "" },
+
+  // Upsell (Ready-to-Play Pack) is PROPOSED, NOT APPROVED. If the director does not approve it, set false:
+  // the pack versions (V3, V4, V5) are then ignored even if a pack parameter arrives.
+  upsellEnabled: true,
+
+  // true = if no bump flag arrives, still show the Subject Prompt Pack block in its conditional form
+  // ("Added the Subject Prompt Pack?"). Use it if Hotmart cannot tell this page whether the bump was bought.
+  bumpFallback: false,
+
+  // Version parameters. ONLY these keys and values are read and kept in the URL; everything else is removed
+  // before the pixel. Each value maps to flags: bump, pack, declined, pending.
+  // [CONFIRMAR NA HOTMART] the real names/values depend on the redirect URLs we can set per offer / upsell button.
+  versionParams: {
+    v:      { "bump": "bump", "pack": "pack", "bump-pack": "bump pack",
+              "pack-declined": "declined", "bump-pack-declined": "bump declined", "pending": "pending" },
+    addon:  { "1": "bump" },                       // copywriter's suggestion for the bump
+    pack:   { "yes": "pack", "declined": "declined" }, // "yes" = same as pagina-upsell.md
+    status: { "pending": "pending" }
+  }
+};
+
+/* ---------- Version + URL clean-up (runs before the pixel, never stores anything) ---------- */
+(function () {
+  'use strict';
+  var flags = { bump: false, pack: false, declined: false, pending: false };
+  var keep = [], seen = {}, dirty = false;
+  var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+
+  try {
+    new URLSearchParams(window.location.search).forEach(function (value, key) {
+      var k = String(key).trim().toLowerCase();
+      var v = String(value).trim().toLowerCase();
+      var map = has(CONFIG.versionParams, k) ? CONFIG.versionParams[k] : null;
+      if (map && !seen[k] && v.indexOf('@') === -1 && has(map, v)) {
+        seen[k] = true;
+        keep.push(encodeURIComponent(k) + '=' + encodeURIComponent(v));
+        map[v].split(' ').forEach(function (f) { if (has(flags, f)) flags[f] = true; });
+        if (k !== key) dirty = true;
+      } else {
+        dirty = true;   // unknown key, unknown value, repeated key, or anything with @ (email): removed
+      }
+    });
+  } catch (e) { dirty = !!window.location.search; }
+
+  // Only a plain #section-id hash is kept (also if a hash is added later, without a reload).
+  var safeHash = function (h) { return !h || /^#[A-Za-z][\w-]{0,40}$/.test(h); };
+  var hash = window.location.hash;
+  if (!safeHash(hash)) { hash = ''; dirty = true; }
+  window.addEventListener('hashchange', function () {
+    if (safeHash(window.location.hash)) return;
+    try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { /* ignore */ }
+  });
+
+  var cleaned = true;
+  if (dirty) {
+    try {
+      history.replaceState(null, '', window.location.pathname + (keep.length ? '?' + keep.join('&') : '') + hash);
+    } catch (e) { cleaned = false; }
+  }
+
+  // Rules between flags. Pending wins over everything (never say "went through").
+  if (!CONFIG.upsellEnabled) { flags.pack = false; flags.declined = false; }
+  if (flags.declined) flags.pack = false;
+  if (flags.pending) { flags.bump = flags.pack = flags.declined = false; }
+
+  var version = flags.pending ? 'pending'
+    : flags.declined ? 'V5'
+    : (flags.bump && flags.pack) ? 'V4'
+    : flags.pack ? 'V3'
+    : flags.bump ? 'V2' : 'V1';
+
+  var root = document.documentElement;
+  Object.keys(flags).forEach(function (f) { if (flags[f]) root.classList.add('is-' + f); });
+  if (CONFIG.bumpFallback && !flags.bump && !flags.pending) root.classList.add('is-bump-maybe');
+  root.setAttribute('data-version', version);
+  if (flags.pending) document.title = 'Payment processing · Worksheet Arcade by Revisa';
+
+  // In memory only. Nothing goes to localStorage, sessionStorage, or cookies.
+  window.WA_STATE = Object.freeze({ version: version, flags: Object.freeze(flags), urlClean: cleaned });
+})();
+</script>
+
+<!-- [PIXEL META] PageView ONLY. The Meta Pixel base code goes right here, AFTER the clean-up script above
+     (so the pixel only ever sees the cleaned URL). Wrap the init in:  if (window.WA_STATE && WA_STATE.urlClean) { ... }
+     Do NOT fire Purchase (or InitiateCheckout) on this page: Hotmart fires Purchase on the approved sale
+     (guia-hotmart.md items 5 and 7). Firing it here too would count the sale twice.
+     No name, email, phone, or order number in any event parameter. Adults only: no game is hosted or embedded here (COPPA).
+     Nothing is loaded in this draft. -->
+
+<style>
+/* ===== Worksheet Arcade · buyer thank-you page (draft)
+   Same visual system as ../vendas/index.html and ../jogo-gratis/index.html (tokens, components, footer, draft bar).
+   Brand: #080B16 bg · #111B36 surface · #526EFF blue · #986BFF purple
+          #FFAD55 orange (actions and numbers only) · #FFFFFF
+   Font: Plus Jakarta Sans if self-hosted (see README), else system stack.
+   No external requests: no web fonts, no third-party scripts, no pixel in this draft. */
+
+/* Self-hosting slot (uncomment after adding the .woff2 files to assets/fonts/):
+@font-face{font-family:"Plus Jakarta Sans";src:url("assets/fonts/PlusJakartaSans-Variable.woff2") format("woff2");font-weight:400 800;font-display:swap}
+*/
+
+:root{
+  --bg:#080B16; --surface:#111B36; --surface-2:#18244A; --line:#26335E;
+  --blue:#526EFF; --blue-text:#9AABFF; --purple:#986BFF;
+  --orange:#FFAD55; --orange-hover:#FFC27F;
+  --text:#FFFFFF; --text-2:#C3CAE0; --text-3:#A3ADCB;
+  --ok:#7FE3B5;
+  --ph-bg:#FFE14D; --ph-ink:#1B1600;
+  --radius:18px;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:var(--blue-text);text-underline-offset:3px}
+a:hover{color:#C2CCFF}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,8.4vw,3.4rem);font-weight:800}
+h2{font-size:clamp(1.6rem,5.6vw,2.2rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:800}
+p{margin:0 0 1em}
+ul,ol{margin:0 0 1em}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.narrow{max-width:720px}
+main:focus{outline:none}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* skip link */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--orange);color:var(--bg);font-weight:800;padding:10px 14px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+
+/* ===== placeholders: obviously NOT final text ===== */
+.ph{display:inline;background:var(--ph-bg);color:var(--ph-ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;font-weight:700;line-height:1.5;padding:.1em .4em;border-radius:4px;outline:2px dashed var(--ph-ink);outline-offset:-2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a.ph{color:var(--ph-ink);text-decoration:underline}
+a.ph:hover{color:var(--ph-ink)}
+.ph-block{display:block;background:var(--ph-bg);color:var(--ph-ink);border:3px dashed var(--ph-ink);border-radius:12px;padding:14px 16px;margin:0 0 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;font-weight:700;line-height:1.5}
+.addon-card p.ph-block,.ph-block{color:var(--ph-ink)}
+.ph-block.tight{margin:10px 0 0;padding:10px 12px;font-size:.84rem}
+.draft-bar{background:var(--ph-bg);color:var(--ph-ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;font-weight:700;text-align:center;padding:8px 16px;border-bottom:3px dashed var(--ph-ink)}
+.draft-bar p{margin:0}
+.draft-bar ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px}
+.draft-bar a{color:var(--ph-ink);text-decoration:underline}
+.draft-bar a:focus-visible{outline-color:var(--ph-ink)}
+
+/* ===== top bar ===== */
+.topbar{border-bottom:1px solid var(--line);background:rgba(8,11,22,.92)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{font-weight:800;font-size:1.05rem;color:var(--text);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--text-2);font-weight:600}
+
+/* ===== version blocks (classes set on <html> by the head script; default = V1, the safe version) ===== */
+.only-bump,.only-pack,.only-declined,.only-pending{display:none}
+html.is-bump .only-bump,html.is-bump-maybe .only-bump,
+html.is-pack .only-pack,html.is-declined .only-declined,html.is-pending .only-pending{display:block}
+html.is-pending .not-pending{display:none}
+.bump-maybe-txt{display:none}
+html.is-bump-maybe .bump-maybe-txt{display:block}
+html.is-bump-maybe .bump-yes-txt{display:none}
+
+/* ===== buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:14px 22px;font:inherit;font-size:1.08rem;font-weight:800;line-height:1.3;color:var(--bg);background:var(--orange);border:0;border-radius:14px;cursor:pointer;text-decoration:none;text-align:center;letter-spacing:.02em;box-shadow:0 6px 0 #B8752E}
+.btn:hover{background:var(--orange-hover);color:var(--bg)}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #B8752E}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+@media (min-width:600px){.btn-inline{width:auto}}
+.status{margin-top:14px}
+.status:empty{display:none}
+
+/* ===== sections ===== */
+section{padding:48px 0}
+.sec-alt{background:var(--surface)}
+.lead{font-size:1.1rem;color:var(--text-2)}
+.prose p{font-size:1.06rem}
+.muted{color:var(--text-2)}
+.note{font-size:1rem;color:var(--text-2);border-left:3px solid var(--purple);padding:2px 0 2px 14px;margin:20px 0 0}
+.kicker{font-weight:800;font-size:1.08rem;margin-top:22px}
+
+/* status line (block 0) */
+.status-line{padding:20px 0 0}
+.status-box{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:2px solid var(--ok);border-radius:14px;padding:14px 16px;margin:0}
+.status-box .ico{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--ok);color:var(--bg);font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+
+/* confirmation (block 1) and pending */
+/* block 0, pending and block 1 share one wrapper, so the brand light is not cut between them */
+.top-glow{position:relative;overflow:hidden}
+.top-glow::before{content:"";position:absolute;top:-260px;right:-300px;width:760px;height:760px;max-width:160vw;background:radial-gradient(closest-side,rgba(82,110,255,.28),rgba(152,107,255,.13) 55%,transparent);pointer-events:none}
+.top-glow > *{position:relative}
+.confirm{padding:40px 0 48px}
+html.is-declined .confirm{padding-top:28px}
+.where{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:22px 0}
+.where p{margin:0}
+.cta-row{margin:24px 0 8px}
+.mail-list{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:12px}
+.mail-list li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 48px;position:relative;color:var(--text-2)}
+.mail-list li strong{color:var(--text)}
+.mail-list li::before{content:"\2709";position:absolute;left:16px;top:13px;font-weight:800;color:var(--blue-text)}
+.pending-badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text);background:rgba(82,110,255,.18);border:1px solid rgba(152,107,255,.55);padding:6px 12px;border-radius:999px;margin:0 0 16px}
+
+/* quick start (block 2): real <ol> */
+.qs{list-style:none;padding:0;margin:24px 0;display:grid;gap:14px;counter-reset:s}
+.qs > li{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px 70px;position:relative;counter-increment:s}
+.qs > li::before{content:counter(s);position:absolute;left:18px;top:16px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;color:var(--bg);background:var(--orange)}
+.qs h3{margin-bottom:.3em;font-size:1.12rem}
+.qs p{margin:0 0 .6em;color:var(--text-2)}
+.qs p:last-child{margin-bottom:0}
+/* privacy box: high contrast, not color-only (thick border, icon, bold label) */
+.privacy-box{background:var(--bg);color:var(--text);border:3px solid var(--text);border-radius:14px;padding:16px 16px 16px 16px;margin:14px 0 4px}
+.privacy-box p{color:var(--text);margin:0}
+.privacy-box .label{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.05rem;margin:0 0 6px}
+.privacy-box .label .ico{font-size:1.2rem}
+.tagline{font-weight:800;font-size:1.15rem;margin:20px 0 0}
+
+.sub-sec{margin-top:40px}
+.bullets{padding-left:1.2em;color:var(--text-2)}
+.bullets li{margin-bottom:.5em}
+.bullets li strong{color:var(--text)}
+.os{display:grid;gap:12px;margin:16px 0}
+.os > div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.sec-alt .os > div{background:var(--bg)}
+section:not(.sec-alt) .os > div{background:var(--surface)}
+.os p{margin:0;color:var(--text-2)}
+.os p strong:first-child{color:var(--text)}
+code,.kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:.05em .4em}
+
+/* check list (block 3) */
+.check-steps{padding-left:1.4em;color:var(--text-2)}
+.check-steps li{margin-bottom:.8em}
+.check-steps li strong{color:var(--text)}
+.example{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:10px;padding:12px 14px;color:var(--text);margin:6px 0 14px}
+.sec-alt .example{background:var(--bg)}
+section:not(.sec-alt) .example{background:var(--surface)}
+
+/* add-on cards (4A, 4B) */
+.addon-card{background:var(--surface);border:1px solid rgba(152,107,255,.55);border-radius:22px;padding:24px 20px;box-shadow:0 20px 60px -30px rgba(82,110,255,.55)}
+.addon-card p:last-child{margin-bottom:0}
+.addon-card p{color:var(--text-2)}
+.addon-card strong{color:var(--text)}
+@media (min-width:860px){.addon-card{padding:32px 36px}}
+
+/* guarantee */
+.guarantee{display:grid;gap:18px;align-items:start;margin-top:36px}
+.badge{width:84px;height:84px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--orange);color:var(--orange);font-weight:800;line-height:1}
+.badge b{font-size:1.9rem}
+.badge span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+@media (min-width:700px){.guarantee{grid-template-columns:100px 1fr}}
+
+.signoff{font-weight:700;margin:18px 0 0}
+.signoff span.role{display:block;font-weight:600;color:var(--text-2)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:36px 0 48px;font-size:.92rem;color:var(--text-2)}
+footer p{margin:0 0 12px}
+.foot-brand{font-weight:800;color:var(--text)}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px;padding:0;list-style:none}
+.foot-links a{display:inline-block;padding:4px 0}
+.small{font-size:.86rem;color:var(--text-3)}
+
+@media (min-width:860px){
+  section{padding:64px 0}
+  .confirm{padding:64px 0 64px}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- DRAFT BAR: delete this whole div (including the preview links) before publishing. -->
+<div class="draft-bar" role="note">
+  <p>DRAFT · Not for publishing. Yellow boxes are placeholders. The access button is not connected.</p>
+  <nav aria-label="Draft preview of the page versions">
+    <ul>
+      <li><a href="?">V1 basic</a></li>
+      <li><a href="?v=bump">V2 bump</a></li>
+      <li><a href="?pack=yes">V3 pack</a></li>
+      <li><a href="?v=bump-pack">V4 bump + pack</a></li>
+      <li><a href="?pack=declined">V5 pack declined</a></li>
+      <li><a href="?status=pending">Pending</a></li>
+    </ul>
+  </nav>
+</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top">Worksheet Arcade <span>· by Revisa</span></a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ BLOCK 0 · Status line (V5 only: upsell declined by the card) ============
+     Delete this block if the upsell is not approved. -->
+<div class="top-glow">
+
+<div class="status-line only-declined" data-block="0">
+  <div class="wrap narrow">
+    <p class="status-box"><span class="ico" aria-hidden="true">&#10003;</span><span>Your Worksheet Arcade purchase is complete. The add-on wasn't charged, so there's nothing else you need to do.</span></p>
+  </div>
+</div>
+
+<!-- ============ PENDING · payment not approved yet (status=pending) ============
+     Never says "went through". Shown instead of block 1, 2, 3, 4A, 4B and 6. -->
+<section class="confirm only-pending" aria-labelledby="h-pending" data-block="pending">
+  <div class="wrap narrow">
+    <p class="pending-badge">Payment processing</p>
+    <h1 id="h-pending">Your payment is processing.</h1>
+    <p class="lead">We'll email your access as soon as it's approved.</p>
+    <p class="ph-block">[PENDING COPY: one line from the copywriter's technical notes (item 3). Confirm with Hotmart which US payment methods can stay pending, then ask copywriter-eua for the final text of this version.]</p>
+  </div>
+</section>
+
+<!-- ============ BLOCK 1 · Confirmation (always, except pending) ============ -->
+<section class="confirm not-pending" aria-labelledby="h-confirm" data-block="1">
+  <div class="wrap narrow">
+    <h1 id="h-confirm">You're in. Thank you.</h1>
+    <p class="lead">Your purchase went through. Worksheet Arcade is yours.</p>
+
+    <div class="where">
+      <p><strong>Where to find it:</strong> <span class="ph">[ACCESS DELIVERY: one line, e.g., "In your Hotmart purchase area. Log in with the email you used at checkout." Confirm after the Hotmart setup.]</span></p>
+    </div>
+
+    <!-- [ACCESS LINK] href is set by the script from CONFIG.accessUrl. The only highlighted (orange) button on the page. -->
+    <div class="cta-row">
+      <a class="btn btn-inline" href="#access-placeholder" data-access>OPEN WORKSHEET ARCADE</a>
+      <div class="status" role="status" aria-live="polite"></div>
+    </div>
+
+    <p class="kicker">Two emails are on their way:</p>
+    <ul class="mail-list">
+      <li><strong>Your receipt, from Hotmart.</strong> Hotmart processed your payment, so you may see their name on your card statement.</li>
+      <li><strong>A welcome email from us,</strong> from <span class="ph">[DIRECTOR FIRST NAME]</span> at Worksheet Arcade &lt;<span class="ph">[SENDER EMAIL]</span>&gt;. It has your access link and the same steps you see below, so you can come back to them anytime.</li>
+    </ul>
+    <p class="muted">Don't see them in a few minutes? Check Promotions or Spam. Still nothing? Email <span class="ph" data-support-email>[SUPPORT EMAIL]</span> with the email you used at checkout.</p>
+  </div>
+</section>
+
+</div><!-- /.top-glow -->
+
+<!-- ============ BLOCK 2 · Quick start (always, except pending) ============ -->
+<section class="sec-alt not-pending" aria-labelledby="h-first" id="first-game" data-block="2">
+  <div class="wrap narrow">
+    <!-- Title with time ("Your first game in [TIME TO MAKE A GAME]") only after the director measures it. Alternative title in use. -->
+    <h2 id="h-first">Your first game, step by step</h2>
+    <p class="ph-block tight" style="margin:0 0 16px">[TIME TO MAKE A GAME: alternative title in use until the director's test. Don't publish a number that wasn't measured.]</p>
+    <p class="lead">Grab one worksheet from this week. A spelling list or a Math review sheet is a great first try.</p>
+
+    <ol class="qs">
+      <li>
+        <h3>Open your AI assistant.</h3>
+        <p>ChatGPT, Gemini, or Claude, whichever one you use. <span class="ph">[AI REQUIREMENT: align with the sales page after the director's test]</span> Start a new chat.</p>
+      </li>
+      <li>
+        <h3>Paste the builder.</h3>
+        <p>Open the builder from your purchase. Copy all of it, from the first line to the last, and paste it into the chat. Send it. The builder should greet you with "Welcome to Worksheet Arcade by Revisa!"</p>
+      </li>
+      <li>
+        <h3>Answer a few quick questions.</h3>
+        <p>Who's making the game, your child's age, and their grade. It also asks for a first name or nickname for the game to cheer them on. That's optional. It never asks for a last name, school, or photo of your child.</p>
+      </li>
+      <li>
+        <h3>Send the worksheet.</h3>
+        <p>A photo, a PDF, or the text typed in. For a photo: lay the page flat, in good light, with the whole page in view.</p>
+        <div class="privacy-box" role="note" aria-label="Privacy tip">
+          <p class="label"><span class="ico" aria-hidden="true">&#9888;&#65039;</span>Before you snap it:</p>
+          <p>cover your child's full name, the teacher's name, and the school's name. A sticky note works. The photo goes to your AI assistant, under that company's privacy policy. The game never needs those details.</p>
+        </div>
+      </li>
+      <li>
+        <h3>Pick the fun part.</h3>
+        <p>A theme, a style, a character, colors, and a title. Tap your favorites, or just say "Surprise me."</p>
+        <p>Want the game to follow the worksheet question by question? Tell it: "Make it just like the worksheet."</p>
+      </li>
+      <li>
+        <h3>Get your game.</h3>
+        <p>The builder ends with a <strong>DOWNLOAD GAME</strong> button and a short list called <strong>"Things to double-check."</strong> Download the file, and keep that list open. You'll use it in a minute.</p>
+      </li>
+    </ol>
+
+    <p class="tagline">You use the AI. Your kid just plays.</p>
+
+    <div class="sub-sec" id="parts">
+      <h3>If your game comes in parts</h3>
+      <p class="muted">Some games are too long for one reply, especially on free plans. When that happens, the builder tells you first, then sends the game in numbered parts.</p>
+      <ul class="bullets">
+        <li><strong>Stay in the same chat</strong> until the last part.</li>
+        <li><strong>After each part, type:</strong> <code>continue</code></li>
+        <li><strong>Hit a message limit?</strong> Wait until your AI assistant lets you send messages again, then type <code>continue</code> in the same chat.</li>
+        <li><strong>At the end,</strong> you'll get one file to download, or simple steps to put the parts together in one file. That part is easiest on a computer.</li>
+      </ul>
+      <p class="muted">Full steps: <span class="ph">[SETUP GUIDE: link to the "If your game comes in parts" section of the setup guide, once it exists]</span></p>
+    </div>
+
+    <div class="sub-sec" id="open">
+      <h3>Open the game</h3>
+      <div class="os">
+        <div><p><strong>On a computer:</strong> Open your Downloads folder and double-click the game file. It opens in your web browser. If it opens in a text editor or Word instead, right-click the file, choose <strong>Open with</strong>, and pick your browser. (On a Mac: Control-click, then <strong>Open With</strong>.)</p></div>
+        <div><p><strong>On an Android phone or tablet:</strong> Tap the file when the download finishes, or find it in your <strong>Files</strong> or <strong>Downloads</strong> app. If your phone asks which app to use, pick <strong>Chrome</strong> or your usual browser. If you see a page full of code, a text app opened it. Go back and choose your browser.</p></div>
+        <div><p><strong>On an iPhone or iPad:</strong> <span class="ph">[IPHONE STEPS: write after the director's real-device test. Same text as pagina-obrigado.md and macro 2.]</span></p></div>
+      </div>
+      <p class="kicker" style="margin-top:20px">Good to know:</p>
+      <ul class="bullets">
+        <li>No app to install. No account.</li>
+        <li>Once it's downloaded, the game plays without internet.</li>
+        <li>Progress saves only on that device, in that browser. Use a regular tab, not a private or incognito one.</li>
+        <li>A new version of a game starts fresh.</li>
+        <li>The game doesn't send any information anywhere.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOCK 3 · Check it before you hand it over (always, except pending) ============ -->
+<section class="not-pending" aria-labelledby="h-check" data-block="3">
+  <div class="wrap narrow prose">
+    <h2 id="h-check">Check it before you hand it over.</h2>
+    <p class="muted">Your AI assistant writes each game, and AI can make mistakes. You know that worksheet better than any computer does. So before your kid plays:</p>
+    <ol class="check-steps">
+      <li><strong>Read the "Things to double-check" list.</strong> It points to anything the AI read from handwriting, adapted, or wasn't sure about.</li>
+      <li><strong>Play the first level yourself.</strong> Do the questions match the worksheet? Are the answers right? Is it right for your child?</li>
+      <li><strong>Look over the Study cards.</strong> They should explain it the way the worksheet does.</li>
+    </ol>
+    <p class="muted">Found something off? Tell the AI in the same chat. For example:</p>
+    <p class="example">"Question 4 in Level 2 should be 36. Please fix it and send the full file again."</p>
+    <p class="muted">Then download the new file.</p>
+    <p>Then hand it over. For the first round, turn the sound on and let them tap <strong>Study</strong> before Level 1.</p>
+  </div>
+</section>
+
+<!-- ============ BLOCK 4A · Subject Prompt Pack (bump: V2, V4, and V5 with bump) ============ -->
+<section class="sec-alt only-bump" aria-labelledby="h-bump" data-block="4A">
+  <div class="wrap narrow">
+    <div class="addon-card">
+      <h2 id="h-bump"><span class="bump-yes-txt">Your Subject Prompt Pack</span><span class="bump-maybe-txt">Added the Subject Prompt Pack?</span></h2>
+      <p class="bump-yes-txt">Thanks for adding it. It's <span class="ph">[BUMP DELIVERY: where it is, e.g., "in the same purchase area, in its own section"]</span>.</p>
+      <p class="bump-maybe-txt">If you added it at checkout, it's <span class="ph">[BUMP DELIVERY]</span>.</p>
+      <p>Inside are extra prompts for Math, Spelling, Reading, and Science worksheets. <span class="ph">[BUMP HOW TO USE: one line on how the pack works with the builder, once the pack exists.]</span></p>
+      <p>It's covered by the same 30-day money-back guarantee. <span class="ph">[GUARANTEE: confirmar a garantia do bump, Terms seção 8]</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOCK 4B · Ready-to-Play Pack (upsell: V3, V4) · PROPOSED, NOT APPROVED ============
+     If the director does not approve the upsell: delete this block, block 0, and set CONFIG.upsellEnabled = false. -->
+<section class="only-pack" aria-labelledby="h-pack" data-block="4B">
+  <div class="wrap narrow">
+    <div class="addon-card">
+      <p class="ph-block tight" style="margin:0 0 16px">[UPSELL: proposed, not approved. Delete this block if the director doesn't approve it.]</p>
+      <h2 id="h-pack">Your Ready-to-Play Pack</h2>
+      <p>Thanks for adding it. Your games are <span class="ph">[PACK DELIVERY: where they are]</span>.</p>
+      <p>Each game is one file. Download it, open it the same way as above, and hand it over. No AI account needed to play.</p>
+      <p><strong>An honest note:</strong> these games cover common topics for each grade. They're not built from your child's worksheet, so they won't always match the way their teacher teaches it. That's what your builder is for.</p>
+      <p><span class="ph">[GUARANTEE: proposed]</span> The pack has its own 30-day money-back guarantee, separate from your main purchase.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOCK 5 · Help and guarantee (always, pending included) ============ -->
+<section class="sec-alt" aria-labelledby="h-help" id="help" data-block="5">
+  <div class="wrap narrow prose">
+    <h2 id="h-help">Stuck? We'll help.</h2>
+    <p>Email <span class="ph" data-support-email>[SUPPORT EMAIL]</span>. We reply within <span class="ph">[RESPONSE TIME]</span>.</p>
+    <p class="muted">To help you fast, tell us:</p>
+    <ul class="bullets">
+      <li>the email you used at checkout,</li>
+      <li>which step you're on,</li>
+      <li>your phone or computer, and your browser,</li>
+      <li>which AI assistant you're using.</li>
+    </ul>
+    <p class="muted">A screenshot helps. If your child's full name or school shows in it, please cover it. We never need those.</p>
+    <p class="muted">If something just isn't working, tell us before you give up. Often it's a quick fix.</p>
+
+    <div class="guarantee">
+      <div class="badge" aria-hidden="true"><b>30</b><span>days</span></div>
+      <div>
+        <h3 id="h-guarantee" style="font-size:1.35rem">Your 30-day money-back guarantee</h3>
+        <p>You have 30 days from your purchase. If Worksheet Arcade isn't right for your family, or it doesn't work with your setup <span class="ph">[PENDENTE DE APROVAÇÃO DO DIRETOR: esta frase, Terms seção 8]</span>, you get your money back. No questions asked.</p>
+        <p><strong>How to ask for a refund:</strong></p>
+        <ul class="bullets">
+          <li>Email <span class="ph" data-support-email>[SUPPORT EMAIL]</span> with the email you used at checkout, and we'll start your refund through Hotmart. Or,</li>
+          <li>Request it directly from Hotmart: <span class="ph">[REFUND STEPS: confirm Hotmart's buyer refund path and link]</span>.</li>
+        </ul>
+        <p class="muted">The refund goes back to your original payment method, through Hotmart. Timing depends on Hotmart and your bank.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOCK 6 · One small ask (always, except pending) ============
+     Private feedback only. No public review, stars, or "can we share this" here (FTC). -->
+<section class="not-pending" aria-labelledby="h-ask" data-block="6">
+  <div class="wrap narrow prose">
+    <h2 id="h-ask">One small favor, if you'd like.</h2>
+    <p>After your first game, reply to our welcome email and tell us how it went. What worksheet did you use? How did the first round go? Was anything confusing?</p>
+    <p>Good or bad, I'd like the real version. It helps me make this better. No names needed, and please don't send photos of your kid. A few lines is plenty.</p>
+    <p class="signoff"><span class="ph">[DIRECTOR FIRST NAME]</span><span class="role">Dad, and founder of Revisa</span></p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <p class="foot-brand">Worksheet Arcade by Revisa · Their schoolwork. Their game.</p>
+    <ul class="foot-links">
+      <li><a class="ph" href="/terms" data-legal="terms">[Terms of Use]</a></li>
+      <li><a class="ph" href="/privacy" data-legal="privacy">[Privacy Policy]</a></li>
+      <!-- Refund Policy = section 8 of the Terms of Use. Final URL: the Terms page + the anchor of section 8. -->
+      <li><a class="ph" href="/terms#refund-policy" data-legal="refund">[Refund Policy]</a></li>
+      <li>Contact: <span class="ph" data-support-email>[SUPPORT EMAIL]</span></li>
+      <!-- [DO NOT SELL OR SHARE] Only if the Meta Pixel goes in AND the lawyer asks for it (privacy-policy-en-v1.md, section 5 and Part 3 item 14). -->
+      <li><span class="ph">[DO NOT SELL OR SHARE: only if pixel + lawyer]</span></li>
+    </ul>
+    <p>Worksheet Arcade is a review and practice tool. It doesn't replace your child's teacher or school.</p>
+    <p>ChatGPT, Gemini, and Claude are trademarks of OpenAI, Google, and Anthropic. Worksheet Arcade is not affiliated with, endorsed by, or sponsored by OpenAI, Google, or Anthropic.</p>
+    <p class="small">© <span class="ph">[YEAR]</span> <span class="ph">[COMPANY LEGAL NAME]</span>. <span class="ph">[POSTAL ADDRESS]</span></p>
+  </div>
+</footer>
+
+<script>
+/* Links and contact from CONFIG (defined in the <head>). No storage, no network. */
+(function () {
+  'use strict';
+
+  /* ---------- access button ---------- */
+  var access = document.querySelectorAll('[data-access]');
+  Array.prototype.forEach.call(access, function (a) {
+    if (CONFIG.accessUrl) a.setAttribute('href', CONFIG.accessUrl);
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-access]');
+    if (!a || CONFIG.accessUrl) return;   // live: follow the link normally
+    e.preventDefault();
+    var status = a.nextElementSibling;
+    if (!status || !status.classList.contains('status')) return;
+    status.innerHTML = '';
+    var p = document.createElement('p');
+    p.className = 'ph-block';
+    p.style.margin = '0';
+    p.textContent = '[DEMO] Access link not connected yet (CONFIG.accessUrl is empty). Live, this opens [ACCESS LINK].';
+    status.appendChild(p);
+  });
+
+  /* ---------- legal links and support email ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-legal]'), function (a) {
+    var url = CONFIG.legal[a.getAttribute('data-legal')];
+    if (!url) return;
+    a.setAttribute('href', url);
+    a.classList.remove('ph');
+    a.textContent = a.textContent.replace(/^\[|\]$/g, '');
+  });
+  if (CONFIG.supportEmail) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-support-email]'), function (s) {
+      var a = document.createElement('a');
+      a.href = 'mailto:' + CONFIG.supportEmail;
+      a.textContent = CONFIG.supportEmail;
+      s.replaceWith(a);
+    });
+  }
+})();
+</script>
+</body>
+</html>
