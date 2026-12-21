@@ -10,10 +10,9 @@
 
 1. **Nome do produto nos EUA:** escolher entre Homework Arcade, Study Quest, Review Quest e LessonPlay, depois de checar domínio .com, USPTO e redes sociais
 2. **Domínio:** comprar junto com o nome
-3. **Checkout:** recomendação Hotmart no primeiro ciclo (ver `entregas/estrategia/opcoes-checkout-email.md`)
-4. **E-mail:** recomendação MailerLite (mesmo arquivo)
-5. **Teste no iPhone** de como o pai abre o arquivo .html baixado
-6. **Revisores nativos:** encontrar 2 ou 3 famílias americanas para revisar o jogo e testar o produto
+3. **Endereço postal** para o rodapé dos e-mails (exigência da lei CAN-SPAM)
+4. **Teste no iPhone** de como o pai abre o arquivo .html baixado
+5. **Revisores nativos:** encontrar 2 ou 3 famílias americanas para revisar o jogo e testar o produto
 
 ## Próximas entregas
 
@@ -30,6 +29,7 @@
 
 ## Histórico
 
+- **21/12/2026:** diretor fechou Hotmart (checkout) e MailerLite (e-mail).
 - **21/12/2026:** comparativo de checkout (Hotmart, Lemon Squeezy, Paddle, Gumroad) e e-mail (MailerLite, Kit) entregue com fontes.
 - **21/12/2026:** diretor aprovou tagline "Their schoolwork. Their game.", "Oops Notebook", leitura em voz alta para K–1, "K–5 (ages 5–11)" e 3rd grade Math para o jogo de exemplo. Aplicado no prompt e no briefing.
 - **21/12/2026:** prompt mestre em inglês v1 entregue pelo copywriter (16 seções + regra de privacidade 13.1).

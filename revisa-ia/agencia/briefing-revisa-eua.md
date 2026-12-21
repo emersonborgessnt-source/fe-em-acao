@@ -54,10 +54,10 @@ As fases do `playbook-lancamento-eua.md` continuam valendo, com a Fase 4 (carrin
 | Preço principal | 🧪 **US$ 17**. Subir para US$ 27 se a conversão aguentar |
 | Order bump | 🧪 **Pacote de prompts por matéria** (Math, Spelling, Reading, Science) por **US$ 9**. Nunca pré-marcado |
 | Garantia | ✅ **30 dias, dinheiro de volta, sem perguntas** |
-| Plataforma de checkout | 🧪 Uma plataforma que atue como **Merchant of Record** e recolha os impostos dos EUA. Opções: Lemon Squeezy, Paddle, Gumroad; a Hotmart só se confirmar que cuida do imposto americano. Escolha final após conferir taxas e condições atuais |
+| Plataforma de checkout | ✅ **Hotmart** no primeiro ciclo (decidido em 21/12/2026): Merchant of Record para compradores dos EUA, order bump, afiliados e pixel nativos, recebimento no Brasil. Taxa publicada: 9,9% + US$ 1,00 por venda acima de US$ 15. Reavaliar Lemon Squeezy quando o volume crescer. Ver `entregas/estrategia/opcoes-checkout-email.md` |
 | Calendário | 🧪 **Fevereiro de 2027:** funil no ar com verba de aprendizado. **Março e abril de 2027:** empurrão maior, época das provas estaduais nos EUA |
 | Orçamento de mídia | 🧪 **US$ 20 a 30 por dia por 2 semanas** (cerca de US$ 300 a 400) como verba de aprendizado. Escala só depois de ver o custo por venda |
-| Ferramenta de e-mail | 🧪 MailerLite ou Kit (antigo ConvertKit). Escolha após conferir limites do plano de entrada |
+| Ferramenta de e-mail | ✅ **MailerLite** (decidido em 21/12/2026). Começar no plano gratuito (250 assinantes, 3 automações) e subir para o pago **antes** de passar de 250, porque o gratuito pausa envios ao passar do limite. Endereço postal para o rodapé (CAN-SPAM): [A DEFINIR] |
 | Domínio | [A DEFINIR] .com com o nome escolhido |
 | Rosto | ✅ **O diretor aparece e grava em inglês, com legenda.** Apoio: vídeos de tela do jogo com narração. A criança só aparece com consentimento do responsável; caso contrário, só mãos e tela |
 
