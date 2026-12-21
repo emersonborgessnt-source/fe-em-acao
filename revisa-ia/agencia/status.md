@@ -12,7 +12,10 @@
 2. **Comprar worksheetarcade.com** logo após as checagens
 3. **Endereço postal** para o rodapé dos e-mails (exigência da lei CAN-SPAM)
 4. **Teste no iPhone** de como o pai abre o arquivo .html baixado
-5. **Revisores nativos:** encontrar 2 ou 3 famílias americanas para revisar o jogo e testar o produto
+5. **Qual IA o comprador usa** e se uma conta gratuita basta (precisa aparecer antes do pagamento)
+6. **O que o comprador recebe por US$ 17:** pagamento único? jogos ilimitados?
+7. **Sua história** em 3 partes, nome de assinatura e foto real
+8. **Revisores nativos:** encontrar 2 ou 3 famílias americanas para revisar o jogo e testar o produto
 
 ## Próximas entregas
 
@@ -20,8 +23,12 @@
 |---|---|---|
 | Prompt mestre em inglês (v1) | copywriter-eua | Entregue: `entregas/produto/master-prompt-en-v1.md` (notas em `notas-adaptacao-en-v1.md`). Falta: decisões do diretor, revisão nativa e teste numa IA |
 | Jogo de exemplo em inglês (lead magnet): 3rd grade Math | tecnico-lancamento | Em andamento |
-| Página do jogo grátis (copy) | copywriter-eua | Aguarda o prompt em inglês |
-| Pesquisa de público nos EUA | estrategista-lancamento | A fazer |
+| Página do jogo grátis, página de obrigado e e-mail de entrega (copy) | copywriter-eua | Entregue em `entregas/copy/`. Falta: história, endereço, links e decisões da oferta |
+| Página do jogo grátis (código) | tecnico-lancamento | Aguarda o copy e o jogo de exemplo |
+| Plano de tráfego da fase de aprendizado, pedido de criativos e planilha | trafego-pago | Em andamento |
+| Pesquisa de público nos EUA | estrategista-lancamento | Em andamento |
+| FAQ, macros, objeções e encaminhamentos | suporte-vendas | Em andamento |
+| Calendário orgânico de 30 dias (04/01 a 03/02/2027) e roteiros da semana 1 | criativos | Em andamento |
 | Pacote de prompts por matéria (order bump) | copywriter-eua | A fazer |
 | Ferramenta de criativos (HTML → PNG) | criativos | Pronta e testada (`entregas/criativos/exemplo-rascunho-1080x1350.png`) |
 
@@ -29,6 +36,7 @@
 
 ## Histórico
 
+- **21/12/2026:** copy da página do jogo grátis, da página de obrigado e do e-mail de entrega entregue. Título recomendado: "This 3rd grade Math worksheet became a game. Play it free."
 - **21/12/2026:** diretor fechou o nome **Worksheet Arcade** e o domínio worksheetarcade.com, condicionados às checagens. Nome aplicado no prompt mestre em inglês.
 - **21/12/2026:** nomes verificados. Os quatro .com originais estão registrados e Study Quest já existe na App Store. Recomendado Worksheet Arcade.
 - **21/12/2026:** diretor fechou Hotmart (checkout) e MailerLite (e-mail).
