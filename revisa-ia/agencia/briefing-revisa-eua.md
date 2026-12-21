@@ -19,8 +19,8 @@ Arquivos: `revisa-ia/cozinha-magica-da-manu-v1.html` e a landing em `revisa-ia/l
 
 ## 2. O que precisa existir antes de vender nos EUA (localização)
 
-- [ ] Prompt mestre em inglês americano, com séries americanas (K–5, "3rd grade") e exemplos de conteúdo escolar dos EUA
-- [ ] Jogo de exemplo em inglês (sugestão: um conteúdo de 3rd grade, como Math ou Reading)
+- [ ] Prompt mestre em inglês americano, com séries americanas (K–5, "3rd grade") e exemplos de conteúdo escolar dos EUA. Original em português: `entregas/produto/prompt-mestre-pt-v2.1-original.md`
+- [ ] Jogo de exemplo em inglês (sugestão: um conteúdo de 3rd grade, como Math ou Reading). Também é o **lead magnet** do funil
 - [ ] Landing page em inglês, com preço em dólar
 - [ ] Checkout que venda em dólar e cuide de impostos americanos
 - [ ] Termos de uso e política de privacidade em inglês
@@ -35,33 +35,49 @@ Arquivos: `revisa-ia/cozinha-magica-da-manu-v1.html` e a landing em `revisa-ia/l
 - Tempo de tela compete com o estudo
 - Apps educativos prontos não seguem o conteúdo que a escola está passando
 
-## 4. Oferta
+## 4. Modelo de venda (decidido em 21/12/2026)
+
+**Funil perpétuo de entrada**, não lançamento clássico:
+
+`anúncio → jogo grátis de exemplo (lead magnet) → página de vendas → checkout com order bump`
+
+O funil roda todos os dias e gera dados rápido. Um lançamento maior fica para quando o funil estiver provado.
+As fases do `playbook-lancamento-eua.md` continuam valendo, com a Fase 4 (carrinho aberto) virando a **operação contínua** do funil.
+
+## 5. Oferta
+
+**Legenda:** ✅ decidido · 🧪 decidido como teste, pode mudar com os dados · [A DEFINIR] ainda falta
 
 | Item | Valor |
 |---|---|
-| Nome do produto nos EUA | [A DEFINIR] (manter "Revisa AI"? criar nome em inglês?) |
-| Preço principal | [A DEFINIR] em USD |
-| Order bump | [A DEFINIR] (no Brasil: atualizações futuras, pagamento único) |
-| Garantia | [A DEFINIR] (prazo e condições) |
-| Plataforma de checkout | [A DEFINIR] (ver `compliance-eua.md`, impostos) |
-| Data de abertura do carrinho | [A DEFINIR] |
-| Orçamento de mídia | [A DEFINIR] em USD por dia |
-| Ferramenta de e-mail | [A DEFINIR] |
-| Domínio | [A DEFINIR] |
-| Rosto do lançamento | [A DEFINIR] (você grava em inglês? legenda? narração?) |
+| Nome do produto nos EUA | [A DEFINIR] Marca nova em inglês, com "by Revisa" de apoio. Candidatos: **Homework Arcade**, **Study Quest**, **Review Quest**, **LessonPlay**. Antes de escolher, confirmar: domínio .com, marca no USPTO, @ no Instagram e no TikTok. Não usar "Revisa" sozinho: em inglês americano, *revise* significa editar texto, não estudar. |
+| Preço principal | 🧪 **US$ 17**. Subir para US$ 27 se a conversão aguentar |
+| Order bump | 🧪 **Pacote de prompts por matéria** (Math, Spelling, Reading, Science) por **US$ 9**. Nunca pré-marcado |
+| Garantia | ✅ **30 dias, dinheiro de volta, sem perguntas** |
+| Plataforma de checkout | 🧪 Uma plataforma que atue como **Merchant of Record** e recolha os impostos dos EUA. Opções: Lemon Squeezy, Paddle, Gumroad; a Hotmart só se confirmar que cuida do imposto americano. Escolha final após conferir taxas e condições atuais |
+| Calendário | 🧪 **Fevereiro de 2027:** funil no ar com verba de aprendizado. **Março e abril de 2027:** empurrão maior, época das provas estaduais nos EUA |
+| Orçamento de mídia | 🧪 **US$ 20 a 30 por dia por 2 semanas** (cerca de US$ 300 a 400) como verba de aprendizado. Escala só depois de ver o custo por venda |
+| Ferramenta de e-mail | 🧪 MailerLite ou Kit (antigo ConvertKit). Escolha após conferir limites do plano de entrada |
+| Domínio | [A DEFINIR] .com com o nome escolhido |
+| Rosto | ✅ **O diretor aparece e grava em inglês, com legenda.** Apoio: vídeos de tela do jogo com narração. A criança só aparece com consentimento do responsável; caso contrário, só mãos e tela |
 
-## 5. Identidade visual (manter)
+## 6. Ângulo central da mensagem
+
+A história verdadeira de um pai que transformou a folha de revisão em jogo.
+O produto é apresentado como ferramenta de pai para pai, não como plataforma de tecnologia.
+
+## 7. Identidade visual (manter)
 
 - Cores: `#080B16` (fundo), `#111B36` (superfície), `#526EFF` (azul), `#986BFF` (roxo), `#FFAD55` (laranja, só ação e números), `#FFFFFF`
 - Fonte: Plus Jakarta Sans
 - Direção atual: fundo escuro e liso, uma cor de destaque (laranja), a luz azul→roxo como iluminação da marca, fotos de pessoas reais, títulos curtos e fortes, pouco efeito
 
-## 6. Tom de voz em inglês
+## 8. Tom de voz em inglês
 
 Caloroso, direto e confiante. De pai para pai, nunca de professor para aluno.
 Frases curtas. Promessa honesta: o produto ajuda a revisar e engajar, **não promete notas nem resultados acadêmicos**.
 
-## 7. Provas disponíveis (só use estas)
+## 9. Provas disponíveis (só use estas)
 
 - O jogo de exemplo existe e funciona (6 fases, 60 questões, um arquivo)
 - Prints reais do jogo em `revisa-ia/landing/assets/`

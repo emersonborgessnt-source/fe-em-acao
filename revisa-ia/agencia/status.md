@@ -3,29 +3,30 @@
 > Atualizado pelo `estrategista-lancamento`. Topo = situação atual.
 
 **Fase atual:** 0 · Fundação e localização
-**Data de abertura do carrinho (D0):** [A DEFINIR]
+**Modelo:** funil perpétuo de entrada (ver briefing, seção 4)
+**Calendário:** funil no ar em fevereiro de 2027 (teste) · empurrão em março e abril de 2027
 
 ## Decisões pendentes do diretor
 
-1. Nome do produto nos EUA
-2. Preço em USD, order bump e garantia
-3. Plataforma de checkout
-4. Data de abertura do carrinho
-5. Orçamento de mídia por dia
-6. Ferramenta de e-mail e domínio
-7. Quem é o rosto do lançamento e em qual idioma grava
+1. **Nome do produto nos EUA:** escolher entre Homework Arcade, Study Quest, Review Quest e LessonPlay, depois de checar domínio .com, USPTO e redes sociais
+2. **Domínio:** comprar junto com o nome
+3. **Checkout:** escolher a plataforma Merchant of Record após conferir taxas
+4. **E-mail:** escolher entre MailerLite e Kit após conferir limites
 
 ## Próximas entregas
 
 | Entrega | Agente | Situação |
 |---|---|---|
+| Prompt mestre em inglês (v1) | copywriter-eua | Em andamento |
+| Jogo de exemplo em inglês (lead magnet) | tecnico-lancamento | Aguarda o prompt em inglês |
+| Página do jogo grátis (copy) | copywriter-eua | Aguarda o prompt em inglês |
 | Pesquisa de público nos EUA | estrategista-lancamento | A fazer |
-| Prompt mestre em inglês | copywriter-eua | A fazer |
-| Jogo de exemplo em inglês | tecnico-lancamento | A fazer |
+| Pacote de prompts por matéria (order bump) | copywriter-eua | A fazer |
 | Ferramenta de criativos (HTML → PNG) | criativos | Pronta e testada (`entregas/criativos/exemplo-rascunho-1080x1350.png`) |
 
 > O criativo de exemplo usa um print do jogo **em português** e texto provisório (DRAFT COPY). Serve só para provar o fluxo. Anúncio real nos EUA depende do jogo de exemplo em inglês e do copy aprovado.
 
 ## Histórico
 
+- **21/12/2026:** decisões de oferta registradas no briefing (funil perpétuo, US$ 17, bump US$ 9, garantia de 30 dias, verba de aprendizado de US$ 20 a 30 por dia, diretor como rosto). Prompt mestre original salvo em `entregas/produto/prompt-mestre-pt-v2.1-original.md`. Copywriter iniciou o prompt mestre em inglês.
 - Agência criada: 6 agentes, briefing, playbook, compliance e ferramenta de render.
