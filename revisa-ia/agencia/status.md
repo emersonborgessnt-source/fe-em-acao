@@ -12,7 +12,7 @@
 2. **Comprar worksheetarcade.com** logo após as checagens
 3. **Endereço postal** para o rodapé dos e-mails (exigência da lei CAN-SPAM)
 4. **Teste no iPhone** de como o pai abre o arquivo .html baixado
-5. **Qual IA o comprador usa** e se uma conta gratuita basta (precisa aparecer antes do pagamento)
+5. **Qual IA o comprador usa:** opções em `entregas/estrategia/opcoes-ia-comprador.md`. Recomendação: "funciona com a IA que você já usa" + teste prático nas três IAs antes de fechar a copy
 6. **O que o comprador recebe por US$ 17:** pagamento único? jogos ilimitados?
 7. **Sua história** em 3 partes, nome de assinatura e foto real
 8. **Revisores nativos:** encontrar 2 ou 3 famílias americanas para revisar o jogo e testar o produto
@@ -36,6 +36,7 @@
 
 ## Histórico
 
+- **21/12/2026:** opções de IA do comprador montadas (ChatGPT, Gemini, Claude; caminhos A, B e C).
 - **21/12/2026:** copy da página do jogo grátis, da página de obrigado e do e-mail de entrega entregue. Título recomendado: "This 3rd grade Math worksheet became a game. Play it free."
 - **21/12/2026:** diretor fechou o nome **Worksheet Arcade** e o domínio worksheetarcade.com, condicionados às checagens. Nome aplicado no prompt mestre em inglês.
 - **21/12/2026:** nomes verificados. Os quatro .com originais estão registrados e Study Quest já existe na App Store. Recomendado Worksheet Arcade.
