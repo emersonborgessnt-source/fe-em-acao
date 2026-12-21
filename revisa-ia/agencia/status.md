@@ -8,7 +8,7 @@
 
 ## Decisões pendentes do diretor
 
-1. **Nome do produto nos EUA:** escolher entre Homework Arcade, Study Quest, Review Quest e LessonPlay, depois de checar domínio .com, USPTO e redes sociais
+1. **Nome do produto nos EUA:** recomendação **Worksheet Arcade** (worksheetarcade.com livre em 21/12/2026). Antes de comprar: busca oficial no USPTO e @ no Instagram e no TikTok. Ver `entregas/estrategia/verificacao-nomes.md`
 2. **Domínio:** comprar junto com o nome
 3. **Endereço postal** para o rodapé dos e-mails (exigência da lei CAN-SPAM)
 4. **Teste no iPhone** de como o pai abre o arquivo .html baixado
@@ -29,6 +29,7 @@
 
 ## Histórico
 
+- **21/12/2026:** nomes verificados. Os quatro .com originais estão registrados e Study Quest já existe na App Store. Recomendado Worksheet Arcade.
 - **21/12/2026:** diretor fechou Hotmart (checkout) e MailerLite (e-mail).
 - **21/12/2026:** comparativo de checkout (Hotmart, Lemon Squeezy, Paddle, Gumroad) e e-mail (MailerLite, Kit) entregue com fontes.
 - **21/12/2026:** diretor aprovou tagline "Their schoolwork. Their game.", "Oops Notebook", leitura em voz alta para K–1, "K–5 (ages 5–11)" e 3rd grade Math para o jogo de exemplo. Aplicado no prompt e no briefing.
