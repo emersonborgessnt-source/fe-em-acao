@@ -18,7 +18,8 @@
 8. **Tráfego:** aprovar a verba de US$ 350 a 385 e a idade mínima de 25 anos; criar página do Facebook, Instagram, conta de anúncios em USD com fuso dos EUA e pixel; assinar o MailerLite pago antes de ligar
 9. **Pesquisa:** como falar de IA nos anúncios (recomendado: IA só no "como funciona"); novos pilares "the way their teacher teaches it" e "pay once, no app, no in-game store"
 10. **Suporte:** e-mail de suporte, quem assina, prazo de resposta, como o reembolso é pedido (Hotmart e/ou equipe) e como o comprador recebe o produto e o order bump
-11. **Revisores nativos:** encontrar 2 ou 3 famílias americanas para revisar o jogo e testar o produto
+11. **Orgânico:** se a Manu é sua filha e como aparece (nome, imagem, jogo original); se diz "I'm Emerson" e que é um pai no Brasil; folha real sem dados para o dia 04/01; data exata de abertura; lista de espera (formulário MailerLite ou só seguir)
+12. **Revisores nativos:** encontrar 2 ou 3 famílias americanas para revisar o jogo e testar o produto
 
 ## Próximas entregas
 
@@ -31,7 +32,7 @@
 | Plano de tráfego da fase de aprendizado, pedido de criativos e planilha | trafego-pago | Entregue em `entregas/trafego/`. Meta, verba US$ 350 a 385, CPA máx. US$ 15,94 |
 | Pesquisa de público nos EUA | estrategista-lancamento | Entregue em `entregas/estrategia/pesquisa-publico-eua.md`. Números vieram de resultados de busca: conferir no link antes de usar |
 | FAQ, macros, objeções e encaminhamentos | suporte-vendas | Entregue em `entregas/suporte/`. Macro do iPhone aguarda teste |
-| Calendário orgânico de 30 dias (04/01 a 03/02/2027) e roteiros da semana 1 | criativos | Em andamento |
+| Calendário orgânico de 30 dias (04/01 a 03/02/2027) e roteiros da semana 1 | criativos | Entregue em `entregas/criativos/`. Legendas são DRAFT COPY; 1º lote de gravação até 02/01/2027 |
 | Pacote de prompts por matéria (order bump) | copywriter-eua | A fazer |
 | Ferramenta de criativos (HTML → PNG) | criativos | Pronta e testada (`entregas/criativos/exemplo-rascunho-1080x1350.png`) |
 
@@ -39,6 +40,7 @@
 
 ## Histórico
 
+- **21/12/2026:** calendário orgânico de 04/01 a 03/02/2027 e roteiros da semana 1 entregues (5 posts por semana, cerca de 80% valor e 20% venda).
 - **21/12/2026:** FAQ (16 perguntas), 17 macros, 9 objeções e encaminhamentos entregues.
 - **21/12/2026:** pesquisa de público entregue. Dor "homework battles" confirmada; dor nova "new math"; desconfiança de IA e de apps com cobrança interna; provas estaduais de fim de março a maio.
 - **21/12/2026:** plano de tráfego entregue. Alerta: CPL máximo para empatar entre US$ 0,29 e 1,76 a US$ 17.
