@@ -4,6 +4,7 @@
 > Audience: U.S. parents and caregivers. The reader is always the adult.
 > Game title used below: **Moonbase Math Mission** (title and mascot "Nova" in the current build of `entregas/produto/sample-game-3rd-grade-math-en.html`). If the build changes, update the name here.
 > `[LEVELS]` and `[QUESTIONS]`: fill in after final QA of the game (the current build shows 4 levels and 40 questions).
+> **Revision 2 (21/12/2026):** "AI" stays out of the headline, hero, and section titles. It appears only in "How it works" (section 5). New pillars added: "the way their teacher teaches it" (new section 3) and "pay once, no app, no in-game store". No numbers from the audience research are used.
 
 ---
 
@@ -21,7 +22,7 @@ Worksheet Arcade · by Revisa
 # This 3rd grade Math worksheet became a game. Play it free.
 
 **Subheadline:**
-We took a sample review sheet on multiplication and place value and turned it into a real game, with levels, sounds, and a Study mode. It opens on a phone or computer. Nothing to install.
+We took a sample review sheet on multiplication and place value and turned it into a real game, with levels, sounds, and a Study mode. It opens on a phone or computer. Nothing to install. No ads. No in-game store.
 
 [SCREENSHOT: cover]
 *Alt text: Cover screen of the game "Moonbase Math Mission," with the mascot Nova and a Start button.*
@@ -84,7 +85,21 @@ Progress saves on your device. One button clears it all for a fresh round.
 
 ---
 
-### SECTION 3 · Why a dad made this
+### SECTION 3 · Why their own worksheet
+
+## The way their teacher teaches it.
+
+Math homework today doesn't always look like the way we learned it. Equal groups. Arrays. Number lines. "Double, then double again."
+
+So you try to help your way, and review night turns into a debate. Sometimes a full homework battle.
+
+A game built from the page that came home follows that page. Same steps. Same words. Same examples. You don't have to explain it your way. The Study cards show it their way.
+
+This free game uses our sample sheet. Yours would use theirs: the study guide that came home Tuesday, the spelling list for Friday, the review sheet in the backpack.
+
+---
+
+### SECTION 4 · Why a dad made this
 
 ## It started at the kitchen table.
 
@@ -94,7 +109,7 @@ Progress saves on your device. One button clears it all for a fresh round.
 
 [STORY: what happened when your child played the first game. Describe only what you saw. No claims about grades.]
 
-So I turned what I did into a tool any parent can use. You send the worksheet. You get back a game built on it.
+So I turned what I did into a tool any parent can use. You start with the worksheet that came home. You get back a game built on it.
 
 That's Worksheet Arcade. Their schoolwork. Their game.
 
@@ -104,7 +119,7 @@ That's Worksheet Arcade. Their schoolwork. Their game.
 
 ---
 
-### SECTION 4 · How it works
+### SECTION 5 · How it works
 
 ## Three steps. About two minutes.
 
@@ -119,15 +134,22 @@ It opens in the web browser on a phone, tablet, or computer. Once it's downloade
 
 **Button:** Send me the free game
 
+**And when you want one from their worksheet**
+Snap a photo of the study guide or review sheet. Paste our step-by-step builder into an AI assistant you already use: ChatGPT, Gemini, or Claude. It builds the game from that page. You download one file and hand it over.
+
+**You use the AI. Your kid just plays.** They never chat with it. The game they get has no login and doesn't connect to the internet.
+
+Pay once. No app to install. No in-game store. You'll see exactly what you need before you buy. [AI REQUIREMENT: confirmar após teste do diretor]
+
 ---
 
-### SECTION 5 · Quick questions
+### SECTION 6 · Quick questions
 
 **Does it work on a phone?**
 Yes. It's built for phones first, and it also works on tablets and computers. It opens in your web browser. [CONFIRM AFTER REAL-DEVICE TEST: iPhone and Android]
 
 **Do I need to install anything?**
-No. No app, no account, no download from an app store. It's one file that opens in your browser.
+No. No app, no account, no download from an app store. It's one file that opens in your browser. No ads and no in-game store, either.
 
 **Is it safe for my child?**
 The game has no ads, no chat, no sign-up, and no links that leave the game. It doesn't connect to the internet or send any information anywhere. Progress is saved only in the browser on your device. The only sign-up is this page, and it's for you, the adult.
@@ -169,9 +191,9 @@ Worksheet Arcade is a review and practice tool. It doesn't replace your child's 
 
 | | Headline | Why test it |
 |---|---|---|
-| **A (recommended)** | This 3rd grade Math worksheet became a game. Play it free. | Concrete and honest: says exactly what the parent gets (a sample), shows the before and after, and the grade filters the right parents. |
-| B | Turn review night into game night. | Emotional, speaks to the home scene. Less clear about the free sample, so the subheadline does more work. |
-| C | What if their review sheet were a video game? | Curiosity. Uses "their" from the tagline. Good for colder ad traffic. |
+| **A (recommended, kept)** | This 3rd grade Math worksheet became a game. Play it free. | Concrete and honest: says exactly what the parent gets (a sample), shows the before and after, and the grade filters the right parents. The research backs it: "worksheet" and "review sheet" are the parents' own words, and 3rd grade Math is where the free game fits best. |
+| B (kept) | Turn review night into game night. | Emotional, speaks to the home scene, and it describes the situation, not the child. Less clear about the free sample, so the subheadline does more work. |
+| C (new) | It's not how we learned multiplication. So we made it a game. | Uses the "not how I learned it" language from the research, parent to parent ("we"). Matches creative line (b) recommended in the research (section 8). Replaces "What if their review sheet were a video game?", which had no backing in the research. |
 
 ---
 ---
@@ -190,7 +212,7 @@ Worksheet Arcade · by Revisa
 # Esta folha de Matemática do 3rd grade virou um jogo. Jogue grátis.
 
 **Subtítulo:**
-Pegamos uma folha de revisão de exemplo sobre multiplicação e valor posicional e transformamos em um jogo de verdade, com fases, sons e modo Estudar. Abre no celular ou no computador. Nada para instalar.
+Pegamos uma folha de revisão de exemplo sobre multiplicação e valor posicional e transformamos em um jogo de verdade, com fases, sons e modo Estudar. Abre no celular ou no computador. Nada para instalar. Sem anúncios. Sem loja dentro do jogo.
 
 [PRINT: capa]
 
@@ -219,7 +241,19 @@ Moonbase Math Mission cobre quatro conteúdos de uma unidade típica do 3rd grad
 
 **↺ Recomeçar quando quiser.** O progresso fica salvo no aparelho. Um botão apaga tudo para uma rodada nova.
 
-### SEÇÃO 3 · Por que um pai criou isso
+### SEÇÃO 3 · Por que a folha deles (nova)
+
+## Do jeito que a professora ensina.
+
+A lição de Matemática de hoje nem sempre se parece com o jeito que a gente aprendeu. Grupos iguais. Arranjos. Reta numérica. "Dobre e dobre de novo."
+
+Aí você tenta ajudar do seu jeito, e a noite de revisão vira discussão. Às vezes, uma briga completa por causa da lição.
+
+Um jogo feito com a folha que veio para casa segue essa folha. Os mesmos passos. As mesmas palavras. Os mesmos exemplos. Você não precisa explicar do seu jeito. Os cartões de estudo mostram do jeito deles.
+
+Este jogo grátis usa a nossa folha de exemplo. O seu usaria a deles: o roteiro de estudo que chegou na terça, a lista de spelling para sexta, a folha de revisão na mochila.
+
+### SEÇÃO 4 · Por que um pai criou isso
 
 ## Começou na mesa da cozinha.
 
@@ -227,14 +261,14 @@ Moonbase Math Mission cobre quatro conteúdos de uma unidade típica do 3rd grad
 [HISTÓRIA: o momento em que você decidiu tentar algo diferente e o que fez da primeira vez.]
 [HISTÓRIA: o que aconteceu quando seu filho jogou o primeiro jogo. Só o que você viu. Nada sobre notas.]
 
-Então transformei o que eu fazia em uma ferramenta que qualquer pai pode usar. Você manda a folha. Recebe de volta um jogo feito com ela.
+Então transformei o que eu fazia em uma ferramenta que qualquer pai pode usar. Você começa com a folha que veio para casa. Recebe de volta um jogo feito com ela.
 
 Esse é o Worksheet Arcade. A matéria deles. O jogo deles.
 
 — [PRIMEIRO NOME DO DIRETOR], pai e fundador da Revisa
 [FOTO: diretor, foto real. Criança só com consentimento; senão, só mãos e tela.]
 
-### SEÇÃO 4 · Como funciona
+### SEÇÃO 5 · Como funciona
 
 ## Três passos. Uns dois minutos.
 
@@ -244,11 +278,18 @@ Esse é o Worksheet Arcade. A matéria deles. O jogo deles.
 
 **Botão:** Quero o jogo grátis
 
-### SEÇÃO 5 · Perguntas rápidas
+**E quando você quiser um com a folha deles**
+Tire uma foto do roteiro de estudo ou da folha de revisão. Cole o nosso criador passo a passo num assistente de IA que você já usa: ChatGPT, Gemini ou Claude. Ele monta o jogo a partir daquela folha. Você baixa um arquivo e entrega para a criança.
+
+**Quem usa a IA é você. A criança só joga.** Ela nunca conversa com a IA. O jogo que ela recebe não tem login e não se conecta à internet.
+
+Pagamento único. Nenhum app para instalar. Nenhuma loja dentro do jogo. Você vê exatamente o que precisa antes de comprar. [AI REQUIREMENT: confirmar após teste do diretor]
+
+### SEÇÃO 6 · Perguntas rápidas
 
 **Funciona no celular?** Sim. Foi feito primeiro para celular e funciona também em tablet e computador. Abre no navegador. [CONFIRMAR APÓS TESTE REAL: iPhone e Android]
 
-**Preciso instalar alguma coisa?** Não. Sem app, sem conta, sem loja de aplicativos. É um arquivo que abre no navegador.
+**Preciso instalar alguma coisa?** Não. Sem app, sem conta, sem loja de aplicativos. É um arquivo que abre no navegador. Também não tem anúncios nem loja dentro do jogo.
 
 **É seguro para meu filho?** O jogo não tem anúncios, chat, cadastro nem links que saiam do jogo. Não se conecta à internet nem envia informação nenhuma. O progresso fica salvo só no navegador do seu aparelho. O único cadastro é esta página, e é para você, o adulto.
 
@@ -272,12 +313,12 @@ O Worksheet Arcade é uma ferramenta de revisão e prática. Não substitui o pr
 
 ### Variações de título (A/B)
 
-- **A (recomendado):** "Esta folha de Matemática do 3rd grade virou um jogo. Jogue grátis." Concreto e honesto: diz o que o pai recebe (um exemplo), mostra o antes e depois, e a série filtra o público certo.
-- **B:** "Transforme a noite de revisão em noite de jogo." Emocional, fala da cena em casa. Menos claro sobre o exemplo grátis.
-- **C:** "E se a folha de revisão deles fosse um videogame?" Curiosidade; usa o "their" da assinatura. Bom para tráfego frio.
+- **A (recomendado, mantido):** "Esta folha de Matemática do 3rd grade virou um jogo. Jogue grátis." Concreto e honesto. A pesquisa reforça: "worksheet" e "review sheet" são palavras dos próprios pais, e Matemática do 3rd grade é onde o jogo grátis se encaixa melhor.
+- **B (mantido):** "Transforme a noite de revisão em noite de jogo." Emocional, fala da cena em casa e não aponta a criança. Menos claro sobre o exemplo grátis.
+- **C (novo):** "Não é o jeito que a gente aprendeu multiplicação. Então transformamos em jogo." Usa a linguagem "not how I learned it" da pesquisa, de pai para pai. Conversa com a linha de criativo (b) recomendada na pesquisa (seção 8). Substitui "E se a folha de revisão deles fosse um videogame?", que não tinha apoio na pesquisa.
 
 ---
 
 ## CHECKLIST DE COMPLIANCE
 
-- [x] Fala com adultos, não com crianças · [x] Nenhum depoimento, número ou resultado inventado (história do diretor em `[STORY]`) · [x] Nenhuma promessa acadêmica · [x] Preço e condições: não se aplica (página grátis; deixa claro que é exemplo, não personalizado) · [x] Consentimento de e-mail claro, com descadastro e link de privacidade; formulário só pede dados do adulto · [x] Nenhuma coleta de dados dentro do jogo (pixel só nesta página, voltada a adultos)
+- [x] Fala com adultos, não com crianças · [x] Nenhum depoimento, número ou resultado inventado (história do diretor em `[STORY]`; nenhum número da pesquisa usado; linguagem da pesquisa usada só como vocabulário, sem citação) · [x] Nenhuma promessa acadêmica ("the way their teacher teaches it" descreve de onde vem o conteúdo, não promete resultado) · [x] Preço e condições: não se aplica (página grátis; requisito de IA anunciado no "como funciona" com marcador) · [x] IA fora de título, manchete e gancho; IA citada com nomes só no "como funciona", conforme caminho A, com `[AI REQUIREMENT]` · [x] Consentimento de e-mail claro, com descadastro e link de privacidade; formulário só pede dados do adulto · [x] Nenhuma coleta de dados dentro do jogo (pixel só nesta página, voltada a adultos)

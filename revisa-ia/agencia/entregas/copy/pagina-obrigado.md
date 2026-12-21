@@ -2,6 +2,7 @@
 
 > Shows right after sign-up on the free game page. Delivers the game, explains how to open it, and presents the entry offer.
 > No countdown timer, no "this offer disappears" message. The offer is the same price on the sales page.
+> **Revision 2 (21/12/2026):** "AI" stays out of the headlines. It appears only in the offer's "How it works", with "You use the AI. Your kid just plays." The AI requirement now sits **before** the buy button. New pillars: "the way their teacher teaches it" and "pay once, no app, no in-game store". No numbers from the audience research are used.
 
 ---
 
@@ -53,22 +54,32 @@ Good to know:
 
 The game you just downloaded came from a sample review sheet.
 
-Worksheet Arcade makes the same kind of game from your child's own schoolwork. The spelling list from Friday. The Science study guide. The Math page in their backpack.
+Worksheet Arcade makes the same kind of game from your child's own schoolwork. The spelling list for Friday. The Science study guide. The Math review sheet in their backpack.
 
-Snap a photo or paste the text. Pick a theme and a character. Get back one game file, built on what their class is learning this week.
+Because it's built from the page their teacher sent home, it follows the way their teacher teaches it. Same steps. Same words. Even when it's not how you learned it.
 
 It works for any grade from K–5 (ages 5–11), and any subject that comes home on paper.
+
+**How it works**
+1. Snap a photo of the worksheet, or paste the text.
+2. Paste our step-by-step builder into an AI assistant you already use: ChatGPT, Gemini, or Claude. Pick a theme and a character.
+3. Get back one game file, built on what their class is learning this week. Hand it over.
+
+**You use the AI. Your kid just plays.** They never chat with it. The game has no login, no ads, and doesn't connect to the internet.
 
 **What you get:**
 - The Worksheet Arcade game builder [DELIVERABLES: confirm exactly what's included, e.g., the master prompt + a step-by-step setup guide]
 - Make as many games as you want, for every subject and every kid in the house [CONFIRM]
 - Every game includes Study mode, levels, sounds, celebrations, and the Oops Notebook
 
-**What you need:** [REQUIREMENTS: e.g., which AI assistant it works with and whether a free account is enough. Don't name a tool until it's decided and tested.]
+**What you need (please read before you buy):** [AI REQUIREMENT: confirmar após teste do diretor]
+- An account with ChatGPT, Gemini, or Claude.
+- A paid plan with any of them (about $20/month, paid to that company, not to us) gives the most reliable results.
+- Free plans can work, but they may stop before the game is finished. When that happens, the builder has the AI send the game in parts, with simple steps to put it back together.
 
-**Price:** $17 [CONFIRM: one-time payment, no subscription]
+**Pay once: $17.** No subscription to us. No app to install. No in-game store.
 
-**30-day money-back guarantee.** If it isn't right for your family, email us within 30 days and we'll refund you. No questions asked.
+**30-day money-back guarantee.** If it isn't right for your family, or it doesn't work with your setup, email us within 30 days and we'll refund you. No questions asked.
 
 **Button:** Make a game from their worksheet: $17 → [CHECKOUT LINK]
 
@@ -119,19 +130,29 @@ Bom saber: nada para instalar, sem app e sem conta. Depois de baixado, funciona 
 
 O jogo que você baixou veio de uma folha de revisão de exemplo.
 
-O Worksheet Arcade faz o mesmo tipo de jogo com a matéria do seu filho. A lista de spelling de sexta. O roteiro de estudo de Science. A folha de Math na mochila.
+O Worksheet Arcade faz o mesmo tipo de jogo com a matéria do seu filho. A lista de spelling para sexta. O roteiro de estudo de Science. A folha de revisão de Math na mochila.
 
-Tire uma foto ou cole o texto. Escolha um tema e um personagem. Receba um arquivo de jogo, feito com o que a turma está aprendendo esta semana.
+Como ele é feito com a folha que a professora mandou para casa, segue o jeito que a professora ensina. Os mesmos passos. As mesmas palavras. Mesmo quando não é o jeito que você aprendeu.
 
 Funciona para qualquer série do K–5 (5 a 11 anos) e qualquer matéria que chega em casa no papel.
 
+**Como funciona**
+1. Tire uma foto da folha ou cole o texto.
+2. Cole o nosso criador passo a passo num assistente de IA que você já usa: ChatGPT, Gemini ou Claude. Escolha um tema e um personagem.
+3. Receba um arquivo de jogo, feito com o que a turma está aprendendo esta semana. Entregue para a criança.
+
+**Quem usa a IA é você. A criança só joga.** Ela nunca conversa com a IA. O jogo não tem login nem anúncios e não se conecta à internet.
+
 **O que você recebe:** o criador de jogos Worksheet Arcade [ENTREGÁVEIS: confirmar, ex.: prompt mestre + guia passo a passo]; quantos jogos quiser, para toda matéria e todo filho da casa [CONFIRMAR]; todo jogo vem com modo Estudar, fases, sons, comemorações e Oops Notebook.
 
-**O que você precisa:** [REQUISITOS: com qual assistente de IA funciona e se conta gratuita basta. Não citar ferramenta antes de decidir e testar.]
+**O que você precisa (leia antes de comprar):** [AI REQUIREMENT: confirmar após teste do diretor]
+- Uma conta no ChatGPT, no Gemini ou no Claude.
+- Um plano pago em qualquer um deles (cerca de US$ 20 por mês, pago a essa empresa, não a nós) dá o resultado mais confiável.
+- Planos gratuitos podem funcionar, mas podem parar antes de o jogo terminar. Quando isso acontece, o criador faz a IA mandar o jogo em partes, com passos simples para juntar tudo.
 
-**Preço:** US$ 17 [CONFIRMAR: pagamento único, sem assinatura]
+**Pagamento único: US$ 17.** Nenhuma assinatura com a gente. Nenhum app para instalar. Nenhuma loja dentro do jogo.
 
-**Garantia de 30 dias.** Se não servir para sua família, mande um e-mail em até 30 dias e devolvemos o dinheiro. Sem perguntas.
+**Garantia de 30 dias.** Se não servir para sua família, ou não funcionar com o que você tem, mande um e-mail em até 30 dias e devolvemos o dinheiro. Sem perguntas.
 
 **Botão:** Fazer um jogo com a folha dele: US$ 17 → [LINK DO CHECKOUT]
 
@@ -146,4 +167,4 @@ Worksheet Arcade by Revisa · Their schoolwork. Their game. · [Termos] · [Priv
 
 ## CHECKLIST DE COMPLIANCE
 
-- [x] Fala com adultos, não com crianças · [x] Nenhum depoimento, número ou resultado inventado · [x] Nenhuma promessa acadêmica ("built on what their class is learning", sem notas) · [x] Preço e condições claros antes do pagamento (US$ 17, garantia de 30 dias, imposto mostrado no checkout; pendências marcadas em `[CONFIRM]`) · [x] Sem escassez falsa nem contador · [x] Nenhuma coleta de dados dentro do jogo (instruções reforçam que o jogo não envia nada)
+- [x] Fala com adultos, não com crianças · [x] Nenhum depoimento, número ou resultado inventado (nenhum número da pesquisa usado) · [x] Nenhuma promessa acadêmica ("built on what their class is learning", "the way their teacher teaches it", sem notas) · [x] Preço e condições claros antes do pagamento (US$ 17 pagamento único, garantia de 30 dias, imposto mostrado no checkout, **requisito de IA e custo do plano pago antes do botão**; pendências em `[CONFIRM]`, `[DELIVERABLES]` e `[AI REQUIREMENT]`) · [x] IA fora dos títulos; citada só no "como funciona" e no requisito · [x] Sem escassez falsa nem contador · [x] Nenhuma coleta de dados dentro do jogo (instruções reforçam que o jogo não envia nada)

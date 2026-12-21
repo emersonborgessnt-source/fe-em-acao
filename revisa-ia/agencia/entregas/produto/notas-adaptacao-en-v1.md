@@ -55,6 +55,29 @@ Conteúdos americanos que entraram como referência (seção 4): short and long 
 7. **Expressões de ativação do modo fiel.** Usei "just like the worksheet / test / study guide / exactly like the page". Se tivermos pais americanos para testar, vale ouvir como eles pedem isso.
 8. **Revisão por nativo.** Recomendo um professor ou pai americano ler os rótulos do jogo (Study words, Keep Exploring, Way to go) antes do jogo de exemplo em inglês.
 
+## Mudanças após a v1
+
+### 21/12/2026 · Regra de entrega em partes (nova seção 15.1)
+
+**Por quê:** o jogo tem cerca de 100 KB de HTML. Em planos gratuitos, ou quando a IA tem limite de tamanho de resposta, ele pode não caber numa resposta só ou sair cortado (ver `entregas/estrategia/opcoes-ia-comprador.md`). Pedido aprovado pelo diretor.
+
+**O que entrou no prompt:**
+
+| Onde | Mudança |
+|---|---|
+| Cabeçalho | A lista do que o prompt cobre agora cita a regra de entrega em partes. |
+| 15. Entrega | A proibição "não entregar trechos de código no lugar do arquivo" ganhou uma única exceção: a entrega em partes, seguindo a 15.1. |
+| **15.1 (nova)** | **Primeira opção:** a IA tenta sempre entregar o arquivo completo, para baixar ou num modo de visualização, quando a ferramenta permitir. Só divide se não couber. **Proibido encolher o jogo** (cortar fases, questões, sons etc.) para evitar a divisão. **Antes da parte 1:** avisa o adulto que vem em partes, quantas, o que digitar ("continue") e que deve ficar no mesmo chat. **Cada parte:** rótulo "PART 1 of 3", um único bloco de código com o pedaço do arquivo, corte num ponto seguro (fim de linha e, se possível, fim de bloco: regra CSS, função, lista de questões, tag), marcador "END OF PART 1 of 3" e a instrução "To get PART 2, type: continue". **Entre partes:** continua da linha exata, sem repetir nem pular; se uma parte veio cortada, reenvia a mesma parte inteira; se o número de partes mudar, avisa no rótulo; se a ferramenta mostrar limite de uso, orienta esperar e digitar "continue" no mesmo chat; erro numa parte já enviada é corrigido reenviando a parte inteira, marcada como substituta (o pai nunca edita código). **Privacidade:** a regra 13.1 vale para todas as partes; dividir nunca justifica recurso externo. **Última parte:** auditoria da seção 14 no jogo completo; se a ferramenta criar arquivos, a própria IA junta e entrega um arquivo só; se não, passo a passo para leigo (Bloco de Notas no Windows ou TextEdit no Mac em texto simples, copiar e colar as partes em ordem, conferir que termina em `</html>`, salvar como `.html` em UTF-8, abrir com dois cliques). Depois, a entrega normal da seção 15. |
+| 14. Auditoria | Bloco novo "DELIVERY IN PARTS": todas as checagens valem para o jogo completo, partes em ordem sem lacunas nem repetição, início `<!DOCTYPE html>` e fim `</html>`, privacidade em todas as partes, correção por reenvio da parte inteira. |
+| 16. Comportamento | A regra do "continue" remete à 15.1 quando o jogo está em partes. |
+
+**Cuidados de redação:** não citei nomes de recursos das ferramentas (canvas, artifacts etc.), porque não confirmamos quais existem em cada plano. A regra fala de forma genérica em "criar um arquivo para baixar" e "área de visualização". Os únicos nomes próprios são o Bloco de Notas (Notepad) e o TextEdit, que vêm no Windows e no Mac.
+
+**O diretor precisa decidir ou testar:**
+1. No teste prático das IAs, anotar se a regra foi acionada, quantas partes vieram e se o passo a passo de juntar funcionou sem ajuda.
+2. Juntar partes é difícil no celular. O passo a passo diz "easiest on a computer". Se o teste mostrar que muitos pais só têm celular, precisamos de um tutorial em vídeo ou de outro caminho (por exemplo, o caminho C do documento de opções de IA).
+3. Confirmar se o FAQ e as macros de suporte devem ganhar uma resposta para "o jogo veio em partes, e agora?" (não editei `entregas/suporte/`).
+
 ## 4. Checklist de compliance
 
 - [x] Fala com adultos, não com crianças (o assistente fala com o adulto; regra explícita nas seções 2 e 16) · [x] Nenhum depoimento, número ou resultado inventado · [x] Nenhuma promessa acadêmica (regra explícita na seção 16; assinatura original não traduzida) · [x] Preço e condições: não se aplica, sem preço no prompt · [x] E-mail: não se aplica · [x] Nenhuma coleta de dados dentro do jogo (seção 13.1 + auditoria de privacidade)
