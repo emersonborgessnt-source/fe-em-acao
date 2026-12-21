@@ -30,10 +30,14 @@ Arquivos: `revisa-ia/cozinha-magica-da-manu-v1.html` e a landing em `revisa-ia/l
 **Primário:** pais e mães americanos de crianças do Kindergarten ao 5th grade que acompanham a lição de casa e querem transformar revisão em brincadeira. No marketing: **"K–5 (ages 5–11)"** na primeira menção e, depois, só as séries.
 **Secundário (a validar):** famílias de homeschool; tutores particulares; professores do ensino fundamental.
 
-**Dores para investigar e confirmar com pesquisa, não presumir:**
-- Revisão para prova vira briga ou choro em casa
-- Tempo de tela compete com o estudo
-- Apps educativos prontos não seguem o conteúdo que a escola está passando
+**Dores, segundo a pesquisa de 21/12/2026** (`entregas/estrategia/pesquisa-publico-eua.md`; conferir cada número no link antes de usar em anúncio):
+- ✅ **Forte:** a revisão vira briga ou choro em casa. Os pais chamam de *homework battles* e *homework meltdowns*
+- ✅ **Média a forte (nova):** o pai não reconhece o jeito como a escola ensina Math hoje (*"new math"*, *"not how I learned it"*)
+- ⚠️ **Fraca a média:** apps prontos não seguem o conteúdo da escola. Reformulada como pilar "the way their teacher teaches it"
+- ⚠️ **Não apareceu com essas palavras:** tempo de tela competindo com o estudo. O que aparece é culpa com o tempo de tela
+- ✅ **Desconfiança:** de IA usada por crianças e de apps com cobrança dentro do jogo
+
+**Ritmo da revisão:** semanal. O study guide chega uns 2 dias antes da prova; spelling na segunda para a prova de sexta; a folha de Math na véspera.
 
 ## 4. Modelo de venda (decidido em 21/12/2026)
 
@@ -66,7 +70,18 @@ As fases do `playbook-lancamento-eua.md` continuam valendo, com a Fase 4 (carrin
 A história verdadeira de um pai que transformou a folha de revisão em jogo.
 O produto é apresentado como ferramenta de pai para pai, não como plataforma de tecnologia.
 
-## 6.1 Decisões de produto em inglês (21/12/2026)
+## 6.1 Pilares de mensagem e uso da palavra "IA" (decidido em 21/12/2026)
+
+**Pilares:**
+1. **A folha da escola vira jogo** (a transformação, o produto)
+2. **"The way their teacher teaches it":** o jogo nasce da folha da professora e segue o método dela
+3. **"Pay once, no app, no in-game store":** pagamento único, sem app para instalar, sem loja nem cobrança dentro do jogo
+4. **Um pai criou isso** (a história verdadeira do diretor)
+5. **Privado por padrão:** o jogo não se conecta à internet
+
+**IA:** fica **fora dos títulos, manchetes e ganchos**. Aparece só no "como funciona", com a ideia **"You use the AI. Your kid just plays."** Motivo: a pesquisa mostrou apoio caindo ao uso de IA por crianças.
+
+## 6.2 Decisões de produto em inglês (21/12/2026)
 
 | Item | Decisão |
 |---|---|
