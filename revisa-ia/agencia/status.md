@@ -1,5 +1,8 @@
 # Status do lançamento · Revisa.IA EUA
 
+> **PAUSADO em 22/12/2026** a pedido do diretor: prioridade agora é vender no Brasil (ver `../revisao-venda-brasil.md`). Tudo abaixo fica guardado para retomar depois.
+
+
 > Atualizado pelo `estrategista-lancamento`. Topo = situação atual.
 
 **Fase atual:** 0 · Fundação e localização
