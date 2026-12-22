@@ -1,0 +1,21 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();
+const ctx=await b.newContext({viewport:{width:540,height:960},recordVideo:{dir:'rec',size:{width:1080,height:1920}}});
+const p=await ctx.newPage();const t0=Date.now();const log=m=>console.log(((Date.now()-t0)/1000).toFixed(2)+' '+m);
+await p.goto('file:///home/user/fe-em-acao/revisa-ia/landing/jogos/cozinha-magica-da-manu.html');
+await p.addStyleTag({content:'.tapfx{position:fixed;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #fff;pointer-events:none;z-index:99999;animation:tapfx .55s ease-out forwards}@keyframes tapfx{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}'});
+await p.evaluate(()=>document.addEventListener('pointerdown',e=>{const d=document.createElement('div');d.className='tapfx';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),700)},true));
+log('loaded');await p.waitForTimeout(2200);
+const tap=async(sel,wait=1100)=>{const l=p.locator(sel).first();await l.evaluate(e=>{const r=e.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-80)e.scrollIntoView({block:'center',behavior:'smooth'})});await p.waitForTimeout(350);await p.waitForTimeout(250);const bb=await l.boundingBox();const x=bb.x+bb.width/2,y=bb.y+bb.height/2;await p.mouse.move(x,y,{steps:8});await p.mouse.down();await p.mouse.up();log('tap '+sel);await p.waitForTimeout(wait)};
+await tap('[data-act=start]',1500);
+await p.waitForTimeout(600);
+await tap('[data-act=play][data-pi="0"]',900);
+await tap('[data-act=gateplay]',1600);
+await tap('[data-act=opt][data-i="1"]',2600);
+await tap('[data-act=next]',1500);
+for(const i of [0,2,4,5]) await tap('[data-act=msel][data-i="'+i+'"]',450);
+const conf=await p.evaluate(()=>[...document.querySelectorAll('#s-quiz [data-act]')].map(e=>e.dataset.act).filter(a=>!['speakq','rewords','opt'].includes(a)));log('acts '+conf);
+const ca=conf.find(a=>/check|confirm|ok|send/.test(a));if(ca) await tap('[data-act='+ca+']',2600);
+await tap('[data-act=next]',1500);
+await tap('[data-act=opt][data-i="0"]',3200);
+log('end');await ctx.close();await b.close()})()
