@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pequenos Tecladistas · Teclado por cores para crianças, sem partitura</title>
+<meta name="claude:search" content="Página de vendas de um kit digital infantil para tocar teclado por cores, sem partitura. Traz um teclado jogável de três notas guiado por um passarinho mascote, o método em três passos, os materiais, dois kits de preço, garantia e perguntas frequentes. Visual claro e colorido, estilo landing page de infoproduto.">
+<meta name="description" content="Kit digital para a criança tocar teclado por cores, sem ler partitura. Método das 7 cores com o Teco, o passarinho tecladista. A partir de R$ 14,90, pagamento único.">
+<meta name="theme-color" content="#FFF8EC">
+<!-- PREENCHER: endereço final da página -->
+<link rel="canonical" href="https://SEU-DOMINIO.com.br/pequenos-tecladistas/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Pequenos Tecladistas · Seu filho tocando teclado por cores">
+<meta property="og:description" content="Adesivo colorido na tecla, música com a sequência de cores, e a criança segue nota por nota. Sem partitura.">
+<!-- PREENCHER: imagem de compartilhamento 1200x630 com URL absoluta -->
+<meta property="og:image" content="https://SEU-DOMINIO.com.br/pequenos-tecladistas/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Pequenos Tecladistas","description":"Kit digital para crianças tocarem teclado por cores, sem ler partitura, com o método das 7 cores.","brand":{"@type":"Brand","name":"Revisa"},"offers":[{"@type":"Offer","name":"Kit Inicial","price":"14.90","priceCurrency":"BRL"},{"@type":"Offer","name":"Kit Completo","price":"29.90","priceCurrency":"BRL"}]}
+</script>
+<style>
+/* =====================================================================
+   PEQUENOS TECLADISTAS · um produto Revisa
+   ===================================================================== */
+:root{
+  /* Método das 7 cores (mesma ordem em todo o material) */
+  --do:#F2414B; --re:#FF8A1F; --mi:#FFC81A; --fa:#34C26B; --sol:#27B5F0; --la:#3B5BDB; --si:#9B5DE5;
+  /* Marca */
+  --ink:#1D1A3A; --ink-2:#4A4668; --ink-3:#7A7696;
+  --cream:#FFF8EC; --paper:#FFFFFF; --sand:#FDEFD8;
+  --dark:#080B16; --navy:#111B36; --purple:#986BFF; --orange:#FFAD55;
+  --grad-cta:linear-gradient(135deg,#FFC37E 0%,#FFAD55 45%,#FF9A3D 100%);
+  --rainbow:linear-gradient(90deg,var(--do),var(--re),var(--mi),var(--fa),var(--sol),var(--la),var(--si));
+  --r-lg:28px; --r-md:20px; --r-sm:14px; --wrap:1160px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Baloo 2","Plus Jakarta Sans",system-ui,sans-serif;
+  --shadow:0 18px 40px -18px rgba(29,26,58,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{font-family:var(--font);background:var(--cream);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(var(--wrap),100% - 40px);margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(38px,6.2vw,66px);font-weight:800}
+h2{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h3{font-size:24px;font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:620px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.eyebrow i{width:34px;height:6px;border-radius:9px;background:var(--rainbow)}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.section{padding:96px 0}
+.section-head{margin-bottom:48px}.section-head h2{margin:14px 0 14px}
+.rainbow-text{background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent}
+.todo{background:#FFE7A8;color:#6A4A00;border-radius:6px;padding:0 6px;font-weight:700;font-size:.9em}
+:focus-visible{outline:3px solid var(--la);outline-offset:3px;border-radius:8px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:16px 30px;border-radius:18px;border:0;font-weight:800;font-size:16px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;color:#2A1600;background:var(--grad-cta);box-shadow:0 10px 0 -2px #D97A1E,0 18px 30px -10px rgba(217,122,30,.6);transition:transform .2s var(--ease),box-shadow .2s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(6px);box-shadow:0 3px 0 -1px #D97A1E,0 8px 16px -8px rgba(217,122,30,.6)}
+.btn .arr{font-size:20px;line-height:1}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 8px 0 -2px #E4DCCB,0 14px 24px -12px rgba(29,26,58,.25)}
+.btn.block{width:100%}
+.btn.is-loading{opacity:.8;pointer-events:none}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,248,236,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid rgba(29,26,58,.06)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:44px;height:44px}
+.brand b{font-family:var(--display);font-size:22px;font-weight:800;line-height:1;display:block}
+.brand small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.nav-links{display:flex;gap:26px;margin-left:auto;font-weight:700;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--ink-2)}.nav-links a:hover{color:var(--ink)}
+.nav .btn{min-height:46px;padding:10px 20px;font-size:13px;box-shadow:0 6px 0 -2px #D97A1E}
+@media (max-width:920px){.nav-links{display:none}.nav .btn{margin-left:auto}}
+@media (max-width:400px){.nav .btn{display:none}}
+
+/* hero */
+.hero{position:relative;padding:56px 0 90px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(60% 60% at 50% 40%,#FFE3B8 0%,transparent 70%);z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;grid-template-areas:"a s" "b s";column-gap:48px;align-items:center}.hero-a{grid-area:a;align-self:end}.hero-b{grid-area:b;align-self:start}.hero .stage{grid-area:s}
+.hero h1{margin:18px 0 22px}
+.hero .lead{margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;box-shadow:0 4px 14px -8px rgba(29,26,58,.3)}
+.chip i{width:12px;height:12px;border-radius:50%}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.hero-cta small{color:var(--ink-3);font-weight:600;font-size:14px}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr;grid-template-areas:"a" "s" "b";row-gap:26px}.hero{padding-top:28px}.hero h1{margin-bottom:0}.hero .stage{margin-top:8px}}
+@media (max-width:480px){.hero h1{font-size:34px}.hero .lead{font-size:16px}}
+
+/* palco do teclado */
+.stage{position:relative;background:#fff;border-radius:32px;padding:22px 22px 24px;box-shadow:var(--shadow),inset 0 0 0 1px rgba(29,26,58,.05)}
+.stage-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.teco{width:86px;height:86px;flex:none;transform-origin:50% 90%}
+.teco.hop{animation:hop .42s var(--ease)}
+.teco.party{animation:party .9s var(--ease) 2}
+@keyframes hop{30%{transform:translateY(-10px) rotate(-4deg)}60%{transform:translateY(0) rotate(2deg)}}
+@keyframes party{25%{transform:translateY(-14px) rotate(-8deg)}50%{transform:translateY(0)}75%{transform:translateY(-8px) rotate(8deg)}}
+.bubble{position:relative;background:var(--sand);border-radius:18px;padding:12px 16px;font-weight:700;font-size:16px;line-height:1.35;min-height:62px;display:flex;align-items:center}
+.bubble::before{content:"";position:absolute;left:-9px;top:24px;border:9px solid transparent;border-right-color:var(--sand);border-left:0}
+.song{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px 10px;margin-bottom:14px;background:var(--cream);border-radius:20px;min-height:76px}
+.dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:11px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:inset 0 -4px 0 rgba(0,0,0,.14);transition:transform .2s var(--ease),opacity .2s;opacity:.38}
+.dot.next{opacity:1;transform:scale(1.18);box-shadow:inset 0 -4px 0 rgba(0,0,0,.14),0 0 0 4px #fff,0 0 0 7px currentColor}
+.dot.done{opacity:1}
+.dot.miss{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px) scale(1.18)}75%{transform:translateX(4px) scale(1.18)}}
+.kb{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;height:230px;padding:12px 12px 0;background:linear-gradient(#2B2748,#1D1A3A);border-radius:22px 22px 18px 18px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.kb::before{content:"";position:absolute;left:12px;right:12px;top:0;height:12px;background:repeating-linear-gradient(90deg,#3A3560 0 10px,#2B2748 10px 14px);border-radius:0 0 4px 4px;opacity:.6}
+.key{position:relative;border:0;border-radius:0 0 14px 14px;background:linear-gradient(#fff 70%,#F1EEE8);box-shadow:inset 0 -10px 0 #E2DDD3,0 2px 0 #11102a;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:20px;transition:transform .06s,box-shadow .06s,background .06s;-webkit-tap-highlight-color:transparent}
+.key.down{transform:translateY(4px);box-shadow:inset 0 -4px 0 #E2DDD3,0 0 0 #11102a;background:linear-gradient(#F7F4EE 70%,#EAE5DB)}
+.key .stk{width:42px;height:42px;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.16),0 2px 6px rgba(0,0,0,.15);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.key .nm{margin-top:8px;font-weight:800;font-size:13px;color:var(--ink-3)}
+.key.off .nm{opacity:.7}
+.key.glow{animation:glow 1s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:inset 0 -10px 0 #E2DDD3,0 0 0 4px rgba(255,200,26,.9)}}
+.blk{position:absolute;top:12px;width:9.5%;height:56%;background:linear-gradient(#3B3760,#151330);border-radius:0 0 8px 8px;box-shadow:inset 0 -6px 0 #0B0A1E;pointer-events:none}
+.stage-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:14px;color:var(--ink-3);font-weight:600}
+.stage-foot button{background:none;border:0;font-weight:800;color:var(--la);font-size:14px;padding:6px 0}
+.ribbon{position:absolute;right:18px;top:-14px;background:var(--ink);color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+@media (max-width:480px){.stage{padding:16px}.kb{height:200px;gap:5px;padding:12px 8px 0}.key .stk{width:34px;height:34px;font-size:10px}.dot{width:34px;height:34px}.teco{width:70px;height:70px}.bubble{font-size:15px}}
+
+/* tira de cores */
+.colors{background:var(--ink);color:#fff;padding:26px 0}
+.colors .wrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 22px}
+.colors span{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.colors span i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.colors em{font-style:normal;color:rgba(255,255,255,.7);font-weight:600;font-size:14px;width:100%;text-align:center}
+
+/* dor */
+.pain{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.pain ul{list-style:none;display:grid;gap:14px;margin-top:26px}
+.pain li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 6px 20px -14px rgba(29,26,58,.35);font-weight:600}
+.pain li b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sand);font-size:15px}
+.compare{background:#fff;border-radius:var(--r-lg);padding:26px;box-shadow:var(--shadow)}
+.compare h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.staff{height:90px;border-radius:14px;background:repeating-linear-gradient(transparent 0 15px,#C9C4D8 15px 16px);position:relative;margin-bottom:22px;filter:grayscale(1);opacity:.75}
+.staff i{position:absolute;width:16px;height:12px;border-radius:50%;background:#55516f;transform:rotate(-20deg)}
+.cseq{display:flex;flex-wrap:wrap;gap:8px}
+.cseq i{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+@media (max-width:900px){.pain{grid-template-columns:1fr;gap:36px}}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{background:#fff;border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.step::after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--c)}
+.step .n{font-family:var(--display);font-weight:800;font-size:16px;color:var(--c);letter-spacing:.06em}
+.step h3{margin:6px 0 10px}
+.step p{color:var(--ink-2)}
+.step .art{height:130px;margin:0 0 18px;border-radius:18px;background:var(--cream);display:grid;place-items:center}
+@media (max-width:900px){.steps{grid-template-columns:1fr}}
+
+/* por dentro */
+.inside{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mat{background:#fff;border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.mat .pv{height:170px;border-radius:18px;margin-bottom:18px;background:var(--cream);position:relative;overflow:hidden;display:grid;place-items:center}
+.mat .tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--sand);color:var(--ink-2);margin-bottom:10px}
+.mat .tag.only{background:#EDE3FF;color:#5B34B5}
+.mat h3{font-size:22px;margin-bottom:6px}
+.mat p{color:var(--ink-2);font-size:16px}
+.sheet{width:74%;height:82%;background:#fff;border-radius:10px;box-shadow:0 10px 24px -12px rgba(29,26,58,.4);padding:12px;display:flex;flex-direction:column;gap:7px;transform:rotate(-3deg)}
+.sheet b{font-family:var(--display);font-size:14px;line-height:1}
+.sheet .row{display:flex;gap:5px}.sheet .row i{width:15px;height:15px;border-radius:50%}
+.sheet .ln{height:5px;border-radius:4px;background:#EEE9F6}
+.stickers{display:grid;grid-template-columns:repeat(7,22px);gap:7px;padding:16px;background:#fff;border-radius:12px;box-shadow:0 10px 24px -12px rgba(29,26,58,.4);transform:rotate(2deg)}
+.stickers i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.cards{position:relative;width:120px;height:120px}
+.cards div{position:absolute;inset:0;border-radius:14px;background:#fff;box-shadow:0 10px 24px -12px rgba(29,26,58,.45);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:15px;text-align:center;line-height:1.1;padding:10px}
+.cards div:nth-child(1){transform:rotate(-12deg) translateX(-26px);background:#FFE6E7}
+.cards div:nth-child(2){transform:rotate(8deg) translateX(24px);background:#E2F6FF}
+.cards div:nth-child(3){transform:rotate(-1deg)}
+.cal{display:grid;grid-template-columns:repeat(6,18px);gap:5px;padding:12px;background:#fff;border-radius:12px;box-shadow:0 10px 24px -12px rgba(29,26,58,.4);margin-left:12px}
+.cal i{width:18px;height:18px;border-radius:5px;background:#EEE9F6}
+.cal i.ok{background:var(--fa)}
+.medal{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3B0,#FFC81A 55%,#E09A00);box-shadow:0 10px 20px -8px rgba(160,100,0,.6),inset 0 0 0 6px rgba(255,255,255,.5);display:grid;place-items:center;font-size:34px;position:relative}
+.medal::before,.medal::after{content:"";position:absolute;top:-30px;width:22px;height:40px;z-index:-1}
+.medal::before{left:20px;background:var(--do);transform:skewX(12deg)}.medal::after{right:20px;background:var(--sol);transform:skewX(-12deg)}
+.cert{width:150px;height:104px;background:#fff;border-radius:8px;border:5px double #E8C66A;margin-left:-18px;display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:800;font-size:12px;line-height:1.15;color:var(--ink);transform:rotate(4deg);box-shadow:0 10px 24px -12px rgba(29,26,58,.4)}
+.guide{width:118px;height:150px;border-radius:8px 14px 14px 8px;background:linear-gradient(90deg,#2B2748 0 10px,#3B5BDB 10px);box-shadow:0 12px 26px -12px rgba(29,26,58,.5);color:#fff;padding:16px 12px 12px 20px;font-family:var(--display);font-weight:800;font-size:16px;line-height:1.05;display:flex;flex-direction:column;justify-content:space-between}
+.guide small{font-family:var(--font);font-weight:700;font-size:10px;opacity:.8}
+@media (max-width:960px){.inside{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.inside{grid-template-columns:1fr}}
+
+/* pais */
+.parents{background:#fff;border-radius:36px;padding:56px;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;box-shadow:var(--shadow)}
+.parents .big{width:200px}
+.parents ul{list-style:none;display:grid;gap:12px;margin-top:22px}
+.parents li{display:flex;gap:12px;font-weight:600;color:var(--ink-2)}
+.parents li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:#DDF6E6;color:#16884A;display:grid;place-items:center;font-weight:900;font-size:14px}
+@media (max-width:860px){.parents{grid-template-columns:1fr;padding:32px 24px;gap:20px}.parents .big{width:140px;margin:0 auto}}
+
+/* oferta */
+.offer{display:grid;grid-template-columns:1fr 1.08fr;gap:26px;align-items:stretch;max-width:980px;margin:0 auto}
+.pcard{position:relative;background:#fff;border-radius:32px;padding:34px 30px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.pcard.best{background:var(--ink);color:#fff;box-shadow:0 30px 60px -24px rgba(29,26,58,.6)}
+.pcard.best h3,.pcard.best .val{color:#fff}
+.pcard .badge{position:absolute;top:-16px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--rainbow);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:999px;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+.pcard h3{font-size:28px}
+.pcard .sub{color:var(--ink-3);font-weight:600;font-size:15px;margin-top:4px}
+.pcard.best .sub{color:rgba(255,255,255,.68)}
+.price{display:flex;align-items:baseline;gap:6px;margin:20px 0 2px}
+.price .cur{font-size:20px;font-weight:800;color:var(--ink-3)}
+.pcard.best .price .cur{color:rgba(255,255,255,.7)}
+.price .val{font-family:var(--display);font-size:66px;font-weight:800;line-height:1;color:var(--ink)}
+.pnote{font-size:14px;font-weight:700;color:var(--ink-3);margin-bottom:22px}
+.pcard.best .pnote{color:rgba(255,255,255,.7)}
+.incl{list-style:none;display:grid;gap:11px;margin-bottom:28px;flex:1}
+.incl li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:16px;line-height:1.4}
+.incl li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:#DDF6E6;color:#16884A;display:grid;place-items:center;font-weight:900;font-size:12px;margin-top:1px}
+.pcard.best .incl li::before{background:rgba(52,194,107,.22);color:#7BE6A5}
+.incl li.no{color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(122,118,150,.5)}
+.incl li.no::before{content:"✕";background:#F2EFF7;color:#A39FBA}
+.offer-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:30px;font-weight:700;font-size:15px;color:var(--ink-2)}
+@media (max-width:860px){.offer{grid-template-columns:1fr}.pcard.best{order:-1}}
+
+/* garantia */
+.guarantee{display:flex;align-items:center;gap:30px;max-width:860px;margin:0 auto;background:var(--sand);border-radius:32px;padding:34px 38px}
+.seal{flex:none;width:130px;height:130px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 8px var(--fa),0 12px 26px -12px rgba(29,26,58,.35);font-family:var(--display);font-weight:800;line-height:1}
+.seal b{display:block;font-size:46px;color:var(--ink)}.seal span{font-size:14px;color:var(--ink-2)}
+.guarantee h3{font-size:28px;margin-bottom:8px}
+.guarantee p{color:var(--ink-2)}
+@media (max-width:640px){.guarantee{flex-direction:column;text-align:center;padding:30px 24px}}
+
+/* faq */
+.faq{max-width:800px;margin:0 auto;display:grid;gap:12px}
+.qa{background:#fff;border-radius:20px;box-shadow:0 6px 20px -14px rgba(29,26,58,.35)}
+.qa summary{list-style:none;cursor:pointer;padding:20px 56px 20px 22px;font-weight:800;font-size:17px;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-size:20px;transition:transform .25s var(--ease)}
+.qa[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.qa p{padding:0 22px 22px;color:var(--ink-2)}
+
+/* final + rodapé */
+.final{background:var(--ink);color:#fff;border-radius:40px;padding:64px 32px;text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--rainbow)}
+.final h2{color:#fff;max-width:760px;margin:16px auto}
+.final p{color:rgba(255,255,255,.75);max-width:560px;margin:0 auto 30px}
+.final .teco{width:110px;height:110px;margin:0 auto}
+footer{padding:48px 0 120px;color:var(--ink-3);font-size:14px}
+footer .wrap{display:grid;gap:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:700}
+footer .made{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink-2)}
+
+/* barra de compra mobile */
+.buybar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:10px 10px 10px 18px;box-shadow:0 16px 40px -12px rgba(29,26,58,.5);transform:translateY(130%);transition:transform .35s var(--ease)}
+.buybar.show{transform:none}
+.buybar div{flex:1;line-height:1.2;font-weight:800;font-size:15px}.buybar small{display:block;font-weight:600;color:var(--ink-3);font-size:12px}
+.buybar .btn{min-height:50px;padding:10px 18px;font-size:14px;box-shadow:0 5px 0 -1px #D97A1E}
+@media (max-width:860px){.buybar{display:flex}}
+
+/* consentimento de cookies */
+.consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:var(--ink);color:#fff;border-radius:20px;padding:18px 20px;display:none;gap:14px;align-items:center;font-size:14px;box-shadow:0 16px 40px -12px rgba(0,0,0,.5)}
+.consent.show{display:flex}
+.consent p{flex:1;color:rgba(255,255,255,.85)}
+.consent a{color:#fff}
+.consent button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:13px}
+.consent .ok{background:var(--grad-cta);color:#2A1600}.consent .no{background:transparent;color:rgba(255,255,255,.7)}
+@media (max-width:520px){.consent{flex-wrap:wrap}.consent p{flex-basis:100%}}
+
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;top:86px;transform:translate(-50%,-20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s var(--ease);z-index:90;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- Teco, o passarinho tecladista (símbolo reutilizável) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="teco" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="112" rx="30" ry="5" fill="#1D1A3A" opacity=".12"/>
+      <path d="M52 22c-2-10 6-16 12-12-1-6 8-9 11-2 4-5 12 0 8 7" fill="none" stroke="#FF8A1F" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="60" cy="66" rx="40" ry="40" fill="#FFC81A"/>
+      <ellipse cx="60" cy="78" rx="26" ry="22" fill="#FFF1C2"/>
+      <path d="M22 66c-10 2-14 16-6 24 6-2 12-8 14-16z" fill="#FF8A1F"/>
+      <path d="M98 66c10 2 14 16 6 24-6-2-12-8-14-16z" fill="#FF8A1F"/>
+      <circle cx="46" cy="56" r="10" fill="#fff"/><circle cx="74" cy="56" r="10" fill="#fff"/>
+      <circle cx="48" cy="57" r="5.5" fill="#1D1A3A"/><circle cx="72" cy="57" r="5.5" fill="#1D1A3A"/>
+      <circle cx="50" cy="54.5" r="2" fill="#fff"/><circle cx="74" cy="54.5" r="2" fill="#fff"/>
+      <path d="M52 68l8 9 8-9z" fill="#F2414B"/>
+      <circle cx="36" cy="72" r="5" fill="#FF9AA0" opacity=".7"/><circle cx="84" cy="72" r="5" fill="#FF9AA0" opacity=".7"/>
+      <path d="M46 104l-4 8M52 105l0 8M74 104l4 8M68 105l0 8" stroke="#FF8A1F" stroke-width="4" stroke-linecap="round"/>
+      <path d="M94 26v18" stroke="#9B5DE5" stroke-width="4" stroke-linecap="round"/><ellipse cx="90" cy="45" rx="6" ry="4.5" fill="#9B5DE5" transform="rotate(-20 90 45)"/><path d="M94 26c4 1 8 3 9 8" stroke="#9B5DE5" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Pequenos Tecladistas, início">
+      <svg aria-hidden="true"><use href="#teco"/></svg>
+      <span><b>Pequenos Tecladistas</b><small>um produto Revisa</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#metodo">Método</a><a href="#material">Material</a><a href="#kits">Kits</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn" href="#kits">Ver os kits</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO + TECLADO JOGÁVEL ============ -->
+<section class="hero" id="topo" aria-labelledby="h-hero">
+  <div class="wrap hero-grid">
+    <div class="hero-a">
+      <span class="eyebrow"><i></i>Teclado por cores para crianças</span>
+      <h1 id="h-hero">Seu filho tocando teclado <span class="rainbow-text">pelas cores</span>, sem ler partitura.</h1>
+    </div>
+    <div class="hero-b">
+      <p class="lead">Um adesivo colorido em cada tecla, uma música escrita com bolinhas da mesma cor, e a criança segue nota por nota. Com o Teco, o passarinho tecladista, guiando o caminho.</p>
+      <div class="chips">
+        <span class="chip"><i style="background:var(--do)"></i>Sem partitura</span>
+        <span class="chip"><i style="background:var(--mi)"></i>Sem precisar saber música</span>
+        <span class="chip"><i style="background:var(--sol)"></i>Material para imprimir</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn" href="#kits">Quero os kits <span class="arr">→</span></a>
+        <small>A partir de R$ 14,90 · pagamento único</small>
+      </div>
+    </div>
+
+    <div class="stage rv" aria-labelledby="stageTitle">
+      <span class="ribbon">Experimente aqui</span>
+      <div class="stage-top">
+        <svg class="teco" id="tecoHero" role="img" aria-label="Teco, o passarinho tecladista"><use href="#teco"/></svg>
+        <div class="bubble" id="bubble" aria-live="polite"><span id="stageTitle">Oi! Eu sou o Teco. Toca a tecla que tem a bolinha brilhando!</span></div>
+      </div>
+      <div class="song" id="song" aria-label="Música em cores"></div>
+      <div class="kb" id="kb" role="group" aria-label="Teclado com 3 notas coloridas: Dó, Mi e Sol"></div>
+      <div class="stage-foot">
+        <span>Dica: no computador, use as teclas <b>A</b>, <b>D</b> e <b>G</b>.</span>
+        <button type="button" id="restart">↺ Recomeçar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AS 7 CORES ============ -->
+<div class="colors" aria-label="As 7 cores do método">
+  <div class="wrap">
+    <span><i style="background:var(--do)"></i>Dó</span><span><i style="background:var(--re)"></i>Ré</span><span><i style="background:var(--mi)"></i>Mi</span><span><i style="background:var(--fa)"></i>Fá</span><span><i style="background:var(--sol)"></i>Sol</span><span><i style="background:var(--la)"></i>Lá</span><span><i style="background:var(--si)"></i>Si</span>
+    <em>Uma cor para cada nota. As mesmas cores no adesivo, na música e nos jogos.</em>
+  </div>
+</div>
+
+<!-- ============ DOR ============ -->
+<section class="section" aria-labelledby="h-dor">
+  <div class="wrap pain">
+    <div>
+      <span class="eyebrow rv"><i></i>Por que por cores</span>
+      <h2 class="rv" style="--d:1;margin-top:14px" id="h-dor">A criança quer tocar agora. A partitura pede meses de espera.</h2>
+      <ul>
+        <li class="rv" style="--d:2"><b>🎹</b>Tem um teclado em casa, mas ele vive desligado no canto.</li>
+        <li class="rv" style="--d:3"><b>🎼</b>Partitura é abstrata demais para quem ainda está aprendendo a ler.</li>
+        <li class="rv" style="--d:4"><b>🤷</b>Você queria ajudar, mas também não sabe tocar.</li>
+      </ul>
+    </div>
+    <div class="compare rv" style="--d:2">
+      <h4>Assim é a partitura</h4>
+      <div class="staff" aria-hidden="true"><i style="left:12%;top:58px"></i><i style="left:24%;top:44px"></i><i style="left:36%;top:30px"></i><i style="left:48%;top:44px"></i><i style="left:60%;top:58px"></i><i style="left:72%;top:30px"></i><i style="left:84%;top:30px"></i></div>
+      <h4>Assim é no Pequenos Tecladistas</h4>
+      <div class="cseq" aria-label="A mesma música em bolinhas coloridas">
+        <i style="background:var(--do)"></i><i style="background:var(--mi)"></i><i style="background:var(--sol)"></i><i style="background:var(--mi)"></i><i style="background:var(--do)"></i><i style="background:var(--sol)"></i><i style="background:var(--sol)"></i>
+      </div>
+      <p style="margin-top:16px;color:var(--ink-2);font-weight:600">Vermelho na tecla vermelha. Amarelo na amarela. Pronto, a música sai.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÉTODO EM 3 PASSOS ============ -->
+<section class="section" id="metodo" aria-labelledby="h-metodo" style="padding-top:20px">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow rv"><i></i>O método das 7 cores</span>
+      <h2 class="rv" style="--d:1" id="h-metodo">Três passos. Nenhuma partitura.</h2>
+      <p class="lead rv" style="--d:2">Funciona em teclado ou piano com teclas de tamanho normal. Você imprime, cola e a criança já começa.</p>
+    </div>
+    <div class="steps">
+      <article class="step rv" style="--c:var(--do)">
+        <div class="art" aria-hidden="true"><div class="stickers" style="grid-template-columns:repeat(4,22px);transform:none;box-shadow:none;background:none"><i style="background:var(--do)"></i><i style="background:var(--mi)"></i><i style="background:var(--sol)"></i><i style="background:var(--si)"></i></div></div>
+        <span class="n">PASSO 1</span>
+        <h3>Cole os adesivos</h3>
+        <p>Imprima os adesivos coloridos e cole cada cor na sua tecla. O guia mostra onde fica cada uma.</p>
+      </article>
+      <article class="step rv" style="--c:var(--mi);--d:1">
+        <div class="art" aria-hidden="true"><div class="cseq"><i style="background:var(--sol)"></i><i style="background:var(--mi)"></i><i style="background:var(--mi)"></i><i style="background:var(--fa)"></i><i style="background:var(--re)"></i></div></div>
+        <span class="n">PASSO 2</span>
+        <h3>Abra a música</h3>
+        <p>Cada música vem escrita como uma fila de bolinhas coloridas, na ordem certa de tocar.</p>
+      </article>
+      <article class="step rv" style="--c:var(--sol);--d:2">
+        <div class="art" aria-hidden="true"><svg style="width:90px;height:90px"><use href="#teco"/></svg></div>
+        <span class="n">PASSO 3</span>
+        <h3>Toque nota por nota</h3>
+        <p>A criança encontra a cor e aperta a tecla, uma bolinha de cada vez, no ritmo dela.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POR DENTRO DO MATERIAL ============ -->
+<section class="section" id="material" aria-labelledby="h-mat" style="padding-top:20px">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow rv"><i></i>Por dentro do material</span>
+      <h2 class="rv" style="--d:1" id="h-mat">Do primeiro Dó até o repertório da família.</h2>
+      <p class="lead rv" style="--d:2">Os materiais seguem uma ordem: começa com 3 notas e vai abrindo, cor por cor.</p>
+    </div>
+    <div class="inside">
+      <article class="mat rv">
+        <div class="pv" aria-hidden="true"><div class="sheet"><b>Primeiras Notas</b><div class="row"><i style="background:var(--do)"></i><i style="background:var(--mi)"></i><i style="background:var(--sol)"></i><i style="background:var(--mi)"></i><i style="background:var(--do)"></i></div><div class="ln"></div><div class="row"><i style="background:var(--sol)"></i><i style="background:var(--sol)"></i><i style="background:var(--mi)"></i><i style="background:var(--do)"></i></div><div class="ln" style="width:70%"></div></div></div>
+        <span class="tag">Kit Inicial e Completo</span>
+        <h3>1. Primeiras Notas</h3>
+        <p>10 músicas só com Dó, Mi e Sol. O primeiro “eu consegui” acontece aqui.</p>
+      </article>
+      <article class="mat rv" style="--d:1">
+        <div class="pv" aria-hidden="true"><div class="sheet" style="transform:rotate(2deg)"><b>Sete Cores</b><div class="row"><i style="background:var(--do)"></i><i style="background:var(--re)"></i><i style="background:var(--mi)"></i><i style="background:var(--fa)"></i><i style="background:var(--sol)"></i><i style="background:var(--la)"></i><i style="background:var(--si)"></i></div><div class="ln"></div><div class="row"><i style="background:var(--la)"></i><i style="background:var(--sol)"></i><i style="background:var(--fa)"></i><i style="background:var(--mi)"></i></div><div class="ln" style="width:60%"></div></div></div>
+        <span class="tag">Kit Inicial e Completo</span>
+        <h3>2. Sete Cores</h3>
+        <p>10 músicas que apresentam Ré, Fá, Lá e Si, uma cor nova de cada vez.</p>
+      </article>
+      <article class="mat rv" style="--d:2">
+        <div class="pv" aria-hidden="true"><div class="sheet" style="transform:rotate(-1deg)"><b>Repertório da Família</b><div class="row"><i style="background:var(--sol)"></i><i style="background:var(--mi)"></i><i style="background:var(--mi)"></i><i style="background:var(--fa)"></i><i style="background:var(--re)"></i><i style="background:var(--re)"></i></div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="row"><i style="background:var(--do)"></i><i style="background:var(--re)"></i><i style="background:var(--mi)"></i><i style="background:var(--fa)"></i></div></div></div>
+        <span class="tag only">Só no Kit Completo</span>
+        <h3>3. Repertório da Família</h3>
+        <p>30 cantigas populares que pais e avós conhecem, para tocar e cantar junto.</p>
+      </article>
+      <article class="mat rv">
+        <div class="pv" aria-hidden="true"><div class="cards"><div>Toque<br>3 cores</div><div>Ache o<br>Sol</div><div>Desafio<br>do Teco</div></div><div class="cal"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <span class="tag only">Só no Kit Completo</span>
+        <h3>4. Desafios e Jogos</h3>
+        <p>26 cartões de jogos e um desafio de 30 dias para transformar prática em brincadeira.</p>
+      </article>
+      <article class="mat rv" style="--d:1">
+        <div class="pv" aria-hidden="true"><div class="guide">Guia dos Pais<small>Para quem nunca tocou</small></div></div>
+        <span class="tag only">Só no Kit Completo</span>
+        <h3>5. Guia dos Pais</h3>
+        <p>Para você acompanhar mesmo sem saber nada de música: como começar, como ajudar, o que fazer quando travar.</p>
+      </article>
+      <article class="mat rv" style="--d:2">
+        <div class="pv" aria-hidden="true"><div style="display:flex;align-items:center"><div class="medal">⭐</div><div class="cert">Certificado de<br>Pequeno Tecladista</div></div></div>
+        <span class="tag">Certificados nos dois kits</span>
+        <h3>6. Adesivos, medalhas e certificados</h3>
+        <p>154 adesivos imprimíveis, medalhas para cada conquista e certificados para celebrar cada etapa.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAIS ============ -->
+<section class="section" aria-labelledby="h-pais" style="padding-top:20px">
+  <div class="wrap">
+    <div class="parents rv">
+      <svg class="big" role="img" aria-label="Teco"><use href="#teco"/></svg>
+      <div>
+        <span class="eyebrow"><i></i>Para os pais</span>
+        <h2 id="h-pais" style="margin-top:12px;font-size:clamp(28px,3.6vw,40px)">Você não precisa saber música para acompanhar.</h2>
+        <ul>
+          <li>As cores fazem o papel da partitura. Se você enxerga a cor, você sabe qual é a tecla.</li>
+          <li>Cada música vem em ordem de dificuldade, então não tem como “pular etapa” sem querer.</li>
+          <li>É um momento de vocês dois juntos: um mostra a cor, o outro toca.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KITS ============ -->
+<section class="section" id="kits" aria-labelledby="h-kits">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow rv"><i></i>Escolha o seu kit</span>
+      <h2 class="rv" style="--d:1" id="h-kits">Comece hoje, no seu ritmo.</h2>
+      <p class="lead rv" style="--d:2">Pagamento único. Você recebe o acesso por e-mail e pode imprimir quantas vezes precisar.</p>
+    </div>
+    <div class="offer">
+      <article class="pcard rv" aria-labelledby="k1">
+        <h3 id="k1">Kit Inicial</h3>
+        <p class="sub">Para experimentar o método</p>
+        <div class="price"><span class="cur">R$</span><span class="val">14,90</span></div>
+        <p class="pnote">pagamento único · acesso vitalício</p>
+        <ul class="incl">
+          <li><span><b data-cfg="songsInicial">20</b> músicas (Primeiras Notas + Sete Cores)</span></li>
+          <li>Método das 7 cores</li>
+          <li>Exercícios</li>
+          <li>Certificados</li>
+          <li class="no">Adesivos imprimíveis</li>
+          <li class="no">Repertório da Família</li>
+          <li class="no">Desafios, jogos e Guia dos Pais</li>
+        </ul>
+        <a class="btn ghost block" href="#" data-checkout="inicial" data-cta="kit-inicial">Quero o Inicial <span class="arr">→</span></a>
+      </article>
+      <article class="pcard best rv" style="--d:1" aria-labelledby="k2">
+        <span class="badge">Mais completo</span>
+        <h3 id="k2">Kit Completo</h3>
+        <p class="sub">Tudo para tocar o ano inteiro</p>
+        <div class="price"><span class="cur">R$</span><span class="val">29,90</span></div>
+        <p class="pnote">pagamento único · acesso vitalício</p>
+        <ul class="incl">
+          <li><span><b data-cfg="songsCompleto">100</b> músicas, incluindo o Repertório da Família</span></li>
+          <li>154 adesivos imprimíveis</li>
+          <li>26 cartões de jogos</li>
+          <li>Desafio de 30 dias</li>
+          <li>Guia dos Pais</li>
+          <li>Medalhas e certificados</li>
+          <li>Método das 7 cores e exercícios</li>
+        </ul>
+        <a class="btn block" href="#" data-checkout="completo" data-cta="kit-completo">Quero o Completo <span class="arr">→</span></a>
+      </article>
+    </div>
+    <div class="offer-foot"><span>🔒 Compra segura</span><span>📩 Acesso por e-mail</span><span>🖨️ Material digital para imprimir</span><span>✅ Garantia de 7 dias</span></div>
+  </div>
+</section>
+
+<!-- ============ GARANTIA ============ -->
+<section class="section" aria-labelledby="h-gar" style="padding-top:0">
+  <div class="wrap">
+    <div class="guarantee rv">
+      <div class="seal" aria-hidden="true"><div><b>7</b><span>dias de<br>garantia</span></div></div>
+      <div>
+        <h3 id="h-gar">Experimente por 7 dias.</h3>
+        <p>Se o material não for o que você esperava, peça o reembolso em até 7 dias após a compra e devolvemos o valor integral, sem precisar explicar o motivo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="duvidas" aria-labelledby="h-faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow rv"><i></i>Dúvidas</span>
+      <h2 class="rv" style="--d:1" id="h-faq">Perguntas frequentes</h2>
+    </div>
+    <div class="faq">
+      <details class="qa"><summary>Para qual idade é indicado?</summary><p data-cfg-html="ageText"></p></details>
+      <details class="qa"><summary>Preciso ter teclado ou piano?</summary><p>Sim. O material é digital e não inclui instrumento. Funciona com teclado ou piano de teclas de tamanho normal. Para o Repertório da Família, o ideal é um teclado com pelo menos 2 oitavas.</p></details>
+      <details class="qa"><summary>Os adesivos estragam o teclado?</summary><p>Recomendamos imprimir em papel adesivo removível e fazer um teste numa ponta da tecla antes. Se preferir não colar nada, dá para usar os cartões coloridos apoiados atrás das teclas.</p></details>
+      <details class="qa"><summary>O Kit Inicial vem com adesivos?</summary><p>Não. O Kit Inicial traz as 20 músicas, o método, os exercícios e os certificados. Os 154 adesivos imprimíveis estão no Kit Completo. No Inicial, você pode marcar as teclas com etiquetas coloridas que já tenha em casa.</p></details>
+      <details class="qa"><summary>Eu não sei nada de música. Consigo ajudar?</summary><p>Consegue. O método foi feito para isso: se você reconhece a cor, você sabe qual é a tecla. No Kit Completo, o Guia dos Pais explica passo a passo como acompanhar.</p></details>
+      <details class="qa"><summary>Como recebo o material?</summary><p>Logo após a confirmação do pagamento, você recebe por e-mail o acesso aos arquivos em PDF para baixar e imprimir.</p></details>
+      <details class="qa"><summary>Posso usar com mais de um filho?</summary><p>Pode. O material é para uso da sua família, e você pode imprimir de novo sempre que precisar.</p></details>
+      <details class="qa"><summary>Como funciona a garantia?</summary><p>Você tem 7 dias a partir da compra para pedir o reembolso integral, pela própria plataforma de pagamento, sem precisar justificar.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="section" aria-labelledby="h-final" style="padding-top:20px">
+  <div class="wrap">
+    <div class="final rv">
+      <svg class="teco" role="img" aria-label="Teco"><use href="#teco"/></svg>
+      <h2 id="h-final">O teclado parado no canto pode virar a <span class="rainbow-text">brincadeira favorita</span> da casa.</h2>
+      <p>Comece com 3 cores. O Teco cuida do resto.</p>
+      <a class="btn" href="#kits">Escolher meu kit <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="made"><svg style="width:28px;height:28px" aria-hidden="true"><use href="#teco"/></svg>Pequenos Tecladistas · um produto Revisa</span>
+    <nav aria-label="Links legais" id="legalLinks"></nav>
+    <p>© <span id="year"></span> Revisa. Material digital educativo para imprimir. Não inclui instrumento musical. O ritmo de cada criança é diferente, e o material não substitui aulas com professor. <span id="companyInfo"></span></p>
+  </div>
+</footer>
+
+<div class="buybar" id="buybar" aria-hidden="true">
+  <div>Pequenos Tecladistas<small>a partir de R$ 14,90 · pagamento único</small></div>
+  <a class="btn" href="#kits" tabindex="-1">Ver kits</a>
+</div>
+<div class="consent" id="consent" role="dialog" aria-label="Aviso de cookies">
+  <p>Usamos cookies para medir as visitas e melhorar os anúncios. <a href="#" id="consentPolicy">Saiba mais</a>.</p>
+  <button type="button" class="no" id="consentNo">Recusar</button>
+  <button type="button" class="ok" id="consentOk">Aceitar</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO · preencha antes de publicar
+   ===================================================================== */
+var CONFIG = {
+  // Links reais do checkout de cada kit (Hotmart, Kiwify, Eduzz...).
+  checkout: { inicial: "", completo: "" },          // PREENCHER
+  passUtm: true,                                      // repassa UTMs da página para o checkout
+  // ID do Pixel da Meta (só números). Vazio = pixel desligado.
+  metaPixelId: "",                                    // PREENCHER
+  // LGPD: true = o pixel só carrega depois que a pessoa aceita os cookies.
+  requireConsent: true,
+  prices: { inicial: 14.90, completo: 29.90 },
+  songsInicial: 20,
+  songsCompleto: 100,                                 // CONFERIR: os 6 materiais somam 50 músicas
+  ageText: "",                                        // PREENCHER: ex. "A partir de 4 anos, com um adulto por perto."
+  legal: [
+    { label: "Termos de uso", href: "" },             // PREENCHER
+    { label: "Política de privacidade", href: "" },   // PREENCHER
+    { label: "Contato", href: "" }                    // PREENCHER
+  ],
+  companyInfo: ""                                     // PREENCHER: CNPJ/CPF e contato
+};
+
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function todo(t){ return '<span class="todo">'+t+'</span>'; }
+
+/* ---------- configuração na página ---------- */
+$$('[data-cfg]').forEach(function(e){ var v=CONFIG[e.dataset.cfg]; if(v!=null&&v!=='') e.textContent=v; });
+$$('[data-cfg-html]').forEach(function(e){ var v=CONFIG[e.dataset.cfgHtml]; e.innerHTML = v ? v.replace(/</g,'&lt;') : todo('[definir a faixa de idade indicada]'); });
+$('#legalLinks').innerHTML = CONFIG.legal.map(function(l){ return l.href?'<a href="'+l.href+'">'+l.label+'</a>':'<span class="todo">'+l.label+'</span>'; }).join('');
+$('#companyInfo').textContent = CONFIG.companyInfo;
+$('#year').textContent = new Date().getFullYear();
+var privacy = CONFIG.legal[1] && CONFIG.legal[1].href; if(privacy) $('#consentPolicy').href = privacy;
+
+var tt; function toast(m){ var t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},3800); }
+
+/* ---------- Pixel da Meta + consentimento ---------- */
+var pixelOn=false, queue=[];
+function loadPixel(){
+  if(pixelOn||!CONFIG.metaPixelId) return; pixelOn=true;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', CONFIG.metaPixelId); fbq('track','PageView');
+  queue.forEach(function(a){ fbq.apply(null,a); }); queue=[];
+}
+function track(kind, name, data){
+  var a=[kind,name,data||{}];
+  if(window.dataLayer&&dataLayer.push) dataLayer.push({event:name, params:data||{}});
+  if(pixelOn&&window.fbq) fbq.apply(null,a); else queue.push(a);
+}
+var CK='pt_consent';
+function consentGet(){ try{ return localStorage.getItem(CK); }catch(e){ return null; } }
+function consentSet(v){ try{ localStorage.setItem(CK,v); }catch(e){} }
+if(CONFIG.metaPixelId){
+  if(!CONFIG.requireConsent || consentGet()==='yes') loadPixel();
+  else if(consentGet()!=='no') $('#consent').classList.add('show');
+}
+$('#consentOk').addEventListener('click',function(){ consentSet('yes'); $('#consent').classList.remove('show'); loadPixel(); });
+$('#consentNo').addEventListener('click',function(){ consentSet('no'); $('#consent').classList.remove('show'); queue=[]; });
+
+/* ---------- checkout ---------- */
+function checkoutHref(kit){
+  var base=CONFIG.checkout[kit]; if(!base) return null;
+  try{ var u=new URL(base,location.href); if(CONFIG.passUtm) new URLSearchParams(location.search).forEach(function(v,k){ if(!u.searchParams.has(k)) u.searchParams.set(k,v); }); return u.toString(); }catch(e){ return base; }
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-checkout]'); if(!a) return; e.preventDefault();
+  var kit=a.dataset.checkout, value=CONFIG.prices[kit];
+  track('track','InitiateCheckout',{content_name:'Pequenos Tecladistas · Kit '+(kit==='completo'?'Completo':'Inicial'),content_ids:['kit-'+kit],content_type:'product',value:value,currency:'BRL'});
+  var href=checkoutHref(kit);
+  if(!href){ toast('Link do checkout do kit '+kit+' ainda não configurado (CONFIG.checkout).'); return; }
+  a.classList.add('is-loading'); setTimeout(function(){ location.href=href; }, pixelOn?350:150);
+});
+window.addEventListener('pageshow',function(){ $$('.is-loading').forEach(function(a){a.classList.remove('is-loading');}); });
+
+/* ---------- ViewContent ao chegar nos kits ---------- */
+var kits=$('#kits'), vcSent=false;
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(en,ob){ en.forEach(function(x){ if(x.isIntersecting&&!vcSent){ vcSent=true; ob.disconnect(); track('track','ViewContent',{content_name:'Pequenos Tecladistas · Kits',content_ids:['kit-inicial','kit-completo'],content_type:'product',value:CONFIG.prices.completo,currency:'BRL'}); } }); },{threshold:.35}).observe(kits);
+}
+
+/* ---------- revelar ao rolar ---------- */
+if(RM||!('IntersectionObserver' in window)){ $$('.rv').forEach(function(e){e.classList.add('in');}); }
+else { var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); },{threshold:.12,rootMargin:'0px 0px -40px 0px'}); $$('.rv').forEach(function(e){io.observe(e);}); }
+
+/* ---------- barra de compra mobile ---------- */
+var bb=$('#buybar'), hero=$('#topo');
+function onScroll(){ var r=hero.getBoundingClientRect(), k=kits.getBoundingClientRect(); var show = r.bottom<0 && !(k.top<innerHeight&&k.bottom>0) && !$('#consent').classList.contains('show'); bb.classList.toggle('show',show); }
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+/* =====================================================================
+   TECLADO JOGÁVEL (Dó, Mi, Sol) · som sintetizado no navegador
+   ===================================================================== */
+var KEYS=[
+  {n:'Dó', f:261.63, c:'var(--do)', on:true,  hot:'a'},
+  {n:'Ré', f:293.66, c:'var(--re)', on:false, hot:'s'},
+  {n:'Mi', f:329.63, c:'var(--mi)', on:true,  hot:'d'},
+  {n:'Fá', f:349.23, c:'var(--fa)', on:false, hot:'f'},
+  {n:'Sol',f:392.00, c:'var(--sol)',on:true,  hot:'g'}
+];
+// Melodia original do Teco (só Dó=0, Mi=2, Sol=4)
+var SONG=[0,2,4,4, 4,2,0,0, 2,4,2,0];
+var kb=$('#kb'), song=$('#song'), bubble=$('#bubble'), teco=$('#tecoHero');
+var ctx=null, pos=0, started=false, finished=false;
+
+KEYS.forEach(function(k,i){
+  var b=document.createElement('button'); b.type='button'; b.className='key'+(k.on?'':' off'); b.dataset.i=i;
+  b.setAttribute('aria-label', k.n + (k.on?' (adesivo '+['vermelho','','amarelo','','azul'][i]+')':''));
+  b.innerHTML=(k.on?'<span class="stk" style="background:'+k.c+'">'+k.n+'</span>':'')+'<span class="nm">'+(k.on?'':k.n)+'</span>';
+  kb.appendChild(b);
+});
+// teclas pretas decorativas (entre Dó-Ré, Ré-Mi, Fá-Sol)
+[1,2,4].forEach(function(p){ var d=document.createElement('i'); d.className='blk'; d.style.left='calc(12px + (100% - 24px) * '+(p/5)+' - 4.75%)'; kb.appendChild(d); });
+
+function drawSong(){
+  song.innerHTML=SONG.map(function(n,i){ var k=KEYS[n]; return '<span class="dot'+(i<pos?' done':'')+(i===pos&&!finished?' next':'')+'" style="background:'+k.c+';color:'+k.c+'"><span style="color:#fff">'+k.n+'</span></span>'; }).join('');
+  $$('.key').forEach(function(b){ b.classList.toggle('glow', !finished && +b.dataset.i===SONG[pos]); });
+}
+function audio(){ if(!ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(AC) ctx=new AC(); } if(ctx&&ctx.state==='suspended') ctx.resume(); return ctx; }
+function play(freq,dur,vol){
+  var a=audio(); if(!a) return; var t=a.currentTime;
+  var g=a.createGain(); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.32,t+0.012); g.gain.exponentialRampToValueAtTime(0.0001,t+(dur||1.1));
+  var lp=a.createBiquadFilter(); lp.type='lowpass'; lp.frequency.setValueAtTime(3200,t); lp.frequency.exponentialRampToValueAtTime(900,t+0.6);
+  [[1,'triangle',1],[2,'sine',.35],[3,'sine',.12]].forEach(function(h){ var o=a.createOscillator(), og=a.createGain(); o.type=h[1]; o.frequency.value=freq*h[0]; og.gain.value=h[2]; o.connect(og); og.connect(lp); o.start(t); o.stop(t+(dur||1.1)+.05); });
+  lp.connect(g); g.connect(a.destination);
+}
+function say(t){ bubble.textContent=t; }
+function hop(cls){ teco.classList.remove('hop','party'); void teco.offsetWidth; teco.classList.add(cls); }
+var praise=['Isso!','Boa!','Muito bem!','Uau!','Continua!','Que som lindo!'];
+function press(i){
+  var b=kb.children[i]; b.classList.add('down'); setTimeout(function(){b.classList.remove('down');},140);
+  play(KEYS[i].f);
+  if(!started){ started=true; track('trackCustom','TecladoTocado',{}); }
+  if(finished) return;
+  if(i===SONG[pos]){
+    pos++; hop('hop');
+    if(pos>=SONG.length){ finished=true; drawSong(); hop('party'); say('Você tocou a música inteira! 🎉 É assim, nota por nota, em todas as músicas do kit.'); track('trackCustom','DesafioConcluido',{}); setTimeout(fanfare,350); return; }
+    say(pos===1?'Isso! Agora a próxima bolinha.':praise[pos%praise.length]+' Próxima: '+KEYS[SONG[pos]].n+'.');
+  } else {
+    var d=song.children[pos]; if(d){ d.classList.remove('miss'); void d.offsetWidth; d.classList.add('miss'); }
+    say('Quase! Procura a tecla com a bolinha '+['vermelha','','amarela','','azul'][SONG[pos]]+'.');
+  }
+  drawSong();
+}
+function fanfare(){ [[0,0],[2,.14],[4,.28],[4,.42]].forEach(function(x){ setTimeout(function(){ play(KEYS[x[0]].f*(x[1]>.4?2:1),1.4,.26); }, x[1]*1000); }); }
+function reset(){ pos=0; finished=false; say('Vamos de novo! Toca a tecla com a bolinha brilhando.'); drawSong(); }
+
+kb.addEventListener('pointerdown',function(e){ var b=e.target.closest('.key'); if(!b) return; e.preventDefault(); press(+b.dataset.i); });
+kb.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('key')){ e.preventDefault(); press(+e.target.dataset.i); } });
+document.addEventListener('keydown',function(e){
+  if(e.repeat||e.metaKey||e.ctrlKey||e.altKey) return; var tag=(e.target.tagName||'').toLowerCase(); if(tag==='input'||tag==='textarea') return;
+  var k=e.key.toLowerCase(); for(var i=0;i<KEYS.length;i++){ if(KEYS[i].hot===k){ press(i); return; } }
+});
+$('#restart').addEventListener('click',reset);
+drawSong();
+})();
+</script>
+</body>
+</html>
