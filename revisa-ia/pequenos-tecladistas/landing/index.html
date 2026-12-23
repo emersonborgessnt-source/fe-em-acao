@@ -436,7 +436,7 @@ footer .made{display:flex;align-items:center;gap:8px;font-weight:700;color:var(-
         <div class="pv" aria-hidden="true"><div class="sheet" style="transform:rotate(-1deg)"><b>Repertório da Família</b><div class="row"><i style="background:var(--sol)"></i><i style="background:var(--mi)"></i><i style="background:var(--mi)"></i><i style="background:var(--fa)"></i><i style="background:var(--re)"></i><i style="background:var(--re)"></i></div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="row"><i style="background:var(--do)"></i><i style="background:var(--re)"></i><i style="background:var(--mi)"></i><i style="background:var(--fa)"></i></div></div></div>
         <span class="tag only">Só no Kit Completo</span>
         <h3>3. Repertório da Família</h3>
-        <p>30 cantigas populares que pais e avós conhecem, para tocar e cantar junto.</p>
+        <p>30 melodias conhecidas, de domínio público, da mais fácil para a mais difícil, para tocar e cantar junto.</p>
       </article>
       <article class="mat rv">
         <div class="pv" aria-hidden="true"><div class="cards"><div>Toque<br>3 cores</div><div>Ache o<br>Sol</div><div>Desafio<br>do Teco</div></div><div class="cal"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -497,6 +497,7 @@ footer .made{display:flex;align-items:center;gap:8px;font-weight:700;color:var(-
           <li>Método das 7 cores</li>
           <li>Exercícios</li>
           <li>Certificados</li>
+          <li>Bônus: Teclado do Teco para ouvir as músicas</li>
           <li class="no">Adesivos imprimíveis</li>
           <li class="no">Repertório da Família</li>
           <li class="no">Desafios, jogos e Guia dos Pais</li>
@@ -510,13 +511,14 @@ footer .made{display:flex;align-items:center;gap:8px;font-weight:700;color:var(-
         <div class="price"><span class="cur">R$</span><span class="val">29,90</span></div>
         <p class="pnote">pagamento único · acesso vitalício</p>
         <ul class="incl">
-          <li><span><b data-cfg="songsCompleto">100</b> músicas, incluindo o Repertório da Família</span></li>
+          <li><span><b data-cfg="songsCompleto">50</b> músicas, incluindo o Repertório da Família</span></li>
           <li>154 adesivos imprimíveis</li>
           <li>26 cartões de jogos</li>
           <li>Desafio de 30 dias</li>
           <li>Guia dos Pais</li>
           <li>Medalhas e certificados</li>
           <li>Método das 7 cores e exercícios</li>
+          <li>Bônus: Teclado do Teco para ouvir as músicas</li>
         </ul>
         <a class="btn block" href="#" data-checkout="completo" data-cta="kit-completo">Quero o Completo <span class="arr">→</span></a>
       </article>
@@ -548,8 +550,8 @@ footer .made{display:flex;align-items:center;gap:8px;font-weight:700;color:var(-
     <div class="faq">
       <details class="qa"><summary>Para qual idade é indicado?</summary><p data-cfg-html="ageText"></p></details>
       <details class="qa"><summary>Preciso ter teclado ou piano?</summary><p>Sim. O material é digital e não inclui instrumento. Funciona com teclado ou piano de teclas de tamanho normal. Para o Repertório da Família, o ideal é um teclado com pelo menos 2 oitavas.</p></details>
-      <details class="qa"><summary>Os adesivos estragam o teclado?</summary><p>Recomendamos imprimir em papel adesivo removível e fazer um teste numa ponta da tecla antes. Se preferir não colar nada, dá para usar os cartões coloridos apoiados atrás das teclas.</p></details>
-      <details class="qa"><summary>O Kit Inicial vem com adesivos?</summary><p>Não. O Kit Inicial traz as 20 músicas, o método, os exercícios e os certificados. Os 154 adesivos imprimíveis estão no Kit Completo. No Inicial, você pode marcar as teclas com etiquetas coloridas que já tenha em casa.</p></details>
+      <details class="qa"><summary>Os adesivos estragam o teclado?</summary><p>Recomendamos imprimir em papel adesivo removível e fazer um teste numa ponta da tecla antes. Se preferir não colar nada, use a Régua do Teco: uma tira colorida que fica em pé atrás das teclas (vem nos dois kits).</p></details>
+      <details class="qa"><summary>O Kit Inicial vem com adesivos?</summary><p>Não. O Kit Inicial traz as 20 músicas, o método, os exercícios e os certificados. Os 154 adesivos imprimíveis estão no Kit Completo. No Inicial, você usa a Régua do Teco (uma tira colorida para recortar e deixar atrás das teclas) ou etiquetas coloridas que já tenha em casa.</p></details>
       <details class="qa"><summary>Eu não sei nada de música. Consigo ajudar?</summary><p>Consegue. O método foi feito para isso: se você reconhece a cor, você sabe qual é a tecla. No Kit Completo, o Guia dos Pais explica passo a passo como acompanhar.</p></details>
       <details class="qa"><summary>Como recebo o material?</summary><p>Logo após a confirmação do pagamento, você recebe por e-mail o acesso aos arquivos em PDF para baixar e imprimir.</p></details>
       <details class="qa"><summary>Posso usar com mais de um filho?</summary><p>Pode. O material é para uso da sua família, e você pode imprimir de novo sempre que precisar.</p></details>
@@ -604,7 +606,7 @@ var CONFIG = {
   requireConsent: true,
   prices: { inicial: 14.90, completo: 29.90 },
   songsInicial: 20,
-  songsCompleto: 100,                                 // CONFERIR: os 6 materiais somam 50 músicas
+  songsCompleto: 50,                                  // 10 + 10 + 30 (materiais 1, 2 e 3)
   ageText: "",                                        // PREENCHER: ex. "A partir de 4 anos, com um adulto por perto."
   legal: [
     { label: "Termos de uso", href: "" },             // PREENCHER

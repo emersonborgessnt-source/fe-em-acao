@@ -1,6 +1,6 @@
 # Pequenos Tecladistas · briefing do produto
 
-> Um produto Revisa. Rascunho v1, 23/12/2026.
+> Um produto Revisa. v2, 23/12/2026: material completo produzido (ver `entrega/`).
 > Mascote: **Teco, o passarinho tecladista**.
 
 ## 1. O que é
@@ -38,23 +38,21 @@ Regras do código:
 | | Kit Inicial | Kit Completo |
 |---|---|---|
 | Preço | R$ 14,90 | R$ 29,90 |
-| Músicas | 20 (materiais 1 e 2) | **100 (ver alerta abaixo)** |
+| Músicas | 20 (materiais 1 e 2) | 50 (materiais 1, 2 e 3) |
 | Método das 7 cores | sim | sim |
 | Exercícios | sim | sim |
 | Certificados | sim | sim |
 | 154 adesivos imprimíveis | não | sim |
 | 26 cartões de jogos | não | sim |
+| Régua do Teco (tira colorida sem cola) | sim | sim |
+| Bônus: Teclado do Teco (HTML para ouvir e tocar junto) | sim | sim |
 | Desafio de 30 dias | não | sim |
 | Guia dos Pais | não | sim |
 | Medalhas | não | sim |
 
 Condições: pagamento único, acesso vitalício e garantia de 7 dias (CDC art. 49).
 
-> **Alerta, resolver antes de publicar:** os 6 materiais listados somam **50 músicas** (10 + 10 + 30), mas a página anuncia **100 no Kit Completo**. Anunciar uma quantidade que não é entregue é propaganda enganosa. Há dois caminhos:
-> - (a) acrescentar mais 50 músicas, por exemplo um material 7 com "Mais cantigas" e músicas de datas comemorativas de domínio público;
-> - (b) mudar a página para 50.
->
-> O número fica em `CONFIG.songsCompleto` na página.
+> **Decisão tomada:** o Kit Completo anuncia **50 músicas**, que é o que os materiais entregam. A página já foi ajustada. Para voltar a 100, é preciso produzir mais 50 músicas (por exemplo, um material 7).
 
 **"Vitalício":** o acesso deve ficar na área de membros da plataforma, ou os PDFs são baixados e ficam com o cliente. Não prometa "vitalício" para um link que pode expirar.
 
@@ -157,7 +155,7 @@ A página já tem os campos e os eventos. O pixel fica desligado enquanto `CONFI
 
 ## 7. Pendências antes de publicar
 
-1. **100 ou 50 músicas** (seção 3).
+1. ~~100 ou 50 músicas~~: resolvido, 50.
 2. **Faixa de idade** (`CONFIG.ageText`). Sugestão: "a partir de 4 anos, com um adulto por perto".
 3. **Plataforma de checkout** e os 2 links.
 4. **ID do Pixel da Meta.**
@@ -165,3 +163,36 @@ A página já tem os campos e os eventos. O pixel fica desligado enquanto `CONFI
 6. **Nome:** "Pequenos Tecladistas" é muito parecido com "Pequenos Pianistas", um concorrente do mesmo nicho com o mesmo tipo de produto. Isso pode gerar confusão para o público e risco de marca. Vale uma busca no INPI (classes 9, 16 e 41) antes de investir em anúncios.
 7. **Concorrente:** não consegui abrir a página de referência, porque o domínio está bloqueado na rede desta sessão. A nossa página foi feita do zero, sem copiar textos nem layout.
 8. **Material de verdade:** os cards da página são ilustrações. Quando os PDFs existirem, troque por fotos ou prints reais das páginas.
+
+## 8. O que foi produzido (entrega)
+
+Pasta `entrega/`, gerada pelo código em `fonte/` (`node fonte/build.js` refaz tudo):
+
+| Arquivo | Inicial | Completo | Páginas |
+|---|---|---|---|
+| 00-comece-aqui.pdf (método das 7 cores, mapa do teclado, como ler, regras de ouro, quadro de músicas, Régua do Teco) | sim | sim | 8 |
+| 01-primeiras-notas.pdf (5 atividades + 10 músicas) | sim | sim | 16 |
+| 02-sete-cores.pdf (3 atividades + 10 músicas) | sim | sim | 15 |
+| 03-repertorio-da-familia.pdf (30 músicas; as longas ocupam 2 páginas) | não | sim | 40 |
+| 04-desafios-e-jogos.pdf (26 cartões + calendário de 30 dias) | não | sim | 6 |
+| 05-guia-dos-pais.pdf | não | sim | 7 |
+| 06-adesivos.pdf (154 adesivos em 2 folhas) | não | sim | 4 |
+| 06-medalhas.pdf (9 medalhas) | não | sim | 1 |
+| certificados (2 no Inicial, 5 no Completo; nome escrito à mão) | sim | sim | 2 / 5 |
+| teclado-do-teco.html (ouvir e tocar junto, funciona no celular) | 20 músicas | 50 músicas | — |
+
+Zips prontos para a plataforma: `pequenos-tecladistas-kit-inicial.zip` e `pequenos-tecladistas-kit-completo.zip`.
+
+### Repertório e direitos
+- Primeiras Notas e Sete Cores: melodias e letras originais (exceto "Pãezinhos Quentes", melodia tradicional inglesa com letra nova).
+- Repertório da Família: 30 melodias de domínio público (tradicionais ou de compositores mortos há mais de 70 anos). Letras só quando são novas, escritas para o Teco; nas demais, a família canta a letra que conhece. "Parabéns a Você" entra só como melodia.
+- **Cantigas de roda brasileiras (Ciranda, Atirei o Pau no Gato, Escravos de Jó etc.) não entraram:** os sites com as transcrições estavam bloqueados na rede desta sessão, e transcrever de memória traria erros de nota. Se quiser incluí-las, basta mandar as notas (ou liberar um site de partituras) e trocar no arquivo `fonte/songs.js`.
+- **Conferência de ouvido:** antes de vender, toque cada música no Teclado do Teco (botão Ouvir) para confirmar que soa como a família conhece.
+
+### Decisões de pedagogia (pesquisa)
+- Começar só com 3 notas (Dó, Mi, Sol) e abrir uma cor nova de cada vez.
+- Achar o Dó pelo grupinho de 2 teclas pretas (prática comum no ensino infantil).
+- Sessões curtas (10 minutos) e fracionar em linhas: cada linha da folha é uma frase.
+- Cor + nome da nota em toda bolinha (daltonismo); oitava de cima em anel.
+- Ritmo não escrito: só a ordem e as notas longas; o ritmo vem de ouvido (Teclado do Teco).
+- Elogio ao esforço no Guia dos Pais; o material não promete resultado e indica professor como próximo passo.

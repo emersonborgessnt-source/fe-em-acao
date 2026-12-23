@@ -1,0 +1,103 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teclado do Teco · Pequenos Tecladistas</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#FFF8EC;color:#1D1A3A;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05}
+button{font:inherit;cursor:pointer;border:0}
+.top{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#fff;box-shadow:0 2px 12px rgba(29,26,58,.08);position:sticky;top:0;z-index:5}
+.top svg{width:46px;height:46px}.top h1{font-size:24px}.top small{display:block;font-size:12px;font-weight:700;color:#7A7696}
+.top .back{margin-left:auto;background:#FDEFD8;border-radius:12px;padding:10px 14px;font-weight:800;display:none}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+.mat h2{font-size:24px;margin:22px 0 10px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.list button{background:#fff;border-radius:16px;padding:14px;text-align:left;box-shadow:0 6px 16px -12px rgba(29,26,58,.4);display:flex;gap:10px;align-items:center;min-height:56px}
+.list b{flex:none;width:32px;height:32px;border-radius:50%;background:#1D1A3A;color:#fff;display:grid;place-items:center;font-size:14px}
+.list span{font-weight:800;font-size:15px;line-height:1.2}
+.hello{display:flex;gap:14px;align-items:center;background:#fff;border-radius:20px;padding:16px;box-shadow:0 8px 20px -14px rgba(29,26,58,.4)}
+.hello svg{width:70px;height:70px;flex:none}.hello p{font-weight:700;line-height:1.45}
+#song{display:none}
+#song h2{font-size:30px}#song .sub{color:#7A7696;font-weight:700;margin:2px 0 12px}
+.ctr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.ctr button{min-height:48px;padding:10px 18px;border-radius:14px;font-weight:800;font-size:15px;background:#fff;box-shadow:0 5px 0 -1px #E4DCCB}
+.ctr button.on{background:#1D1A3A;color:#fff;box-shadow:0 5px 0 -1px #000}
+.ctr .go{background:linear-gradient(135deg,#FFC37E,#FFAD55 45%,#FF9A3D);box-shadow:0 5px 0 -1px #D97A1E}
+.ctr label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#4A4668}
+.bubble{background:#fff;border-radius:16px;padding:12px 16px;font-weight:800;margin-bottom:12px;min-height:48px;display:flex;align-items:center;gap:10px}
+.bubble svg{width:36px;height:36px;flex:none}
+.sheet{background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px;margin-bottom:16px;box-shadow:0 8px 20px -14px rgba(29,26,58,.4)}
+.row{display:flex;flex-wrap:wrap;gap:10px 8px}
+.cell{position:relative;z-index:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.cell.long{margin-right:24px}
+.n{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:800;font-size:12px;opacity:.42;transition:transform .15s,opacity .15s}
+.n.dark{color:#1D1A3A}.n.ring{background:#fff;border:7px solid var(--c);color:#1D1A3A}
+.cell.long .n::after{content:"";position:absolute;left:80%;top:50%;width:32px;height:10px;margin-top:-5px;background:var(--c);border-radius:9px;z-index:-1}
+.n.done{opacity:1}.n.cur{opacity:1;transform:scale(1.2);box-shadow:0 0 0 3px #fff,0 0 0 6px #1D1A3A}
+.cell small{font-weight:800;font-size:12px}
+.kb{position:relative;display:flex;gap:4px;height:200px;padding:10px 10px 0;background:#1D1A3A;border-radius:18px;user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow-x:auto}
+.key{position:relative;flex:1 0 44px;border-radius:0 0 10px 10px;background:#fff;box-shadow:inset 0 -8px 0 #E2DDD3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:16px;gap:6px}
+.key.down{background:#EDE8DE;box-shadow:inset 0 -3px 0 #E2DDD3}
+.key.hint{box-shadow:inset 0 -8px 0 #E2DDD3,0 0 0 4px #FFC81A}
+.key i{width:30px;height:30px;border-radius:50%;background:var(--c)}.key i.ring{background:#fff;border:6px solid var(--c)}
+.key b{font-size:12px;color:#4A4668}
+.blk{position:absolute;top:10px;height:56%;width:26px;background:#2B2748;border-radius:0 0 6px 6px;pointer-events:none}
+@media (max-width:560px){.n{width:34px;height:34px;font-size:10.5px}.n.ring{border-width:6px}.kb{height:170px}.key{flex-basis:36px}.key i{width:24px;height:24px}#song h2{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="teco" viewBox="0 0 120 120"><path d="M52 22c-2-10 6-16 12-12-1-6 8-9 11-2 4-5 12 0 8 7" fill="none" stroke="#FF8A1F" stroke-width="6" stroke-linecap="round"/><ellipse cx="60" cy="66" rx="40" ry="40" fill="#FFC81A"/><ellipse cx="60" cy="78" rx="26" ry="22" fill="#FFF1C2"/><path d="M22 66c-10 2-14 16-6 24 6-2 12-8 14-16z" fill="#FF8A1F"/><path d="M98 66c10 2 14 16 6 24-6-2-12-8-14-16z" fill="#FF8A1F"/><circle cx="46" cy="56" r="10" fill="#fff"/><circle cx="74" cy="56" r="10" fill="#fff"/><circle cx="48" cy="57" r="5.5" fill="#1D1A3A"/><circle cx="72" cy="57" r="5.5" fill="#1D1A3A"/><path d="M52 68l8 9 8-9z" fill="#F2414B"/><path d="M46 104l-4 8M52 105l0 8M74 104l4 8M68 105l0 8" stroke="#FF8A1F" stroke-width="4" stroke-linecap="round"/></symbol></defs></svg>
+<header class="top"><svg><use href="#teco"/></svg><div><h1>Teclado do Teco</h1><small>Pequenos Tecladistas</small></div><button class="back" id="back">← Músicas</button></header>
+<main class="wrap">
+<section id="home"><div class="hello"><svg><use href="#teco"/></svg><p>Escolha uma música. Aperte <b>Ouvir</b> para escutar como ela é, ou <b>Tocar junto</b> para tocar aqui na tela, uma bolinha de cada vez.</p></div><div id="mats"></div></section>
+<section id="song"><h2 id="st"></h2><p class="sub" id="ss"></p>
+<div class="ctr"><button class="go" id="listen">▶ Ouvir</button><button id="along">🎹 Tocar junto</button><button id="again">↺ Recomeçar</button>
+<label>Velocidade <input type="range" id="speed" min="0.5" max="1.3" step="0.1" value="0.8" aria-label="Velocidade"></label></div>
+<div class="bubble"><svg><use href="#teco"/></svg><span id="say">Aperte Ouvir ou Tocar junto.</span></div>
+<div class="sheet" id="sheet"></div>
+<div class="kb" id="kb" aria-label="Teclado"></div></section>
+</main>
+<script>
+{
+const DATA=[{"m":"pn","name":"1 · Primeiras Notas","songs":[{"t":"Piu, Piu","sub":"Dó e Mi","p":[{"n":"c e c e","s":["Pi-","u,","pi-","u,"]},{"n":"c e c-","s":["bom","di-","a!"]},{"n":"e e c c","s":["Can-","ta,","Te-","co,"]},{"n":"e c c-","s":["vem","tam-","bém!"]}]},{"t":"Sobe e Desce","sub":"Dó, Mi e Sol","p":[{"n":"c e g-","s":["Su-","bo","eu,"]},{"n":"g e c-","s":["des-","ço","eu."]},{"n":"c e g g","s":["So-","be,","so-","be,"]},{"n":"g e c-","s":["des-","ce","já!"]}]},{"t":"Solzinho","sub":"Mi e Sol","p":[{"n":"g g e-","s":["Sol,","sol,","sol,"]},{"n":"g g e-","s":["sol-","zi-","nho,"]},{"n":"g e g e","s":["bri-","lha,","bri-","lha"]},{"n":"g g e-","s":["lá","no","céu!"]}]},{"t":"Um, Dois, Três","sub":"Dó, Mi e Sol","p":[{"n":"c e g-","s":["Um,","dois,","três,"]},{"n":"g e c-","s":["três,","dois,","um,"]},{"n":"c c e e g-","s":["va-","mos","to-","car","já!"]},{"n":"g e c c c-","s":["Te-","co","es-","tá","lá!"]}]},{"t":"Chuvinha","sub":"Dó, Mi e Sol","p":[{"n":"g e g e","s":["Pin-","go,","pin-","go,"]},{"n":"g g e-","s":["cai","no","chão,"]},{"n":"e c e c","s":["plic,","ploc,","plic,","ploc,"]},{"n":"e e c-","s":["lá","vou","eu!"]}]},{"t":"Pula, Sapo","sub":"Dó, Mi e Sol","p":[{"n":"c c e e","s":["Pu-","la,","sa-","po,"]},{"n":"g g e-","s":["pu-","la","já,"]},{"n":"e e c c","s":["pu-","la","al-","to,"]},{"n":"e g c-","s":["ê,","ê,","ê!"]}]},{"t":"Dorme, Teco","sub":"bem devagarinho","p":[{"n":"g- e- g- e-","s":["Dor-","me,","Te-","co,"]},{"n":"e g c-","s":["vai","so-","nhar,"]},{"n":"g- e- g- e-","s":["lu-","a","bran-","ca"]},{"n":"e e c-","s":["lá","no","ar."]}]},{"t":"Marchinha das Cores","sub":"Dó, Mi e Sol","p":[{"n":"c c c-","s":["Ver-","me-","lho,"]},{"n":"e e e e-","s":["a-","ma-","re-","lo,"]},{"n":"g g-","s":["a-","zul!"]},{"n":"c e g e c-","s":["to-","cam","jun-","ti-","nhos!"]}]},{"t":"O Eco","sub":"para tocar em dupla","p":[{"n":"c e g-","s":["O-","lá,","lá!"]},{"n":"c e g-","s":["O-","lá,","lá!"]},{"n":"g e c-","s":["Tchau,","tchau,","tchau!"]},{"n":"g e c-","s":["Tchau,","tchau,","tchau!"]}]},{"t":"Eu Consegui!","sub":"a grande final","p":[{"n":"c e g g","s":["Eu","con-","se-","gui,"]},{"n":"g e c-","s":["to-","quei","sim!"]},{"n":"c e g g e c","s":["Dó,","Mi,","Sol,","Sol,","Mi,","Dó,"]},{"n":"e g c-","s":["que","le-","gal!"]},{"n":"c c e e g-","s":["pal-","mas","pro","Te-","co,"]},{"n":"g e c c c-","s":["pal-","mas","pra","vo-","cê!"]}]}]},{"m":"sc","name":"2 · Sete Cores","songs":[{"t":"Pãezinhos Quentes","sub":"Melodia tradicional inglesa · letra do Teco","p":[{"n":"e d c-","s":["Pão-","zi-","nho,"]},{"n":"e d c-","s":["quen-","ti-","nho,"]},{"n":"c c c c d d d d","s":["um","pe-","da-","ço,","dois","pe-","da-","ços,"]},{"n":"e d c-","s":["pão-","zi-","nho!"]}]},{"t":"Degrauzinhos","sub":"Dó, Ré e Mi","p":[{"n":"c d e-","s":["Dó,","Ré,","Mi,"]},{"n":"e d c-","s":["Mi,","Ré,","Dó,"]},{"n":"c d e d c d e-","s":["Dó,","Ré,","Mi,","Ré,","Dó,","Ré,","Mi,"]},{"n":"e d c-","s":["Mi,","Ré,","Dó!"]}]},{"t":"Ré no Meio","sub":"Dó, Ré e Mi","p":[{"n":"c d e d c-","s":["Dó,","Ré,","Mi,","Ré,","Dó,"]},{"n":"e d c d e-","s":["meu","a-","mi-","go","Ré,"]},{"n":"c d e d c-","s":["Dó,","Ré,","Mi,","Ré,","Dó!"]},{"n":"d d d-","s":["Ré,","Ré,","Ré!"]}]},{"t":"O Sapinho Verde","sub":"chegou o Fá (verde)","p":[{"n":"c e f f e c","s":["O","sa-","pi-","nho","ver-","de"]},{"n":"d e f f e d","s":["pu-","la","na","la-","go-","a,"]},{"n":"c d e f f f","s":["co-","a-","xa,","co-","a-","xa,"]},{"n":"f e d c-","s":["e","mer-","gu-","lha!"]}]},{"t":"Sobe e Desce do Fá","sub":"Dó, Ré, Mi, Fá e Sol","p":[{"n":"c d e f-","s":["Dó,","Ré,","Mi,","Fá,"]},{"n":"f e d c-","s":["Fá,","Mi,","Ré,","Dó,"]},{"n":"e f g-","s":["su-","bi","mais,"]},{"n":"g f e d c-","s":["des-","ço","de-","va-","gar."]}]},{"t":"Lá no Alto","sub":"chegou o Lá (azul)","p":[{"n":"g a g e-","s":["Lá","no","al-","to,"]},{"n":"g a g e-","s":["pas-","sa-","ri-","nho,"]},{"n":"c e g a-","s":["vo-","a,","vo-","a"]},{"n":"a g e c-","s":["pro","seu","ni-","nho."]}]},{"t":"Sol e Lá","sub":"seis cores","p":[{"n":"g a g a g-","s":["Sol,","Lá,","Sol,","Lá,","Sol,"]},{"n":"f e d c-","s":["Fá,","Mi,","Ré,","Dó,"]},{"n":"c e g a-","s":["Dó,","Mi,","Sol,","Lá,"]},{"n":"a g e c-","s":["Lá,","Sol,","Mi,","Dó!"]}]},{"t":"A Escada das Cores","sub":"chegou o Si (roxo) e o Dó de cima","p":[{"n":"c d e f g a b C-","s":["Dó,","Ré,","Mi,","Fá,","Sol,","Lá,","Si,","Dó!"]},{"n":"C b a g f e d c-","s":["Dó,","Si,","Lá,","Sol,","Fá,","Mi,","Ré,","Dó!"]}]},{"t":"Teco no Arco-Íris","sub":"sete cores","p":[{"n":"g a b C-","s":["Ar-","co-","í-","ris"]},{"n":"C b a g-","s":["lin-","do","no","céu,"]},{"n":"e f g a b-","s":["Te-","co","vo-","a","lá"]},{"n":"b a g f e-","s":["pe-","lo","céu","a-","zul,"]},{"n":"c e g C-","s":["pi-","u,","pi-","u!"]}]},{"t":"Canção das Sete Cores","sub":"a grande final","p":[{"n":"c c c-","s":["Ver-","me-","lho,"]},{"n":"d d d-","s":["la-","ran-","ja,"]},{"n":"e e e e-","s":["a-","ma-","re-","lo,"]},{"n":"f f f f-","s":["Fá","é","ver-","de,"]},{"n":"g g g g g-","s":["a-","zul","cla-","ri-","nho,"]},{"n":"a a a a a-","s":["a-","zul","es-","cu-","ro,"]},{"n":"b b b b-","s":["Si","é","ro-","xo,"]},{"n":"C b a g f e d c-","s":["Dó,","Si,","Lá,","Sol,","Fá,","Mi,","Ré,","Dó!"]}]}]}];
+const N={"c":{"n":"Dó","c":"#F2414B","f":261.63,"up":false,"dark":false},"d":{"n":"Ré","c":"#FF8A1F","f":293.66,"up":false,"dark":false},"e":{"n":"Mi","c":"#FFC81A","f":329.63,"up":false,"dark":true},"f":{"n":"Fá","c":"#34C26B","f":349.23,"up":false,"dark":false},"g":{"n":"Sol","c":"#27B5F0","f":392,"up":false,"dark":true},"a":{"n":"Lá","c":"#3B5BDB","f":440,"up":false,"dark":false},"b":{"n":"Si","c":"#9B5DE5","f":493.88,"up":false,"dark":false},"C":{"n":"Dó","c":"#F2414B","f":523.25,"up":true,"dark":false},"D":{"n":"Ré","c":"#FF8A1F","f":587.33,"up":true,"dark":false},"E":{"n":"Mi","c":"#FFC81A","f":659.25,"up":true,"dark":true},"F":{"n":"Fá","c":"#34C26B","f":698.46,"up":true,"dark":false},"G":{"n":"Sol","c":"#27B5F0","f":783.99,"up":true,"dark":true}};
+const ORDER=['c','d','e','f','g','a','b','C','D','E','F','G'];
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('mats').innerHTML=DATA.map((m,mi)=>'<div class="mat"><h2>'+esc(m.name)+'</h2><div class="list">'+m.songs.map((s,si)=>'<button data-m="'+mi+'" data-s="'+si+'"><b>'+(si+1)+'</b><span>'+esc(s.t)+'</span></button>').join('')+'</div></div>').join('');
+let ctx=null,seq=[],pos=0,mode='',timer=null,keys=[];
+function audio(){if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(A)ctx=new A();}if(ctx&&ctx.state==='suspended')ctx.resume();return ctx;}
+function tone(f,dur){const a=audio();if(!a)return;const t=a.currentTime,g=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(900,t+.6);
+g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+[[1,'triangle',1],[2,'sine',.35],[3,'sine',.12]].forEach(h=>{const o=a.createOscillator(),og=a.createGain();o.type=h[1];o.frequency.value=f*h[0];og.gain.value=h[2];o.connect(og);og.connect(lp);o.start(t);o.stop(t+dur+.05);});lp.connect(g);g.connect(a.destination);}
+function say(t){$('say').textContent=t;}
+function stop(){clearTimeout(timer);timer=null;mode='';$('listen').classList.remove('on');$('along').classList.remove('on');hint();}
+function open(mi,si){
+  stop();const s=DATA[mi].songs[si];$('st').textContent=s.t;$('ss').textContent=s.sub;
+  seq=[];$('sheet').innerHTML=s.p.map(ph=>{const toks=ph.n.split(' ');return '<div class="row">'+toks.map((tk,i)=>{const x=tk[0],L=tk.length>1,k=N[x];seq.push({x,L});
+    return '<div class="cell'+(L?' long':'')+'"><span class="n'+(k.up?' ring':'')+(k.dark&&!k.up?' dark':'')+'" style="--c:'+k.c+'">'+k.n+'</span>'+(ph.s?'<small>'+esc(ph.s[i])+'</small>':'')+'</div>';}).join('')+'</div>';}).join('');
+  const used=seq.map(q=>ORDER.indexOf(q.x));let lo=Math.min(...used),hi=Math.max(...used);lo=Math.min(lo,0);hi=Math.max(hi,4);
+  keys=ORDER.slice(lo,hi+1);const kb=$('kb');
+  kb.innerHTML=keys.map((x,i)=>'<button class="key" data-x="'+x+'" aria-label="'+N[x].n+(N[x].up?' de cima':'')+'"><i class="'+(N[x].up?'ring':'')+'" style="--c:'+N[x].c+'"></i><b>'+N[x].n+'</b></button>').join('');
+  requestAnimationFrame(()=>{const ks=kb.querySelectorAll('.key');keys.forEach((x,i)=>{if(i<keys.length-1&&'cdfga'.includes(x.toLowerCase())){const a=ks[i],b=ks[i+1],d=document.createElement('i');d.className='blk';d.style.left=(a.offsetLeft+a.offsetWidth+2-13)+'px';kb.appendChild(d);}});});
+  pos=0;draw();say('Aperte Ouvir para escutar, ou Tocar junto para tocar.');
+  $('home').style.display='none';$('song').style.display='block';$('back').style.display='block';scrollTo(0,0);
+}
+function cells(){return [...$('sheet').querySelectorAll('.n')];}
+function draw(){cells().forEach((c,i)=>{c.classList.toggle('done',i<pos);c.classList.toggle('cur',i===pos&&mode!=='');});}
+function hint(){$('kb').querySelectorAll('.key').forEach(k=>{const on=mode==='along'&&seq[pos]&&k.dataset.x===seq[pos].x;k.classList.toggle('hint',on);if(on){const kb=$('kb'),l=k.offsetLeft,r=l+k.offsetWidth;if(l<kb.scrollLeft||r>kb.scrollLeft+kb.clientWidth)kb.scrollTo({left:l-kb.clientWidth/2+k.offsetWidth/2,behavior:'smooth'});}});}
+function press(x){const k=[...$('kb').querySelectorAll('.key')].find(b=>b.dataset.x===x);if(k){k.classList.add('down');setTimeout(()=>k.classList.remove('down'),150);}tone(N[x].f,1.1);}
+function listen(){stop();mode='listen';$('listen').classList.add('on');pos=0;say('Escute e acompanhe as bolinhas…');
+  const beat=()=>.5/ +$('speed').value;
+  const step=()=>{if(mode!=='listen')return;if(pos>=seq.length){mode='';$('listen').classList.remove('on');draw();say('Gostou? Agora aperte Tocar junto!');return;}
+    const q=seq[pos];press(q.x);draw();const d=beat()*(q.L?2:1);pos++;timer=setTimeout(step,d*1000);};
+  step();}
+function along(){stop();mode='along';$('along').classList.add('on');pos=0;draw();hint();say('Toque a tecla que está brilhando!');}
+$('kb').addEventListener('pointerdown',e=>{const k=e.target.closest('.key');if(!k)return;e.preventDefault();const x=k.dataset.x;press(x);
+  if(mode!=='along')return;if(x===seq[pos].x){pos++;if(pos>=seq.length){mode='';$('along').classList.remove('on');draw();hint();say('Você tocou a música inteira! 🎉 Pinte as estrelas na folha.');return;}say(['Isso!','Boa!','Muito bem!','Continua!'][pos%4]);}
+  else say('Quase! Procure a cor '+N[seq[pos].x].n+'.');draw();hint();});
+$('mats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.m,+b.dataset.s);});
+$('back').addEventListener('click',()=>{stop();$('song').style.display='none';$('home').style.display='block';$('back').style.display='none';});
+$('listen').addEventListener('click',listen);$('along').addEventListener('click',along);
+$('again').addEventListener('click',()=>{const m=mode;stop();pos=0;draw();if(m==='along')along();else say('Pronto, do começo!');});
+}
+</script></body></html>
