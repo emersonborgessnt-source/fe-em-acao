@@ -219,16 +219,18 @@ function seteCores() {
 /* ---------- 3. Repertório da Família ---------- */
 function repertorio() {
   const L = 'Repertório da Família';
-  const lv = n => SONGS.rf.filter(s => s.st === n);
+  const lv = n => SONGS.rf.filter(s => s.st === n), FAMOUS = 8;
   const pages = [
-    cover('Repertório da Família', '30 melodias conhecidas para tocar e cantar com quem você ama.', 'MATERIAL 3'),
+    cover('Repertório da Família', '30 músicas para tocar e cantar com quem você ama, começando pelas mais conhecidas.', 'MATERIAL 3'),
     `<section class="page"><div style="display:flex;gap:6mm;align-items:center">${teco('40mm', 'flex:none')}<h2>Músicas para a família toda</h2></div>
     <p class="k" style="margin-top:5mm">Aqui estão melodias que pais, avós e tios conhecem. Toque e peça para alguém cantar junto!</p>
-    <div style="margin:5mm 0">${kbd(['c','d','e','f','g','a','b','C','D','E','F','G'], { st: { c: 1, d: 1, e: 1, f: 1, g: 1, a: 1, b: 1, C: 'ring', D: 'ring', E: 'ring', F: 'ring', G: 'ring' }, labels: true })}</div>
+    <div style="margin:3mm auto;display:flex;justify-content:center">${kbd(['c','d','e','f','g','a','b','C','D','E','F','G'], { st: { c: 1, d: 1, e: 1, f: 1, g: 1, a: 1, b: 1, C: 'ring', D: 'ring', E: 'ring', F: 'ring', G: 'ring' }, labels: true, width: '130mm' })}</div>
     <div class="box"><p><b>Bolinhas de anel:</b> várias músicas daqui sobem até a oitava de cima. Bolinha de anel é a mesma cor, só que na tecla da direita. Cole os adesivos de anel do Dó de cima até o Sol de cima.</p></div>
-    <h3 style="margin-top:6mm">As músicas, da mais fácil para a mais difícil</h3>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:3mm">${[1, 2, 3].map(n => `<div><p style="font-weight:800;color:#C99A00">${'★'.repeat(n)}${'☆'.repeat(3 - n)}</p>${lv(n).map(s => `<p style="font-size:10pt;line-height:1.45">${s.num}. ${esc(s.t)}</p>`).join('')}</div>`).join('')}</div>
-    <p style="font-size:9pt;color:#7A7696;margin-top:auto">Todas as melodias deste material são de domínio público (tradicionais ou de compositores que morreram há mais de 70 anos). Quando há letra, é uma letra nova escrita para o Teco. Nas outras, cante a letra que a sua família conhece.</p>
+    <h3 style="margin-top:5mm">Comece pelas que todo mundo conhece</h3>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0 6mm;margin-top:2mm">${SONGS.rf.slice(0, FAMOUS).map(s => `<p style="font-size:10.5pt;line-height:1.45;font-weight:700">${s.num}. ${esc(s.t)} <span style="color:#C99A00">${'★'.repeat(s.st)}</span></p>`).join('')}</div>
+    <h3 style="margin-top:4mm">Depois, as outras, da mais fácil para a mais difícil</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:2mm">${[1, 2, 3].map(n => `<div><p style="font-weight:800;color:#C99A00">${'★'.repeat(n)}${'☆'.repeat(3 - n)}</p>${lv(n).filter(s => s.num > FAMOUS).map(s => `<p style="font-size:9.5pt;line-height:1.4">${s.num}. ${esc(s.t)}</p>`).join('')}</div>`).join('')}</div>
+    <p style="font-size:9pt;color:#7A7696;margin-top:auto">Todas as melodias deste material são de domínio público (tradicionais ou de compositores que morreram há mais de 70 anos). As cantigas brasileiras trazem a letra tradicional. Nas outras, cante a letra que a sua família conhece.</p>
     ${FOOT(L)}</section>`,
     ...SONGS.rf.map(s => songPage(s, L)),
   ];
@@ -249,8 +251,8 @@ const CARDS = (() => {
 })();
 const DAYS = ['Cole os adesivos (ou monte a Régua) com um adulto.', 'Ache todos os Dós do teclado.', 'Toque “Piu, Piu”.', 'Toque Dó, Mi, Sol bem devagar, 5 vezes.', 'Toque “Sobe e Desce”.', 'Jogue um cartão Ache a Cor.', 'Toque sua música favorita para alguém.',
   'Toque “Solzinho”.', 'Toque “Um, Dois, Três”.', 'Jogue um cartão Toque o Padrão.', 'Toque “Chuvinha” bem baixinho.', 'Toque “Pula, Sapo” bem forte.', 'Toque “Dorme, Teco” devagar.', 'Toque “Eu Consegui!” para a família.',
-  'Conheça o Ré: “Pãezinhos Quentes”.', 'Toque “Degrauzinhos”.', 'Jogue um cartão Desafio do Teco.', 'Conheça o Fá: “O Sapinho Verde”.', 'Toque “Sobe e Desce do Fá”.', 'Jogue Adivinhe e Brinque com um adulto.', 'Conheça o Lá: “Lá no Alto”.',
-  'Toque “Sol e Lá”.', 'Conheça o Si: “A Escada das Cores”.', 'Toque “Teco no Arco-Íris”.', 'Toque “Canção das Sete Cores”.', 'Escolha uma música do Repertório da Família.', 'Toque a música de ontem mais uma vez.', 'Invente uma música e dê um nome.', 'Ensaie a música do show.', 'Show do Teco: toque para a família!'];
+  'Conheça o Ré: “Pãezinhos Quentes”.', 'Toque “Pãezinhos Quentes” cantando.', 'Jogue um cartão Desafio do Teco.', 'Conheça o Fá: “O Sapinho Verde”.', 'Toque “Hino à Alegria”.', 'Jogue Adivinhe e Brinque com um adulto.', 'Conheça o Lá: “Lá no Alto”.',
+  'Toque “Brilha, Brilha” ou “Cai, Cai, Balão”.', 'Conheça o Si: “A Escada das Cores”.', 'Toque “Atirei o Pau no Gato”.', 'Toque “Canção das Sete Cores”.', 'Escolha uma música do Repertório da Família.', 'Toque a música de ontem mais uma vez.', 'Invente uma música e dê um nome.', 'Ensaie a música do show.', 'Show do Teco: toque para a família!'];
 function desafios() {
   const L = 'Desafios e Jogos';
   const css = `

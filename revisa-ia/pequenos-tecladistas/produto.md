@@ -184,9 +184,13 @@ Pasta `entrega/`, gerada pelo código em `fonte/` (`node fonte/build.js` refaz t
 Zips prontos para a plataforma: `pequenos-tecladistas-kit-inicial.zip` e `pequenos-tecladistas-kit-completo.zip`.
 
 ### Repertório e direitos
-- Primeiras Notas e Sete Cores: melodias e letras originais (exceto "Pãezinhos Quentes", melodia tradicional inglesa com letra nova).
-- Repertório da Família: 30 melodias de domínio público (tradicionais ou de compositores mortos há mais de 70 anos). Letras só quando são novas, escritas para o Teco; nas demais, a família canta a letra que conhece. "Parabéns a Você" entra só como melodia.
-- **Cantigas de roda brasileiras (Ciranda, Atirei o Pau no Gato, Escravos de Jó etc.) não entraram:** os sites com as transcrições estavam bloqueados na rede desta sessão, e transcrever de memória traria erros de nota. Se quiser incluí-las, basta mandar as notas (ou liberar um site de partituras) e trocar no arquivo `fonte/songs.js`.
+- **Músicas conhecidas (13 no Kit Completo, 5 no Inicial):**
+  - Sete Cores: Hino à Alegria, Brilha Brilha Estrelinha, Cai Cai Balão, Marcha Soldado, Atirei o Pau no Gato.
+  - Repertório (as 8 primeiras): Ciranda Cirandinha, Escravos de Jó, Parabéns a Você, Bate o Sino (Jingle Bells), Irmão Jacó, Seu Lobato, A Dona Aranha, Noite Feliz.
+- As cantigas brasileiras vêm com a letra tradicional (domínio público). As notas foram conferidas em transcrições públicas independentes; as de Escravos de Jó tiveram só uma fonte.
+- Primeiras Notas e o restante de Sete Cores: melodias e letras originais do Teco.
+- Repertório (músicas 9 a 30): melodias de domínio público de outros países; letra só quando é nova.
+- "Parabéns a Você" entra só como melodia (a letra brasileira de 1942 ainda tem direitos).
 - **Conferência de ouvido:** antes de vender, toque cada música no Teclado do Teco (botão Ouvir) para confirmar que soa como a família conhece.
 
 ### Decisões de pedagogia (pesquisa)

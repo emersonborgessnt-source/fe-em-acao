@@ -25,7 +25,7 @@ function parseSong(s, mat, idx) {
     let syl = null;
     if (lPart) {
       syl = [];
-      lPart.split(/\s+/).forEach(w => { const parts = w.split('-'); parts.forEach((p, i) => syl.push({ s: p, h: i < parts.length - 1 })); });
+      lPart.split(/\s+/).forEach(w => { const parts = w.split('-'); parts.forEach((p, i) => syl.push({ s: p.replace(/_/g, ' '), h: i < parts.length - 1 })); });
       if (syl.length !== notes.length) throw new Error(`[${s.t}] ${notes.length} notas e ${syl.length} sílabas em "${line}"`);
     }
     return { notes, syl };
