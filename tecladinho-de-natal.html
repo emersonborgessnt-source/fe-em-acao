@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Tecladinho de Natal</title>
+<meta name="claude:search" content="Tecladinho de Natal: a toy Christmas piano that teaches Jingle Bells. The player follows the glowing key, and each right note lights a bulb on a string of Christmas lights, by touch, mouse or computer keyboard. Has a demo, free play, chorus or full song, and three sounds. Red winter scene with a pine-green toy keyboard. Musical game, virtual piano, play-along.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#b4162c;--deep:#7d0c1f;--pine:#0f4232;--pine2:#0a2e23;--snow:#fff8ee;--gold:#ffc93c;--ink:#3a0610}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(#8f1024,var(--red) 60%,#cf3040);color:var(--snow);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 16px 36px;overflow:hidden;isolation:isolate}
+#scene{position:absolute;inset:auto 0 0;width:100%;height:46%;z-index:-1}
+h1{font:400 clamp(34px,7vw,52px)/1.05 "Lilita One",system-ui,sans-serif;margin:0;text-align:center}
+#msg{margin:4px 0 0;text-align:center;min-height:1.45em}
+#lights{position:relative;width:min(100%,720px);height:118px}
+#lights svg{position:absolute;inset:0;width:100%;height:60px;overflow:visible}
+#bulbs{position:absolute;inset:0;display:flex}
+.bulb{flex:1;display:flex;justify-content:center}
+.bulb i{font:800 13px/1 Nunito,sans-serif;width:min(42px,94%);height:52px;border-radius:46% 46% 50% 50%/36% 36% 64% 64%;display:grid;place-items:center;background:var(--deep);color:#ffd9d2;position:relative;transition:background .15s}
+.bulb i::before{content:"";position:absolute;top:-9px;width:14px;height:12px;border-radius:3px;background:var(--pine2)}
+.bulb.now i{outline:3px solid var(--gold);outline-offset:2px;color:#fff}
+.bulb.on i{background:var(--c);color:var(--ink);box-shadow:0 0 22px var(--c)}
+.bulb.no i{animation:no .25s}
+.party .bulb i{animation:tw .7s infinite alternate}.party .bulb:nth-child(2n) i{animation-delay:.35s}
+@keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes tw{to{opacity:.45}}
+#lyric{font:400 clamp(20px,4.6vw,30px)/1.2 "Lilita One",system-ui,sans-serif;margin:0;text-align:center;min-height:1.2em;color:#ffd9d2}
+#lyric .on{color:#fff}#lyric .now{color:var(--gold)}
+#toy{width:min(100%,760px);background:linear-gradient(#17604a,var(--pine));border-radius:26px;padding:14px 14px 18px;box-shadow:inset 0 3px #3b8a70,inset 0 -7px var(--pine2),0 14px 0 #5b081780}
+#bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;justify-content:center}
+fieldset{border:0;margin:0;padding:0;display:flex;background:var(--pine2);border-radius:14px}
+legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#bar button{font:800 15px/1 Nunito,sans-serif;min-height:44px;padding:0 14px;border:0;border-radius:14px;background:none;color:var(--snow);cursor:pointer}
+#bar button[aria-pressed=true]{background:var(--snow);color:var(--pine2)}
+#bar #demo{background:var(--gold);color:var(--ink)}#bar #again{background:var(--pine2)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#keys{position:relative;display:flex;height:clamp(190px,36vh,270px);background:var(--pine2);border-radius:12px;padding:6px 5px 5px;touch-action:none;user-select:none;-webkit-user-select:none}
+.k{appearance:none;border:0;cursor:pointer;padding:0 0 12px;font:800 15px/1.3 Nunito,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;touch-action:none;-webkit-tap-highlight-color:transparent}
+.w{flex:1;margin:0 1.5px;background:linear-gradient(#efe3d3,var(--snow) 22%);color:var(--pine2);border-radius:3px 3px 10px 10px;box-shadow:inset 0 -8px #dccbb6}
+.b{position:absolute;top:6px;height:56%;width:7%;transform:translateX(-50%);background:linear-gradient(#54121f,#2c050d);color:#ffd9d2;border-radius:2px 2px 8px 8px;box-shadow:inset 0 -7px #180206;z-index:1}
+.k small{font-size:13px;opacity:.7}
+.k.next{background:var(--gold);box-shadow:inset 0 -8px #d99a10;animation:glow .8s infinite alternate}
+@keyframes glow{to{background:#ffe59a}}
+.k.down{background:var(--c,#ffb3a7);box-shadow:none;animation:none}
+.w.down{padding-bottom:7px}
+@media(pointer:coarse){.k small{display:none}}
+@media(max-width:480px){#lights{height:92px}main{gap:12px;padding-top:14px}#toy{padding:12px 8px 14px}#bar button{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<svg id="scene" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<header><h1>Tecladinho de Natal</h1><p id="msg" aria-live="polite"></p></header>
+<div id="lights"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 -10Q50 58 160 -10" fill="none" stroke="#0a2e23" stroke-width="4" vector-effect="non-scaling-stroke"/></svg><div id="bulbs"></div></div>
+<p id="lyric" lang="en"></p>
+<section id="toy" aria-label="Teclado">
+<div id="bar"><button id="demo">Ouvir</button><button id="again">Recomeçar</button>
+<fieldset id="part"><legend>Trecho</legend><button data-v="refrao">Refrão</button><button data-v="toda">Completa</button><button data-v="livre">Livre</button></fieldset>
+<fieldset id="tone"><legend>Som</legend><button data-v="sino">Sininho</button><button data-v="piano">Piano</button><button data-v="flauta">Flauta</button></fieldset></div>
+<div id="keys"></div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i);
+// id da nota, nome, MIDI, tecla do computador, cor da lâmpada
+const W=[['g','Sol',67,'a','#ff9d5c'],['a','Lá',69,'s','#f7a8c4'],['b','Si',71,'d','#d9c2ff'],['c','Dó',72,'f','#ffd966'],['d','Ré',74,'g','#8fe3b0'],['e','Mi',76,'h','#8fd8ff'],['f','Fá',77,'j','#ffb0a3'],['G','Sol',79,'k','#ffbe85'],['A','Lá',81,'l','#ffc7dc']];
+const B=[['g#','',68,'w',1],['a#','',70,'e',2],['c#','',73,'t',4],['d#','',75,'y',5],['f#','',78,'i',7],['G#','',80,'o',8]];
+// sílaba:nota:tempos ("-" no fim liga à próxima sílaba)
+const verse=['Dash-:g:1 ing:e:1 through:d:1 the:c:1 snow:g:3','in:g:.5 a:g:.5 one=:g:1 horse:e:1 o-:d:1 pen:c:1 sleigh:a:4',"O’er:a:1 the:f:1 fields:e:1 we:d:1 go:b:4",'laugh-:G:1 ing:G:1 all:f:1 the:d:1 way:e:4','Bells:g:1 on:e:1 bob-:d:1 tail:c:1 ring:g:4','mak-:g:1 ing:e:1 spir-:d:1 its:c:1 bright:a:3','What:a:1 fun:a:1 it:f:1 is:e:1 to:d:1 laugh:G:1 and:G:1 sing:G:1','a:G:1 sleigh-:A:1 ing:G:1 song:f:1 to-:d:1 night:c:2 oh!:G:2'];
+const j1='Jin-:e:1 gle:e:1 bells,:e:2 jin-:e:1 gle:e:1 bells,:e:2',j2='jin-:e:1 gle:G:1 all:c:1.5 the:d:.5 way!:e:4',j3='Oh,:f:1 what:f:1 fun:f:1.5 it:f:.5 is:f:1 to:e:1 ride:e:1';
+const chorus=[j1,j2,j3,'in:e:.5 a:e:.5 one=:e:1 horse:d:1 o-:d:1 pen:e:1 sleigh,:d:2 hey!:G:2',j1,j2,j3,'in:e:.5 a:e:.5 one=:G:1 horse:G:1 o-:f:1 pen:d:1 sleigh!:c:4'];
+const parse=l=>l.map(p=>p.split(' ').map(x=>{const[s,n,d]=x.split(':');return{s,n,d:+d}}));
+const songs={refrao:parse(chorus),toda:parse([...verse,...chorus]),livre:[]};
+const info=Object.fromEntries([...W,...B].map(k=>[k[0],k]));
+let st={part:'refrao',tone:'sino',p:0,i:0},timer=0,playing=false,done=false,ctx,out;
+
+$('keys').innerHTML=W.map(k=>`<button class="k w" data-n="${k[0]}" style="--c:${k[4]}" aria-label="${k[1]}${k[0]<'a'?' agudo':''}">${k[1]}<small>${k[3].toUpperCase()}</small></button>`).join('')+B.map(k=>`<button class="k b" data-n="${k[0]}" style="left:${k[4]/9*100}%" aria-label="Tecla preta ${k[3].toUpperCase()}"><small>${k[3].toUpperCase()}</small></button>`).join('');
+const key=n=>document.querySelector(`.k[data-n="${n}"]`);
+
+function wake(){
+  if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ctx=new C;out=ctx.createDynamicsCompressor();out.connect(ctx.destination)}
+  if(ctx.state!='running')ctx.resume().catch(()=>{});
+}
+const tones={sino:[[1,.5,1.6],[2.76,.18,.8],[5.4,.09,.35]],piano:[[1,.5,1.1],[2,.22,.7],[3,.1,.45],[4,.05,.3]],flauta:[[1,.42,.6],[2,.05,.4]]};
+function sound(n){
+  wake();if(!ctx)return;
+  const f=440*2**((info[n][2]-69)/12),t=ctx.currentTime,soft=st.tone=='flauta';
+  for(const[m,v,len]of tones[st.tone]){const o=ctx.createOscillator(),g=ctx.createGain();o.type=st.tone=='piano'?'triangle':'sine';o.frequency.value=f*m;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+(soft?.06:.006));g.gain.exponentialRampToValueAtTime(.0001,t+len);
+    o.connect(g).connect(out);o.start(t);o.stop(t+len+.05)}
+}
+function flash(n){const k=key(n);k.classList.add('down');clearTimeout(k.t);k.t=setTimeout(()=>k.classList.remove('down'),190)}
+
+function draw(){
+  const song=songs[st.part],ph=song[st.p]||[],cur=done?null:ph[st.i];
+  $('lights').classList.toggle('party',done);
+  const show=ph.length?ph:W.map(k=>({n:k[0]}));
+  $('bulbs').innerHTML=show.map((x,i)=>{const u=(i+.5)/show.length*2-1;return`<div class="bulb ${done||i<st.i?'on':i==st.i&&cur?'now':''}" data-n="${x.n}" style="--c:${info[x.n][4]};padding-top:${22-20*u*u}px"><i>${info[x.n][1]}</i></div>`}).join('');
+  $('lyric').innerHTML=ph.map((x,i)=>`<span class="${i<st.i||done?'on':i==st.i?'now':''}">${x.s.replace(/-$/,'').replace('=','-')}</span>${/[-=]$/.test(x.s)?'':' '}`).join('');
+  document.querySelectorAll('.k.next').forEach(k=>k.classList.remove('next'));
+  if(cur&&!playing)key(cur.n).classList.add('next');
+  $('msg').textContent=done?'Feliz Natal! Você tocou Jingle Bells.':st.part=='livre'?'Toque o que quiser.':playing?'Ouça e acompanhe as luzes.':`Siga a tecla dourada. Frase ${st.p+1} de ${song.length}.`;
+  $('demo').textContent=playing?'Parar':'Ouvir';$('demo').hidden=st.part=='livre';$('again').hidden=st.part=='livre';
+  for(const g of['part','tone'])for(const b of $(g).querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v==st[g]);
+}
+function step(){
+  const song=songs[st.part];
+  if(++st.i>=song[st.p].length){if(st.p+1<song.length){st.p++;st.i=0}else done=true}
+}
+function stop(){clearTimeout(timer);playing=false}
+function reset(){stop();st.p=st.i=0;done=false;draw()}
+function press(n){
+  if(playing)reset();
+  sound(n);flash(n);
+  if(st.part=='livre'){const b=document.querySelector(`.bulb[data-n="${n}"]`);if(b){b.classList.add('on');clearTimeout(b.t);b.t=setTimeout(()=>b.classList.remove('on'),450)}return}
+  if(done)return;
+  if(songs[st.part][st.p][st.i].n==n){step();draw()}
+  else{const b=document.querySelector('.bulb.now');b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}
+}
+function tick(){
+  if(done){stop();reset();return}
+  const x=songs[st.part][st.p][st.i];sound(x.n);flash(x.n);
+  document.querySelectorAll('.bulb')[st.i].classList.add('on');
+  timer=setTimeout(()=>{step();if(!done)draw();tick()},x.d*310);
+}
+$('keys').addEventListener('pointerdown',e=>{const k=e.target.closest('.k');if(k&&!e.button){e.preventDefault();press(k.dataset.n)}});
+$('keys').addEventListener('click',e=>{const k=e.target.closest('.k');if(k&&e.detail==0&&e.pointerType!='touch'&&e.pointerType!='mouse')press(k.dataset.n)});
+$('keys').addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('pointerup',()=>{if(ctx)wake()});
+addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const k=[...W,...B].find(k=>k[3]==e.key.toLowerCase());if(k)press(k[0])});
+$('demo').onclick=()=>{if(playing)return reset();wake();reset();playing=true;draw();tick()};
+$('again').onclick=reset;
+$('part').onclick=e=>{const v=e.target.dataset.v;if(v){st.part=v;reset()}};
+$('tone').onclick=e=>{const v=e.target.dataset.v;if(v){st.tone=v;draw();if(!playing)sound('c')}};
+
+const tree=(x,y,s,c,d)=>`<g transform="translate(${x} ${y}) scale(${s})"><path fill="#4a1a14" d="M-8-12h16V8H-8z"/><path fill="${c}" d="M0-190Q18-140 48-120Q34-114 26-116Q42-76 70-58Q52-50 38-54Q56-24 88-8Q0 8-88-8Q-56-24-38-54Q-52-50-70-58Q-42-76-26-116Q-34-114-48-120Q-18-140 0-190Z"/><path fill="${d}" d="M0-190Q18-140 48-120Q34-114 26-116Q42-76 70-58Q52-50 38-54Q56-24 88-8Q50 0 10 0Q30-90 0-190Z"/><path fill="#fff8ee" d="M0-190Q12-155 28-138Q8-146-4-134Q-14-144-26-138Q-10-155 0-190Z"/></g>`;
+let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+$('scene').innerHTML='<path fill="#dc5a62" d="M0 190Q260 70 560 170T1200 120V400H0Z"/>'+[[90,205,.7],[210,170,.55],[930,185,.6],[1050,170,.8],[1150,180,.55]].map(t=>tree(...t,'#8d2136','#76152b')).join('')+'<path fill="#f3bfb6" d="M0 260Q300 160 640 250T1200 215V400H0Z"/>'+tree(60,300,1.15,'#17604a','#0f4232')+tree(1130,295,1.3,'#17604a','#0f4232')+tree(985,300,.8,'#17604a','#0f4232')+tree(200,300,.75,'#17604a','#0f4232')+'<path fill="#fff8ee" d="M0 320Q340 240 700 315T1200 285V400H0Z"/>'+Array.from({length:60},()=>`<circle cx="${rnd()*1200|0}" cy="${rnd()*600-420|0}" r="${(1.5+rnd()*3).toFixed(1)}" fill="#fff8ee"/>`).join('');
+$('scene').style.overflow='visible';
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({part:st.part,tone:st.tone,p:playing?0:st.p,i:playing?0:st.i,done}));
+const start=d=>{if(d&&songs[d.part]&&tones[d.tone]){st={part:d.part,tone:d.tone,p:0,i:0};if(songs[d.part][d.p]?.[d.i]){st.p=d.p;st.i=d.i}}draw()};
+draw();hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
