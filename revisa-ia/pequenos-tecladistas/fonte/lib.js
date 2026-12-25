@@ -162,4 +162,4 @@ document.fonts.ready.then(()=>{
 </script></body></html>`;
 }
 
-module.exports = { COL, COLNAME, NOTES, ORDER, SEVEN, SONGS, esc, dot, legend, teco, kbd, doc, STAR };
+module.exports = { COL, COLNAME, NOTES, ORDER, SEVEN, SONGS, esc, dot, legend, teco, kbd, doc, STAR, TECO_SYMBOL, FONTS, CSS };
