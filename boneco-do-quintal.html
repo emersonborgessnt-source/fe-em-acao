@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>O boneco do quintal</title>
+<meta name="claude:search" content="O boneco do quintal: a toy piano for children that teaches an original waltz in Portuguese about building a snowman. The player follows the starred, coloured key, and each finished phrase adds a part to the snowman in a snowy yard at dusk. Has a demo, free play and music-box, piano or flute sound, by touch, mouse or computer keyboard. Musical game, virtual piano, play-along, winter song.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--night:#22306f;--deep:#17214f;--snow:#f5f7ff;--ink:#1a2352;--carrot:#ff8a3c;--scarf:#d8344a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--snow);color:var(--ink);font:600 17px/1.35 "Baloo 2",system-ui,sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;overflow:hidden}
+#sky{background:linear-gradient(#22306f,#5a6cc0 55%,#f0b3b6 92%);color:#fff;text-align:center;padding:14px 16px 0;flex:1;display:flex;flex-direction:column;align-items:center}
+h1{font-weight:800;font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0;position:relative}
+#msg{margin:2px 0 0;min-height:1.35em;position:relative}
+#stage{display:block;width:100%;height:clamp(170px,34vh,380px);overflow:visible;margin-top:auto}
+.part{opacity:0;transform:translateY(-26px);transition:opacity .25s,transform .45s cubic-bezier(.3,1.7,.5,1)}
+.part.on{opacity:1;transform:none}
+#man{transform-box:fill-box;transform-origin:50% 100%}
+#man.hop{animation:hop .3s}
+.party #man{animation:sway 1.2s infinite alternate ease-in-out}
+.party #arm{animation:wave .45s infinite alternate ease-in-out;transform-origin:288px 196px}
+.fall{animation:fall 14s linear infinite}
+@keyframes fall{from{transform:translateY(-400px)}to{transform:none}}
+@keyframes hop{50%{transform:translateY(-10px) scaleY(1.03)}}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes wave{to{transform:rotate(-16deg)}}
+#play{position:relative;padding:6px 16px 26px;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--snow)}
+#lyric{margin:0;display:flex;justify-content:center;min-height:62px;font-weight:800;font-size:clamp(17px,4.7vw,28px);line-height:1.2}
+#lyric span{display:flex;flex-direction:column;align-items:center;gap:5px;color:#5a6390;padding-right:.02em}
+#lyric span.end{padding-right:.32em}
+#lyric i{width:22px;height:22px;border-radius:50%;border:4px solid var(--c);background:none}
+#lyric .on{color:var(--ink)}#lyric .on i{background:var(--c)}
+#lyric .now{color:#b52a3e}#lyric .now i{outline:3px solid var(--ink);outline-offset:2px}
+#lyric .no i{animation:no .25s}
+@keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#toy{width:min(100%,760px);background:linear-gradient(#34449a,var(--night));border-radius:24px;padding:12px 12px 16px;box-shadow:inset 0 3px #7483d6,inset 0 -7px var(--deep),0 10px 0 #cdd5f2}
+#bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;justify-content:center}
+fieldset{border:0;margin:0;padding:0;display:flex;background:var(--deep);border-radius:14px}
+legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#bar button{font:800 16px/1 "Baloo 2",sans-serif;min-height:44px;padding:0 13px;border:0;border-radius:14px;background:var(--deep);color:#fff;cursor:pointer}
+#bar button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#bar #demo{background:var(--carrot);color:#33140a}
+#bar [hidden]{display:none}
+button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
+#keys{position:relative;display:flex;height:clamp(170px,30vh,250px);background:var(--deep);border-radius:12px;padding:6px 5px 5px;touch-action:none;user-select:none;-webkit-user-select:none}
+.k{appearance:none;border:0;cursor:pointer;padding:0 0 12px;font:800 16px/1.2 "Baloo 2",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;touch-action:none;-webkit-tap-highlight-color:transparent}
+.w{flex:1;margin:0 1.5px;background:var(--c);color:var(--ink);border-radius:3px 3px 10px 10px;box-shadow:inset 0 -8px #0003,inset 0 3px #fff6;position:relative}
+.w b{background:#fff;border-radius:99px;padding:2px 7px}
+.b{position:absolute;top:6px;height:52%;width:7%;transform:translateX(-50%);background:linear-gradient(#2b3570,#0c1233);color:#cfd6ff;border-radius:2px 2px 8px 8px;z-index:2}
+.k small{font-size:13px;opacity:.75}
+.k.next{outline:4px solid #fff;outline-offset:-1px;z-index:1}
+.k.next::before{content:"";position:absolute;bottom:58px;left:50%;width:min(34px,90%);aspect-ratio:1;translate:-50%;background:#fff;clip-path:polygon(50% 0,63% 34%,100% 36%,71% 59%,81% 96%,50% 75%,19% 96%,29% 59%,0 36%,37% 34%);animation:star .5s infinite alternate}
+@keyframes star{to{transform:translateY(-8px)}}
+.k.down{filter:brightness(1.18);box-shadow:none}
+@media(pointer:coarse){.k small{display:none}.k.next::before{bottom:42px}}
+@media(max-width:480px){#stage{height:clamp(150px,26vh,230px)}#lyric{min-height:48px}.k{font-size:14px}.w b{padding:2px 4px}#toy{padding:10px 8px 14px}#play{padding-inline:10px}#lyric i{width:18px;height:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<section id="sky"><h1>O boneco do quintal</h1><p id="msg" aria-live="polite"></p>
+<svg id="stage" viewBox="0 0 520 330" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Quintal com neve, uma casa e um boneco de neve sendo montado">
+<path fill="#8f97d6" d="M-1800 235Q-900 120-300 215T260 190T900 215T2400 170V340H-1800Z"/>
+<g id="far"></g>
+<path fill="#c9d1f3" d="M-1800 275Q-700 190 0 262T620 255T2400 230V340H-1800Z"/>
+<g id="near"></g>
+<g id="house"><path fill="#141c47" d="M372 180h136v125H372z"/><path fill="#b9475a" d="M378 168h124v137H378z"/><path fill="#97354a" d="M462 168h40v137h-40z"/><path fill="#17214f" d="M476 84h20v50h-20z"/><path fill="#f5f7ff" d="M472 78h28v12h-28z"/><path fill="#5c2036" d="M356 178 440 98l84 80z"/><path fill="#f5f7ff" d="M350 178 440 90l90 88q-10 9-20 0-10 11-22 0-12 12-26 0-12 9-24 0-14 12-26 0-12 10-24 0-10 10-20 0-9 7-18 0Z"/>
+<path fill="#17214f" d="M396 200h58v60h-58z"/>
+<g class="part" data-s="2"><path fill="#ffd76b" d="M400 204h50v52h-50z"/><path fill="#6b3b22" d="M408 256q0-20 17-20t17 20Z"/><circle cx="425" cy="226" r="12" fill="#e9b08a"/><path fill="#4b2716" d="M412 226q0-15 13-15t13 15q-6-8-13-8t-13 8Z"/><circle cx="421" cy="227" r="1.6"/><circle cx="429" cy="227" r="1.6"/><path d="M421 232q4 3 8 0" fill="none" stroke="#4b2716" stroke-width="1.6"/></g>
+<path stroke="#fff" stroke-width="4" fill="none" d="M396 200h58v60h-58zM425 200v10M425 250v10"/><path fill="#f5f7ff" d="M390 258h70v8h-70z"/><path fill="#5c2036" d="M470 222h24v83h-24z"/><circle cx="489" cy="266" r="2.5" fill="#ffd76b"/></g>
+<path fill="#f5f7ff" d="M-1800 318Q-600 285 120 303T560 298T2400 290V345H-1800Z"/>
+<g class="part" data-s="1"><path fill="#fff" d="M60 312q20-24 52-20 22-18 50-2 60-14 110 0 26-14 48 2 34-4 50 20Z"/></g>
+<g id="ghost" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 7" opacity=".75"><circle cx="225" cy="258" r="50"/><circle cx="225" cy="183" r="37"/><circle cx="225" cy="122" r="28"/></g>
+<g id="man">
+<g class="part" data-s="3"><ellipse cx="236" cy="306" rx="66" ry="7" fill="#b9c4ee"/><circle cx="225" cy="258" r="50" fill="#fff"/><path fill="#cfd8f7" d="M250 215a50 50 0 1 1-64 74q58 8 64-74Z"/><circle cx="225" cy="183" r="37" fill="#fff"/><path fill="#cfd8f7" d="M243 151a37 37 0 1 1-47 55q42 5 47-55Z"/></g>
+<g class="part" data-s="4"><circle cx="225" cy="122" r="28" fill="#fff"/><path fill="#cfd8f7" d="M239 98a28 28 0 1 1-36 42q32 3 36-42Z"/></g>
+<g class="part" data-s="8"><path d="M192 180 146 152M160 160l-6-18M160 160l-18 5" stroke="#5b3524" stroke-width="6" stroke-linecap="round" fill="none"/><path id="arm" d="M258 180 304 146M291 156l3-19M291 156l19 2" stroke="#5b3524" stroke-width="6" stroke-linecap="round" fill="none"/><path fill="#d8344a" d="M225 206q-20-13-13-24 7-8 13 1 6-9 13-1 7 11-13 24Z"/></g>
+<g class="part" data-s="6"><path fill="#d8344a" d="M199 137q26 17 52 0l5 13q-31 19-62 0Z"/><path fill="#a92238" d="M238 148l17-5 8 50-18 3Z"/><path stroke="#ffd76b" stroke-width="4" d="M247 163l13-2M249 176l13-2M208 144l-3 11M224 147v12"/></g>
+<g class="part" data-s="7"><circle cx="215" cy="116" r="3.6" fill="#17214f"/><circle cx="235" cy="116" r="3.6" fill="#17214f"/><path fill="#ff8a3c" d="M224 120l28 6-27 5q-4-5-1-11Z"/><g fill="#17214f"><circle cx="211" cy="130" r="2.2"/><circle cx="216" cy="135" r="2.2"/><circle cx="223" cy="137.500" r="2.2"/><circle cx="231" cy="136.500" r="2.2"/></g></g>
+<g class="part" data-s="5"><path fill="#17214f" d="M206 58h38l3 40h-44z"/><path fill="#0d1435" d="M232 58h12l3 40h-13z"/><path fill="#ff8a3c" d="M203 87h44l1 10h-46z"/><path fill="#17214f" d="M190 95q35 12 70 0v7q-35 12-70 0z"/></g>
+</g>
+<g id="flakes" fill="#fff"></g></svg></section>
+<section id="play"><p id="lyric"></p>
+<div id="toy"><div id="bar"><button id="demo">Ouvir</button><button id="again">Recomeçar</button><button id="mute" aria-pressed="false">Mudo</button>
+<fieldset id="mode"><legend>Modo</legend><button data-v="musica">Música</button><button data-v="livre">Livre</button></fieldset><button id="tone"></button></div>
+<div id="keys"></div></div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),all=q=>document.querySelectorAll(q);
+// id, nome, MIDI, tecla do computador, cor, nome da cor
+const W=[['g','Sol',67,'a','#35c4ee','azul-clara'],['a','Lá',69,'s','#5b8cff','azul'],['b','Si',71,'d','#b07cf0','roxa'],['c','Dó',72,'f','#ff5a5f','vermelha'],['d','Ré',74,'g','#ff9a3d','laranja'],['e','Mi',76,'h','#ffd93b','amarela'],['f','Fá',77,'j','#43cf7c','verde'],['G','Sol',79,'k','#35c4ee','azul-clara'],['A','Lá',81,'l','#5b8cff','azul']];
+const B=[['g#','',68,'w',1],['a#','',70,'e',2],['c#','',73,'t',4],['d#','',75,'y',5],['f#','',78,'i',7],['G#','',80,'o',8]];
+// Canção original, compasso 3/4. sílaba:nota:tempos ("-" liga à próxima) | baixos nos tempos fortes
+const song=[
+['Ca-:g:1 iu:c:1 ne-:e:2 ve:d:1 no:c:2 quin-:e:1 tal:G:4',[48,45,48]],
+['Faz:G:1 si-:f:1 lên-:e:2 cio,:d:1 vem:e:2 o-:c:1 lhar:d:4',[48,45,43]],
+['U-:d:1 ma:e:1 bo-:f:2 la,:A:1 ou-:G:2 tra:f:1 bo-:e:3 la,:c:1',[41,43,48]],
+['du-:c:1 as:b:1 mãos:a:2 pra:c:1 em-:b:2 pi-:a:1 lhar:g:4',[45,43,43]],
+['O:g:1 cha-:c:1 péu:e:2 do:d:1 meu:c:2 a-:e:1 vô:A:4',[48,45,41]],
+['Ca-:A:1 che-:G:1 col:f:2 da:e:1 mi-:f:2 nha:d:1 mãe:G:4',[41,43,48]],
+['Um:G:1 sor-:A:1 ri-:G:2 so:e:1 de:f:2 car-:e:1 vão:d:4',[48,41,43]],
+['E_um:g:1 lu-:a:1 gar:b:2 no:d:1 co-:c:2 ra-:b:1 ção:c:4',[43,43,48]]
+].map(([l,bass])=>{let b=0;return l.split(' ').map(x=>{let[s,n,d]=x.split(':');d=+d;const o={s:s.replace('_',' '),n,d,bass:b>=2?bass[(b-2)/3]:0};b+=d;return o})});
+const done8=['A neve chegou!','Tem alguém na janela.','Duas bolas de neve prontas.','Agora ele tem cabeça.','O chapéu serviu direitinho.','Quentinho no cachecol.','Ele sorriu!'];
+const info=Object.fromEntries([...W,...B].map(k=>[k[0],k]));
+let mute=false,st={mode:'musica',tone:'Caixinha',p:0,i:0},timer=0,playing=false,done=false,ctx,out;
+
+$('keys').innerHTML=W.map(k=>`<button class="k w" data-n="${k[0]}" style="--c:${k[4]}" aria-label="${k[1]}, tecla ${k[5]}"><b>${k[1]}</b><small>${k[3].toUpperCase()}</small></button>`).join('')+B.map(k=>`<button class="k b" data-n="${k[0]}" style="left:${k[4]/9*100}%" aria-label="Tecla preta ${k[3].toUpperCase()}"><small>${k[3].toUpperCase()}</small></button>`).join('');
+const key=n=>document.querySelector(`.k[data-n="${n}"]`);
+
+function wake(){
+  if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ctx=new C;out=ctx.createDynamicsCompressor();out.connect(ctx.destination)}
+  if(ctx.state!='running')ctx.resume().catch(()=>{});
+}
+const tones={Caixinha:[[2,.4,1.7],[4,.1,.8],[10.8,.05,.2],[1,.12,1]],Piano:[[1,.5,1.1],[2,.22,.7],[3,.1,.45],[4,.05,.3]],Flauta:[[1,.42,.7],[2,.05,.45]]};
+const names=Object.keys(tones);
+function tone(midi,vol=1,at=0,len=1){
+  if(mute)return;wake();if(!ctx)return;
+  const f=440*2**((midi-69)/12),t=ctx.currentTime+at;
+  for(const[m,v,l]of tones[st.tone]){const o=ctx.createOscillator(),g=ctx.createGain(),e=l*len;o.type=st.tone=='Piano'?'triangle':'sine';o.frequency.value=f*m;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*vol,t+(st.tone=='Flauta'?.06:.006));g.gain.exponentialRampToValueAtTime(.0001,t+e);
+    o.connect(g).connect(out);o.start(t);o.stop(t+e+.05)}
+}
+const note=n=>tone(info[n][2]);
+function backing(x){if(x.bass){tone(x.bass,.55,0,1.3);tone(x.bass+7,.22,.34);tone(x.bass+12,.22,.68)}}
+function flash(n){const k=key(n);k.classList.add('down');clearTimeout(k.t);k.t=setTimeout(()=>k.classList.remove('down'),190)}
+function hop(){const m=$('man');m.classList.remove('hop');void m.getBoundingClientRect();m.classList.add('hop')}
+
+function draw(){
+  const free=st.mode=='livre',ph=song[st.p],cur=done||free?null:ph[st.i],n=free||done?8:st.p;
+  all('.part').forEach(e=>e.classList.toggle('on',+e.dataset.s<=n));
+  $('ghost').style.display=n>=4?'none':'';
+  $('stage').classList.toggle('party',done);
+  $('lyric').innerHTML=free?'':ph.map((x,i)=>`<span class="${done||i<st.i?'on':i==st.i?'now':''} ${x.s.endsWith('-')?'':'end'}" style="--c:${info[x.n][4]}"><i></i>${x.s.replace(/-$/,'')}</span>`).join('');
+  all('.k.next').forEach(k=>k.classList.remove('next'));
+  if(cur&&!playing)key(cur.n).classList.add('next');
+  $('msg').textContent=done?'Ficou pronto! Ele estava esperando por você.':free?'Invente uma música para ele dançar.':playing?'Ouça e veja o boneco nascer.':st.i==0&&st.p?done8[st.p-1]+' Agora, a tecla '+info[cur.n][5]+'.':`Toque o ${info[cur.n][1]}, a tecla ${info[cur.n][5]} com a estrela.`;
+  $('demo').textContent=playing?'Parar':'Ouvir';$('demo').hidden=$('again').hidden=free;
+  $('tone').textContent='Som: '+st.tone;
+  all('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==st.mode));
+}
+function step(){if(++st.i>=song[st.p].length){if(st.p<song.length-1){st.p++;st.i=0}else done=true}}
+function reset(){clearTimeout(timer);playing=false;st.p=st.i=0;done=false;draw()}
+function press(n){
+  if(playing)reset();
+  note(n);flash(n);
+  if(st.mode=='livre')return hop();
+  if(done)return;
+  const x=song[st.p][st.i];
+  if(x.n==n){backing(x);step();draw();if(done)[72,76,79,84].forEach((m,i)=>tone(m,.6,.5+i*.13))}
+  else{const s=document.querySelector('#lyric .now');s.classList.remove('no');void s.offsetWidth;s.classList.add('no')}
+}
+function tick(){
+  if(done){playing=false;draw();timer=setTimeout(reset,3500);return}
+  const x=song[st.p][st.i];note(x.n);backing(x);flash(x.n);
+  all('#lyric span')[st.i].className+=' on';
+  timer=setTimeout(()=>{step();if(!done)draw();tick()},x.d*(st.p==7&&st.i>2?420:340));
+}
+$('keys').addEventListener('pointerdown',e=>{const k=e.target.closest('.k');if(k&&!e.button){e.preventDefault();press(k.dataset.n)}});
+$('keys').addEventListener('click',e=>{const k=e.target.closest('.k');if(k&&e.detail==0&&e.pointerType!='touch'&&e.pointerType!='mouse')press(k.dataset.n)});
+$('keys').addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('pointerup',()=>{if(ctx)wake()});
+addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const k=[...W,...B].find(k=>k[3]==e.key.toLowerCase());if(k)press(k[0])});
+$('demo').onclick=()=>{if(playing)return reset();wake();reset();playing=true;draw();tick()};
+$('again').onclick=reset;
+$('mute').onclick=()=>{mute=!mute;$('mute').setAttribute('aria-pressed',mute)};
+$('mode').onclick=e=>{const v=e.target.dataset.v;if(v){st.mode=v;reset()}};
+$('tone').onclick=()=>{st.tone=names[(names.indexOf(st.tone)+1)%3];$('tone').textContent='Som: '+st.tone;if(!playing)note('e')};
+
+const tree=(x,y,s,c,d)=>`<g transform="translate(${x} ${y}) scale(${s})"><path fill="#17214f" d="M-8-12h16V8H-8z"/><path fill="${c}" d="M0-190Q18-140 48-120Q34-114 26-116Q42-76 70-58Q52-50 38-54Q56-24 88-8Q0 8-88-8Q-56-24-38-54Q-52-50-70-58Q-42-76-26-116Q-34-114-48-120Q-18-140 0-190Z"/><path fill="${d}" d="M0-190Q18-140 48-120Q34-114 26-116Q42-76 70-58Q52-50 38-54Q56-24 88-8Q50 0 10 0Q30-90 0-190Z"/><path fill="#f5f7ff" d="M0-190Q12-155 28-138Q8-146-4-134Q-14-144-26-138Q-10-155 0-190Z"/></g>`;
+$('far').innerHTML=[[-420,240,.5],[-250,225,.6],[-130,232,.45],[330,226,.4],[640,232,.55],[790,226,.45],[960,220,.6]].map(t=>tree(...t,'#6b77c4','#5a66b3')).join('');
+$('near').innerHTML=[[-330,290,.95],[-170,296,1.15],[45,292,.8],[640,292,.95],[790,294,1.2],[1000,285,.9]].map(t=>tree(...t,'#2f5d74','#234a63')).join('');
+let r=11;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+const fl=Array.from({length:55},()=>[rnd()*2000-740|0,rnd()*400-110|0,(1.3+rnd()*2.4).toFixed(1)]);
+$('flakes').innerHTML='<g class="fall">'+[0,400].map(o=>fl.map(([x,y,q])=>`<circle cx="${x}" cy="${y+o}" r="${q}"/>`).join('')).join('')+'</g>';
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({mode:st.mode,tone:st.tone,p:playing?0:st.p,i:playing?0:st.i}));
+const start=d=>{if(d&&tones[d.tone])st={mode:d.mode=='livre'?'livre':'musica',tone:d.tone,p:song[d.p]?.[d.i]?d.p:0,i:song[d.p]?.[d.i]?d.i:0};draw()};
+draw();hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
